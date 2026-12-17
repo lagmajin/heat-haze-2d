@@ -8,6 +8,14 @@
 
 このモデルは直線光路上で一度だけ勾配を積分するfirst-order thin screenで、ray path feedback、熱輸送、乱流、波長依存、実カメラ校正を含まない。sample count×pixel countは演算回数の代理値で、CPU/GPU時間・帯域・shader性能ではない。GPU実装ではまずdepth samplesを固定し、同じ温度場から生成したOPL/変位とlinear-light合成画像をCPU基準に照合してから、実デバイスtimestampを取る。図・JSON・再生成コードは [`assets/thermal-optical-path-integration-study.png`](../assets/thermal-optical-path-integration-study.png)、[`assets/thermal-optical-path-integration-render-sheet.png`](../assets/thermal-optical-path-integration-render-sheet.png)、[`assets/thermal-optical-path-integration-study.json`](../assets/thermal-optical-path-integration-study.json)、[`experiments/thermal_optical_path_integration_study.py`](../experiments/thermal_optical_path_integration_study.py)。
 
+### 可視光の分散とレイ曲がり
+
+同じ温度依存屈折率に可視波長分散を加え、450/550/650nmの3波長で屈折変位を比較した。空気分散は587.6nmで `n-1=2.77e-4`、Abbe V=90となるCauchy式に合わせた例示値である。300K背景、合成上昇plume、0.025m刻みの近軸Euler ray marchでは、450–650nmの最大変位差は20K/1mで0.029px、80K/5mで0.107px、150K/10mで0.205pxだった。通常寄りの条件で色別UVを使う利得は小さく、HLSLの最初の実装は単一変位fieldを維持する判断が妥当。極端条件や色縁を演出として求める場合だけ、色別samplingを追加測定する。
+
+同じ80K/5mの550nmについて、ray pathを曲げた計算と平行直線rayの積分差はp95=0.00027px、最大=17.9px。最大差は非常に局所的で、単一最大値だけから全画面の必要品質を判断しないこと。150K/10mでは最大差=67.9px、p95=0.00614pxへ広がり、強い温度勾配・長い光路では一枚の固定screenへまとめる近似の外れ値に注意が要る。高パーセンタイルに加え、熱源境界・背景エッジ近傍の誤差を別に見る。
+
+これはsynthetic profileと例示的Abbe値を使ったCPU studyで、湿度・圧力校正、乱流、実レンズ色収差、物理的camera spectral responseを含まない。3波長をRGBへ割当てたPNGは色分離を見やすくした可視化で、物理的な色再現ではない。Euler step 0.025mの収束やGPU時間も未検証。条件別画像・比較図・JSON・再現コードは [`assets/spectral-ray-path-demo.png`](../assets/spectral-ray-path-demo.png)、[`assets/thermal-spectral-ray-path-study.png`](../assets/thermal-spectral-ray-path-study.png)、[`assets/thermal-spectral-ray-path-study.json`](../assets/thermal-spectral-ray-path-study.json)、[`experiments/thermal_spectral_ray_path_study.py`](../experiments/thermal_spectral_ray_path_study.py)。
+
 この試作を本番品質へ進めるときは、画質と計算量を同じ入力、解像度、時刻、変位上限で比較する。CPU Canvas は参照実装として残し、最終ターゲットは HLSL を使う GPU のフルスクリーン・パスとする。CUDA は次点候補で、オフライン連番処理や NVIDIA 専用パイプラインが要件になった場合に検討する。
 
 ## 現在の参照実装

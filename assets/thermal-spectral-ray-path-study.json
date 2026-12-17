@@ -1,0 +1,108 @@
+{
+  "study": "thermal-spectral-refraction-and-paraxial-ray-path",
+  "resolution": [
+    960,
+    540
+  ],
+  "model": {
+    "airDispersion": "Cauchy n-1=A+B/lambda^2, calibrated to n_D-1=2.77e-4 at 587.6nm and Abbe V=90 (illustrative).",
+    "temperature": "constant pressure, ideal gas density proportional to 1/T",
+    "rayEquation": "d2x_perp/dz2 ~= -grad_perp(n)/n; paraxial Euler march, straight parallel start rays",
+    "wavelengthsNm": [
+      450.0,
+      550.0,
+      650.0
+    ],
+    "stepM": 0.025
+  },
+  "cases": [
+    {
+      "temperatureRiseK": 20.0,
+      "pathLengthM": 1.0,
+      "raySteps": 40,
+      "maxBlueRedSeparationPx": 0.02911643497645855,
+      "p95BlueRedSeparationPx": 8.32104342407547e-06,
+      "maxBendVsStraight550nmPx": 0.04520130157470703,
+      "p95BendVsStraight550nmPx": 0.0,
+      "blueRedImageDifference": {
+        "changedPixels": 90,
+        "changedPercent": 0.017361111111111112,
+        "maeRgbCode": 9.902263374485597e-05,
+        "rmseRgbCode": 0.009951011694539203,
+        "maxRgbDifference": 1
+      },
+      "displacements": {
+        "450.0": {
+          "maxPx": 1.4187113046646118
+        },
+        "550.0": {
+          "maxPx": 1.3994123935699463
+        },
+        "650.0": {
+          "maxPx": 1.3897634744644165
+        }
+      }
+    },
+    {
+      "temperatureRiseK": 80.0,
+      "pathLengthM": 5.0,
+      "raySteps": 200,
+      "maxBlueRedSeparationPx": 0.1070973351597786,
+      "p95BlueRedSeparationPx": 0.04530620574951172,
+      "maxBendVsStraight550nmPx": 17.92388153076172,
+      "p95BendVsStraight550nmPx": 0.0002698907337617129,
+      "blueRedImageDifference": {
+        "changedPixels": 733,
+        "changedPercent": 0.1413966049382716,
+        "maeRgbCode": 0.0008886316872427983,
+        "rmseRgbCode": 0.03600411499115478,
+        "maxRgbDifference": 5
+      },
+      "displacements": {
+        "450.0": {
+          "maxPx": 9.958943367004395
+        },
+        "550.0": {
+          "maxPx": 9.90949535369873
+        },
+        "650.0": {
+          "maxPx": 9.880882263183594
+        }
+      }
+    },
+    {
+      "temperatureRiseK": 150.0,
+      "pathLengthM": 10.0,
+      "raySteps": 400,
+      "maxBlueRedSeparationPx": 0.20462435483932495,
+      "p95BlueRedSeparationPx": 0.06845986843109131,
+      "maxBendVsStraight550nmPx": 67.94058227539062,
+      "p95BendVsStraight550nmPx": 0.006140872370451689,
+      "blueRedImageDifference": {
+        "changedPixels": 2370,
+        "changedPercent": 0.4571759259259259,
+        "maeRgbCode": 0.0028285751028806583,
+        "rmseRgbCode": 0.07408998671674359,
+        "maxRgbDifference": 10
+      },
+      "displacements": {
+        "450.0": {
+          "maxPx": 12.076876640319824
+        },
+        "550.0": {
+          "maxPx": 12.02558422088623
+        },
+        "650.0": {
+          "maxPx": 11.992907524108887
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Abbe V and reference refractivity are illustrative dry-air values; no humidity, pressure, or measured spectral calibration.",
+    "The synthetic plume and paraxial marching are not a validated turbulent atmospheric propagation model.",
+    "RGB channel mapping is a visualization of three wavelength samples, not a camera spectral response or physically calibrated color rendering.",
+    "CPU integration has no GPU timing; step count is not a runtime estimate.",
+    "The 3-channel mapping amplifies any chromatic difference visually; inspect numeric displacement metrics."
+  ]
+}
