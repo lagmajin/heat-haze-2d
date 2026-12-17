@@ -1,0 +1,129 @@
+{
+  "study": "thermal-temperature-storage-temporal-error",
+  "resolution": [
+    960,
+    540
+  ],
+  "motion": {
+    "fps": 60,
+    "frames": 31,
+    "speedPixelsPerSecond": 18.0,
+    "pixelsPerFrame": 0.3
+  },
+  "temperatureRangeK": [
+    300.0,
+    380.0
+  ],
+  "activeSupport": "deltaT > 1% max rise; union of neighboring-frame supports for increment error",
+  "results": [
+    {
+      "encoding": "fp16_absolute_K",
+      "frameCount": 31,
+      "motionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "mean": 0.010708143934607506,
+        "p95": 0.021591365337371826,
+        "p99": 0.027311157435178757,
+        "max": 0.04318273067474365
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.013375038281083107,
+        "p95": 0.03053480200469494,
+        "p99": 0.03481503203511238,
+        "max": 0.048279762268066406
+      },
+      "midFrameImageDifferenceVsFp32": {
+        "changedPixels": 487,
+        "changedPercent": 0.0939429012345679,
+        "maeRgbCode": 0.000672582304526749,
+        "rmseRgbCode": 0.02793934494373076,
+        "maxRgbDifference": 4
+      },
+      "frameImageMaeCodeP95": 0.000708912037037037,
+      "frameImageMaxDifferenceP95": 5.0
+    },
+    {
+      "encoding": "fp16_normalized_rise",
+      "frameCount": 31,
+      "motionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "mean": 0.00047489971620962024,
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.021591365337371826
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.0009022097219713032,
+        "p95": 0.009655952453613281,
+        "p99": 0.009655952453613281,
+        "max": 0.03053480200469494
+      },
+      "midFrameImageDifferenceVsFp32": {
+        "changedPixels": 23,
+        "changedPercent": 0.004436728395061728,
+        "maeRgbCode": 2.507716049382716e-05,
+        "rmseRgbCode": 0.005258248468333586,
+        "maxRgbDifference": 2
+      },
+      "frameImageMaeCodeP95": 6.17283950617284e-05,
+      "frameImageMaxDifferenceP95": 3.0
+    },
+    {
+      "encoding": "r8_unorm_normalized_rise",
+      "frameCount": 31,
+      "motionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "mean": 0.012412624433636665,
+        "p95": 0.021591365337371826,
+        "p99": 0.028967857360839844,
+        "max": 0.06106960400938988
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.014341400936245918,
+        "p95": 0.03481503203511238,
+        "p99": 0.040966738015413284,
+        "max": 0.07724761962890625
+      },
+      "midFrameImageDifferenceVsFp32": {
+        "changedPixels": 527,
+        "changedPercent": 0.10165895061728396,
+        "maeRgbCode": 0.0007497427983539094,
+        "rmseRgbCode": 0.03078616679360426,
+        "maxRgbDifference": 4
+      },
+      "frameImageMaeCodeP95": 0.0007561728395061729,
+      "frameImageMaxDifferenceP95": 5.0
+    },
+    {
+      "encoding": "r16_unorm_normalized_rise",
+      "frameCount": 31,
+      "motionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "mean": 8.431009337073192e-05,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.019311904907226562
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.00016799088916741312,
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.019311904907226562
+      },
+      "midFrameImageDifferenceVsFp32": {
+        "changedPixels": 11,
+        "changedPercent": 0.0021219135802469135,
+        "maeRgbCode": 1.993312757201646e-05,
+        "rmseRgbCode": 0.005497380595850887,
+        "maxRgbDifference": 2
+      },
+      "frameImageMaeCodeP95": 2.1862139917695473e-05,
+      "frameImageMaxDifferenceP95": 2.5
+    }
+  ],
+  "limitations": [
+    "Synthetic smooth plume translating at constant subpixel speed; no evolving turbulence or subjective flicker test.",
+    "All results are CPU float32 math after idealized quantization; sampler filtering, texture hardware, GPU time are not measured.",
+    "Temporal increment residual is difference from FP32 reference motion, not absolute perceived flicker."
+  ]
+}
