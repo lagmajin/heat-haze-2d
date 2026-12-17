@@ -523,3 +523,11 @@ HLSL exact式 `n-1=Nref*T0/(T0+deltaT)` のdivision/reciprocalを減らす案と
 `HEAT_INDEX_LINEARIZED=1` shader variantもDXCでcompileし、DXIL binaryはexact 5,304 bytesから5,224 bytes（−80B）、Vulkan SPIR-Vは4,676から4,564 bytes（−112B）へ小さくなった。これはbinary payload差で、命令latencyやGPU速度の改善を示さない。一次式用の `Approximation.x=Nref/T_ambient` をconstant bufferへ追加した。compile sizeが少し下がっても80Kのimage RMSEは0.826/255、edge最大差は140 codeで、広い合成条件の本番defaultには不適。
 
 実写のambient近傍の数K変動だけを扱うなら一次式を別候補として測れるが、熱プルーム80K等の条件ではexact reciprocalが必要。DXIL/SPIR-V compileのみでdispatch/timingは未実施。温度場・画像・compile結果・再生成scriptは [`assets/thermal-index-linearization-study.png`](../assets/thermal-index-linearization-study.png)、[`assets/thermal-index-linearization-render.png`](../assets/thermal-index-linearization-render.png)、[`assets/thermal-index-linearization-study.json`](../assets/thermal-index-linearization-study.json)、[`experiments/thermal_index_linearization_study.py`](../experiments/thermal_index_linearization_study.py)。
+
+### 2-plane HLSL屈折と再合成
+
+前景/背景で深度の異なる画像を別々に屈折samplingし、foreground maskを屈折したforeground UVで読み直してlinear RGB合成する `thermal_layered_refraction.hlsl` prototypeを追加した。normalized 温度上昇fieldから4近傍で屈折勾配を作り、heat layerから各planeまでの距離によるprojection factorを変える。8×8 compute group、t0 background/t1 foreground/t2 mask/t3 temperature、u0 RGBA8 UNORM。constant bufferはOutputSize/Thermal/Optical/LayerDepthsの64 bytes。
+
+DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic road/signで背景最大変位5.60px、前景3.73pxを与え、単一composited warpとの差は平均0.0128/255、最大43 code。foreground displacementを小さくした2-plane parallaxを出力できることを確認した。samplerは温度4、background/foreground/mask各1で計7 logical sampling operations/pixelとなるため、単一passより負荷が増える。深度別source imageがなくmask/depthだけの場合、隠れた背景を復元することはできない。
+
+これはcompileと式上CPU renderで、GPU dispatch/parity/timestamp未測定。depth projection mappingは例示係数であり、3D camera calibrationや透過層は含まない。sRGB source SRV、linear mask/temperature texture、RGBA8_UNORM UAVへ明示sRGB encodeする想定で、hostのresource state・barrier・bindingは未実装。[shader](../shaders/thermal_layered_refraction.hlsl)、[compile JSON](../assets/thermal-layered-hlsl-reference.json)、[CPU image](../assets/thermal-layered-hlsl-reference.png)、[reproducer](../experiments/thermal_layered_hlsl_reference.py)。

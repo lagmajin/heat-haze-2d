@@ -1,0 +1,61 @@
+{
+  "study": "thermal-layered-refraction-hlsl-compile-and-cpu-reference",
+  "resolution": [
+    960,
+    540
+  ],
+  "shader": "shaders/thermal_layered_refraction.hlsl",
+  "dispatch": "8x8 threads per group",
+  "resources": {
+    "t0": "background linear-sampled sRGB SRV",
+    "t1": "foreground linear-sampled sRGB SRV",
+    "t2": "foreground alpha/depth-plane mask",
+    "t3": "normalized deltaT/maxRise field",
+    "u0": "RGBA8 UNORM with explicit sRGB encode"
+  },
+  "parameters": {
+    "ambientK": 300.0,
+    "maxRiseK": 80.0,
+    "pathM": 5.0,
+    "heatLayerDepthM": 8.0,
+    "foregroundDepthM": 20.0,
+    "backgroundDepthM": 80.0,
+    "focalPixels": 1200.0,
+    "worldMetersPerPixel": 0.006666666666666667,
+    "maximumShiftPx": 18.0
+  },
+  "cpuReference": {
+    "maxBackgroundShiftPx": 5.595465332755012,
+    "maxForegroundShiftPx": 3.7303102218366746,
+    "thermalSupportPercent": 11.521604938271606,
+    "layeredVsNaiveMaeRgbCode": 0.012760596349835396,
+    "layeredVsNaiveMaxRgbDifference": 43.17375183105469
+  },
+  "compiles": [
+    {
+      "target": "dxil",
+      "returnCode": 0,
+      "binaryBytes": 5780,
+      "stderr": ""
+    },
+    {
+      "target": "spirv",
+      "returnCode": 0,
+      "binaryBytes": 5856,
+      "stderr": ""
+    }
+  ],
+  "logicalSamplesPerOutputPixel": {
+    "temperatureRise": 4,
+    "backgroundColor": 1,
+    "foregroundColor": 1,
+    "foregroundMask": 1
+  },
+  "limitations": [
+    "DXIL/SPIR-V compile success is not GPU dispatch or image parity.",
+    "CPU formula reference uses synthetic sign and hidden per-layer colors; not real depth reconstruction.",
+    "Projection factor is an illustrative layer-depth mapping; full camera calibration and occlusion validation are absent.",
+    "No GPU timestamp; seven logical sampler operations per output pixel exclude filtering/cache details.",
+    "Host binding, resource formats, barriers, and the 64-byte constant buffer must be implemented and checked."
+  ]
+}
