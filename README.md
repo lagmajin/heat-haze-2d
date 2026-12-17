@@ -54,6 +54,8 @@ gradient fieldの生成、cull、compositeを通した再利用回数別payload�
 
 R8 heat maskへσ=0/0.5/1/2px Gaussian prefilterを適用し、画像差、support、輪郭曲率、8/16/32px active tile数を比較しました。[画質・support図](assets/mask-edge-blur-quality-study.png)、[active tile図](assets/mask-edge-blur-tile-support.png)、[レンダーシート](assets/mask-edge-blur-render-comparison.png)、[全数値JSON](assets/mask-edge-blur-quality-study.json)、[再生成コード](experiments/mask_edge_blur_quality_study.py)。細線・点群でblurがsupport/tile数を増やすため、処理削減にはならない条件があります。CPUモデルでGPU時間は未計測。
 
+sigma blurを付けたmaskをサブピクセル移動し、60fps・31 frameで変位増分残差と各frameの平均support/active tile数を集計しました。[時間誤差/area図](assets/mask-edge-blur-temporal-study.png)、[動画render sheet](assets/mask-edge-blur-temporal-render-sheet.png)、[全数値JSON](assets/mask-edge-blur-temporal-study.json)、[再生成コード](experiments/mask_edge_blur_temporal_study.py)。roadと細波/点群でblur後のtile面積の傾向が異なります。GPU時間・主観ちらつきの評価ではありません。
+
 熱源maskを低解像度化した際の「先に縮小して勾配算出」と「先に勾配算出して縮小」を6形状・3縮尺で比較し、境界距離とレンダー差を保存しました。[比較図](assets/gradient-resampling-order-study.png)、[render sheet](assets/gradient-resampling-render-comparison.png)、[JSON](assets/gradient-resampling-order-study.json)、[再生成コード](experiments/gradient_resampling_order_study.py)。細波・点群は縮小率が上がるとsupportを大きく失います。CPU画像モデルでGPU時間は未計測。
 
 熱源gradientのRG32F/RG16F/RG8_SNORM/隣接maskからの直接計算を6 mask・2強度で比較しました。[誤差図](assets/gradient-storage-quality-study.png)、[レンダー比較](assets/gradient-storage-render-comparison.png)、[JSON](assets/gradient-storage-quality-study.json)、[HLSL compile validation](assets/gradient-storage-shader-validation.json)、[再生成コード](experiments/gradient_storage_quality_study.py)。

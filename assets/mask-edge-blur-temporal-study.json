@@ -1,0 +1,933 @@
+{
+  "study": "moving-mask-gaussian-prefilter-temporal",
+  "resolution": [
+    960,
+    540
+  ],
+  "maskCases": [
+    "road",
+    "thin_waves",
+    "dispersed_dots"
+  ],
+  "gaussianSigmaPixels": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "tileEdgesPixels": [
+    8,
+    16,
+    32
+  ],
+  "fps": 60,
+  "durationSeconds": 0.5,
+  "motionVelocityPixelsPerSecond": [
+    18.0,
+    5.0
+  ],
+  "renderConditions": {
+    "strengthPixels": 8.0,
+    "noiseScalePixels": 28.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5
+  },
+  "blur": "Gaussian filter generated once per static mask with float32, nearest boundary, truncate=3 sigma; the blurred mask is then translated bilinearly each frame.",
+  "metrics": "Framewise displacement difference compares blurred and unblurred candidate on union support. Temporal increment residual compares candidate displacement increments between adjacent frames, again blurred minus unblurred. This is numerical temporal change, not a perceptual flicker score.",
+  "results": [
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 0.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 6.111316457586619,
+        "p95": 6.153645833333334,
+        "p99": 6.1890625,
+        "max": 6.197916666666667
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 6.11381795101553,
+        "p95": 6.157310956790123,
+        "p99": 6.190162037037037,
+        "max": 6.197916666666667
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 540.258064516129,
+          "p95": 544.0,
+          "p99": 546.8,
+          "max": 548.0
+        },
+        "16": {
+          "mean": 146.67741935483872,
+          "p95": 150.0,
+          "p99": 150.0,
+          "max": 150.0
+        },
+        "32": {
+          "mean": 44.32258064516129,
+          "p95": 46.0,
+          "p99": 46.0,
+          "max": 46.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 0.5,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 5.922285692951016,
+        "p95": 5.95727237654321,
+        "p99": 5.9868248456790125,
+        "max": 5.994984567901235
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 5.924308044603745,
+        "p95": 5.959104938271604,
+        "p99": 5.987808641975309,
+        "max": 5.994984567901235
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 524.9677419354839,
+          "p95": 530.0,
+          "p99": 533.5,
+          "max": 535.0
+        },
+        "16": {
+          "mean": 142.51612903225808,
+          "p95": 145.0,
+          "p99": 145.0,
+          "max": 145.0
+        },
+        "32": {
+          "mean": 43.354838709677416,
+          "p95": 45.0,
+          "p99": 45.0,
+          "max": 45.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.04708042806811897,
+        "p95": 0.06443019325763802,
+        "p99": 0.0750407426489397,
+        "max": 0.07883959646445599
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.02969650416030263,
+        "p95": 0.03990198031590161,
+        "p99": 0.043066617817885275,
+        "max": 0.04390877330234474
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.0515377831381101,
+        "p95": 0.0718361577638242,
+        "p99": 0.07755961415344446,
+        "max": 0.0789776148392324
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 829,
+        "changedPercent": 0.15991512345679013,
+        "maeRgbCode": 0.0010249485596707819,
+        "rmseRgbCode": 0.041216706229731455,
+        "maxRgbDifference": 8
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 1.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 5.836569095977697,
+        "p95": 5.872106481481481,
+        "p99": 5.896662808641975,
+        "max": 5.9047067901234565
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 5.836569095977697,
+        "p95": 5.872106481481481,
+        "p99": 5.896662808641975,
+        "max": 5.9047067901234565
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 516.7096774193549,
+          "p95": 520.0,
+          "p99": 525.6,
+          "max": 528.0
+        },
+        "16": {
+          "mean": 139.70967741935485,
+          "p95": 142.0,
+          "p99": 142.0,
+          "max": 142.0
+        },
+        "32": {
+          "mean": 42.483870967741936,
+          "p95": 44.5,
+          "p99": 45.0,
+          "max": 45.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.11501533819524991,
+        "p95": 0.14869435457760957,
+        "p99": 0.1675271948975022,
+        "max": 0.1738820935482534
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.06484980952551177,
+        "p95": 0.08160122656679943,
+        "p99": 0.08659726023014426,
+        "max": 0.08789766125765457
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.10759199121374527,
+        "p95": 0.1380772136323816,
+        "p99": 0.14791410195972543,
+        "max": 0.15034131451112998
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 1728,
+        "changedPercent": 0.33333333333333337,
+        "maeRgbCode": 0.002600951646090535,
+        "rmseRgbCode": 0.08918137642599248,
+        "maxRgbDifference": 17
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 2.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 5.840962266029471,
+        "p95": 5.8710455246913575,
+        "p99": 5.884104938271605,
+        "max": 5.889081790123457
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 5.840962266029471,
+        "p95": 5.8710455246913575,
+        "p99": 5.884104938271605,
+        "max": 5.889081790123457
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 516.8709677419355,
+          "p95": 522.0,
+          "p99": 525.5,
+          "max": 527.0
+        },
+        "16": {
+          "mean": 139.61290322580646,
+          "p95": 142.0,
+          "p99": 142.0,
+          "max": 142.0
+        },
+        "32": {
+          "mean": 42.516129032258064,
+          "p95": 45.0,
+          "p99": 45.0,
+          "max": 45.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.15235222976788076,
+        "p95": 0.1754069122702549,
+        "p99": 0.19350424433393243,
+        "max": 0.1996387139352635
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.07304821780319887,
+        "p95": 0.08763266034627465,
+        "p99": 0.09278148913372733,
+        "max": 0.09408255744843547
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.12126023715831953,
+        "p95": 0.14330777892751792,
+        "p99": 0.15298766184343177,
+        "max": 0.1551204657966843
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 2291,
+        "changedPercent": 0.4419367283950617,
+        "maeRgbCode": 0.0032626028806584362,
+        "rmseRgbCode": 0.10106811255032715,
+        "maxRgbDifference": 17
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 0.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 5.975401981282358,
+        "p95": 6.069251543209877,
+        "p99": 6.069251543209877,
+        "max": 6.069251543209877
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 7.457281710473916,
+        "p95": 7.551118827160494,
+        "p99": 7.551118827160494,
+        "max": 7.551118827160494
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 1104.9354838709678,
+          "p95": 1123.0,
+          "p99": 1123.0,
+          "max": 1123.0
+        },
+        "16": {
+          "mean": 416.19354838709677,
+          "p95": 421.0,
+          "p99": 421.7,
+          "max": 422.0
+        },
+        "32": {
+          "mean": 176.5483870967742,
+          "p95": 181.0,
+          "p99": 181.0,
+          "max": 181.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 0.5,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 7.562107974910394,
+        "p95": 7.695408950617284,
+        "p99": 7.695408950617284,
+        "max": 7.695408950617284
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 8.931663181999204,
+        "p95": 9.032214506172838,
+        "p99": 9.032484567901234,
+        "max": 9.032600308641975
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 1223.6451612903227,
+          "p95": 1239.0,
+          "p99": 1239.7,
+          "max": 1240.0
+        },
+        "16": {
+          "mean": 443.51612903225805,
+          "p95": 450.0,
+          "p99": 450.7,
+          "max": 451.0
+        },
+        "32": {
+          "mean": 184.2258064516129,
+          "p95": 188.5,
+          "p99": 189.0,
+          "max": 189.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 3.74268871052704,
+        "p95": 4.000072151891288,
+        "p99": 4.000078027981832,
+        "max": 4.000080508233204
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 1.30412162295111,
+        "p95": 3.8602573550952917,
+        "p99": 3.940104216288814,
+        "max": 3.952746697304729
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.001726460561779,
+        "p95": 4.075919210651975,
+        "p99": 4.106036936613734,
+        "max": 4.108045179076248
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 12555,
+        "changedPercent": 2.421875,
+        "maeRgbCode": 0.08056262860082304,
+        "rmseRgbCode": 2.241076124655755,
+        "maxRgbDifference": 178
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 1.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 9.365933641975309,
+        "p95": 9.518325617283951,
+        "p99": 9.527353395061729,
+        "max": 9.531057098765432
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 10.51741089207487,
+        "p95": 10.658371913580247,
+        "p99": 10.658371913580247,
+        "max": 10.658371913580247
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 1356.225806451613,
+          "p95": 1373.5,
+          "p99": 1376.0,
+          "max": 1376.0
+        },
+        "16": {
+          "mean": 479.06451612903226,
+          "p95": 490.0,
+          "p99": 492.0,
+          "max": 492.0
+        },
+        "32": {
+          "mean": 195.1290322580645,
+          "p95": 200.5,
+          "p99": 201.0,
+          "max": 201.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 4.01091613108357,
+        "p95": 4.020130231193608,
+        "p99": 4.023186963691218,
+        "max": 4.024393827700841
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 1.3789107168916308,
+        "p95": 3.865933661961641,
+        "p99": 3.971353383199036,
+        "max": 3.9740440832699053
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.215993651395444,
+        "p95": 4.402746769061051,
+        "p99": 4.925074729359316,
+        "max": 5.090512424507043
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 24053,
+        "changedPercent": 4.639853395061729,
+        "maeRgbCode": 0.1776755401234568,
+        "rmseRgbCode": 3.427282045160303,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 2.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 13.270957785742732,
+        "p95": 13.40480324074074,
+        "p99": 13.422974537037037,
+        "max": 13.430555555555557
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 14.047988849064117,
+        "p95": 14.113136574074074,
+        "p99": 14.141242283950616,
+        "max": 14.152584876543209
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 1632.2903225806451,
+          "p95": 1640.5,
+          "p99": 1643.7,
+          "max": 1644.0
+        },
+        "16": {
+          "mean": 549.3870967741935,
+          "p95": 557.0,
+          "p99": 560.7,
+          "max": 561.0
+        },
+        "32": {
+          "mean": 213.83870967741936,
+          "p95": 215.0,
+          "p99": 215.0,
+          "max": 215.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 4.069210687995457,
+        "p95": 4.102129984563677,
+        "p99": 4.114906273473831,
+        "max": 4.119825125404924
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 1.343715700833076,
+        "p95": 3.5481938500972103,
+        "p99": 3.6708350110147436,
+        "max": 3.6813516368093024
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.3264409179936107,
+        "p95": 4.567415978571154,
+        "p99": 5.223344152019453,
+        "max": 5.457054163956534
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 35788,
+        "changedPercent": 6.90354938271605,
+        "maeRgbCode": 0.28070859053497943,
+        "rmseRgbCode": 4.3277147810752785,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 0.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 7.464232377538828,
+        "p95": 7.652006172839506,
+        "p99": 7.652006172839506,
+        "max": 7.652006172839506
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 10.068175029868579,
+        "p95": 10.290895061728394,
+        "p99": 10.290895061728394,
+        "max": 10.290895061728394
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 2240.8064516129034,
+          "p95": 2328.0,
+          "p99": 2342.8,
+          "max": 2344.0
+        },
+        "16": {
+          "mean": 1130.5483870967741,
+          "p95": 1192.0,
+          "p99": 1192.0,
+          "max": 1192.0
+        },
+        "32": {
+          "mean": 455.7096774193548,
+          "p95": 476.0,
+          "p99": 476.0,
+          "max": 476.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 0.5,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 10.428887893269613,
+        "p95": 10.810956790123456,
+        "p99": 10.810956790123456,
+        "max": 10.810956790123456
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 12.988600159299086,
+        "p95": 13.238425925925926,
+        "p99": 13.238425925925926,
+        "max": 13.238425925925926
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 2639.3548387096776,
+          "p95": 2721.5,
+          "p99": 2732.0,
+          "max": 2732.0
+        },
+        "16": {
+          "mean": 1216.6774193548388,
+          "p95": 1262.0,
+          "p99": 1262.0,
+          "max": 1262.0
+        },
+        "32": {
+          "mean": 476.5483870967742,
+          "p95": 493.0,
+          "p99": 493.0,
+          "max": 493.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 3.868914424351724,
+        "p95": 4.000518741817883,
+        "p99": 4.001011015475988,
+        "max": 4.001145155870248
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 2.5000888074825425,
+        "p95": 3.9719746313419724,
+        "p99": 3.992903894549108,
+        "max": 3.9941825973283818
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.378078674777441,
+        "p95": 4.23873290963158,
+        "p99": 4.278473042403815,
+        "max": 4.294093615324037
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 18149,
+        "changedPercent": 3.5009645061728394,
+        "maeRgbCode": 0.1122485853909465,
+        "rmseRgbCode": 2.6926147615496774,
+        "maxRgbDifference": 182
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 1.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 14.2168458781362,
+        "p95": 14.57658179012346,
+        "p99": 14.587191358024693,
+        "max": 14.587191358024693
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 16.927693150139387,
+        "p95": 17.311149691358025,
+        "p99": 17.321431327160493,
+        "max": 17.324266975308642
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 3120.3870967741937,
+          "p95": 3207.5,
+          "p99": 3216.3,
+          "max": 3219.0
+        },
+        "16": {
+          "mean": 1311.3548387096773,
+          "p95": 1340.0,
+          "p99": 1342.1,
+          "max": 1343.0
+        },
+        "32": {
+          "mean": 496.7096774193548,
+          "p95": 510.0,
+          "p99": 510.0,
+          "max": 510.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 4.0236172128515495,
+        "p95": 4.045440314364585,
+        "p99": 4.066503263081959,
+        "max": 4.075313090227188
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 2.216125501260298,
+        "p95": 3.966523831852121,
+        "p99": 3.991782673821441,
+        "max": 4.000552143479071
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.4452772097568514,
+        "p95": 4.531430833784813,
+        "p99": 5.11513595942966,
+        "max": 5.340898155388358
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 36877,
+        "changedPercent": 7.113618827160494,
+        "maeRgbCode": 0.2558712705761317,
+        "rmseRgbCode": 4.172167742037162,
+        "maxRgbDifference": 183
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 2.0,
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "motionVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameMotionPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "heatSupportPercentDuringMotion": {
+        "mean": 24.53667612504978,
+        "p95": 24.74266975308642,
+        "p99": 24.74903549382716,
+        "max": 24.749614197530864
+      },
+      "effectSupportPercentDuringMotion": {
+        "mean": 26.33863500597372,
+        "p95": 26.54272762345679,
+        "p99": 26.67974537037037,
+        "max": 26.734953703703702
+      },
+      "activeTileCountsDuringMotion": {
+        "8": {
+          "mean": 4194.387096774193,
+          "p95": 4240.5,
+          "p99": 4243.4,
+          "max": 4244.0
+        },
+        "16": {
+          "mean": 1508.7096774193549,
+          "p95": 1563.0,
+          "p99": 1566.8,
+          "max": 1568.0
+        },
+        "32": {
+          "mean": 510.0,
+          "p95": 510.0,
+          "p99": 510.0,
+          "max": 510.0
+        }
+      },
+      "framewiseDisplacementDifferencePx": {
+        "mean": 4.100727489558533,
+        "p95": 4.139596925713139,
+        "p99": 4.1706341962396465,
+        "max": 4.1837222020092115
+      },
+      "temporalIncrementResidualPx": {
+        "mean": 1.3456924482346855,
+        "p95": 3.406393141568486,
+        "p99": 3.765097922098314,
+        "max": 3.9101269024067076
+      },
+      "temporalIncrementResidualMaxPx": {
+        "mean": 3.4456756562569266,
+        "p95": 4.52417264821135,
+        "p99": 5.2838710350007325,
+        "max": 5.5289982764503325
+      },
+      "midpointImageDifferenceVsUnblurred": {
+        "changedPixels": 64793,
+        "changedPercent": 12.498649691358024,
+        "maeRgbCode": 0.46836998456790124,
+        "rmseRgbCode": 5.724100790614288,
+        "maxRgbDifference": 183
+      }
+    }
+  ],
+  "limits": [
+    "One background/depth map and three diagnostic masks; CPU float32 only.",
+    "Static preblur cost and mask update/build cadence are excluded; dynamic masks need their convolution included.",
+    "Support uses 1-code threshold for heat/tile planning; image displacement evaluation uses all nonzero mask/gradient values.",
+    "No GPU texture filtering, timestamp, or perceptual video evaluation."
+  ]
+}

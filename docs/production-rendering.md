@@ -125,6 +125,14 @@ roadではsigma=2pxでimage MAE=0.0168/255、edge-band curvature p95は0.00784�
 
 blurはart-direction/edge smoothing knobとして有用だが、視覚上の好みや実写品質を数値差だけで決めない。静的maskなら前処理・cache化できるが、dynamic maskではblur convolutionのbuild費と更新頻度が追加される。本試験はGaussian filter費を計算量モデルへ含めず、tile geometryのみ測った。threshold 1/255を使わないexact-zero supportではactive areaがさらに増える可能性がある。図・JSON・再生成コードは [`assets/mask-edge-blur-quality-study.png`](../assets/mask-edge-blur-quality-study.png)、[`assets/mask-edge-blur-tile-support.png`](../assets/mask-edge-blur-tile-support.png)、[`assets/mask-edge-blur-render-comparison.png`](../assets/mask-edge-blur-render-comparison.png)、[`assets/mask-edge-blur-quality-study.json`](../assets/mask-edge-blur-quality-study.json)、[`experiments/mask_edge_blur_quality_study.py`](../experiments/mask_edge_blur_quality_study.py)。CPU image modelでGPU時間は未計測。
 
+### 動くmaskのedge blurと時間誤差
+
+前項のGaussian prefilterをroad、thin waves、dispersed dotsの60fps/0.5秒/31 frame subpixel translationへ拡張した。blurred static maskを先に生成してからframeごとにbilinear shiftし、変位fieldを求めた。時間誤差はblurred候補の隣接frame displacement incrementからunblurred基準のincrementを引いた値。これは時間方向の差であり、主観的flicker scoreではない。active support/tile countは移動全frameで各frame計算し、mean/maxを集計した。
+
+road/σ=2pxのtemporal residual p95は0.0876px、1-code effect support平均5.84%、16px active tile平均139.6で、σ=0の6.11%/146.7より小さかった。一方、thin wavesはσ=2でtemporal residual p95=3.55pxだが、effect support 7.46%→14.05%、16px tiles 416→549（約32%増）。dispersed dotsもresidual 3.41px、support 10.07%→26.34%、tiles 1,131→1,509（約33%増）。mask morphologyによりblurとsubpixel threshold crossingの関係が異なり、輪郭smoothだけで全形状のtemporal stabilityやtile workを改善できない。
+
+blurred maskがunblurred referenceから動くために生じるdifference residualであり、blur自体が不安定かどうかの判定ではない。static convolution費用、dynamic mask blur更新、frame-to-frame知覚評価、GPU timestampは未計測。全frame JSON・render sheet・図・再生成コードは [`assets/mask-edge-blur-temporal-study.json`](../assets/mask-edge-blur-temporal-study.json)、[`assets/mask-edge-blur-temporal-render-sheet.png`](../assets/mask-edge-blur-temporal-render-sheet.png)、[`assets/mask-edge-blur-temporal-study.png`](../assets/mask-edge-blur-temporal-study.png)、[`experiments/mask_edge_blur_temporal_study.py`](../experiments/mask_edge_blur_temporal_study.py)。
+
 ### mask形状によるtile efficiencyの変化
 
 HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR central-difference gradient != 0`として6形状を比較した。支持面積は全ケース6.27〜8.37%と近いが、16px tileで処理する面積はroad 7.09%、single disk 7.51%、four islands 8.59%、clustered islands 10.72%、thin waves 19.80%、dispersed dots 55.94%。単一外接rectangle ROIは同じ順に7.28%、9.68%、33.58%、11.11%、80.00%、100.00%。
