@@ -501,3 +501,11 @@ nominal field計算比0.25/0.0625は低解像度場の画素数だけであり�
 新しいHLSL prototypeは各consumerで温度textureを4回 bilinear sampleし、変位と画像を1 passで作る。代わりにgradientを事前計算する案を、temperature format・gradient format・reuse consumer数ごとにpayload modelで比較した。960×540、R16F温度、RGBA8 source/outputで、bilinear sampleを各4 texel worst caseとしてcache効果なし計数すると、directはconsumerあたり52B/pixel。RG16F勾配precomputeはbuild 36B/pixel、各consumer 36B/pixelで、1 consumerはdirect比138.5%、2で103.8%、3で92.3%。つまり3 consumerを超えて同じ勾配を再利用する場合にのみ、名目payloadが逆転する。RG8勾配では2 consumerから逆転し、RG32Fは6 consumerでもdirectより大きい。
 
 このmodelはtexture cache、圧縮、sampler内の4 texel reuse、dispatch/barrier/transition費、tile culling、実GPU時間を含まない。特にlinear samplerの実DRAM bytesはworst-case 4 texelと一致しない。1 effectのsingle-pass shaderではgradient texture生成を省く案がデータ量上も自然なbaseline。複数consumerが同一fieldを共有する構成ではgradient precomputeを測り、GPU timestampで固定pass費を含むend-to-end crossoverを探す。[条件別JSONと図/再生成code](../assets/thermal-hlsl-pass-cost-model.json)、[比較図](../assets/thermal-hlsl-pass-cost-model.png)、[script](../experiments/thermal_hlsl_pass_cost_model.py)。
+
+### 深度境界をまたぐbilinear屈折sampling
+
+道路背景に不透明な前景signを別depth layerとして重ね、背景/前景ピーク変位4/1、8/2、16/4pxで水平warpした。合成RGBを通常bilinear sampleすると、12pxのdepth-edge帯におけるcross-layer tap weight平均は4.69/9.39/16.62%。source tapを現在pixelと同じdepth classだけに制限し、残りのweightを再正規化、候補weightがゼロなら元pixelへfallbackするedge-aware案ではcross-layer contributionを除去した。既知の背景/前景を別々にwarpしてmask合成するlayer-separated referenceに対し、全画面RGB MAEは通常warpで0.093/0.177/0.333、edge-awareで0.055/0.110/0.217 codeへ低下した。
+
+これはdepth discontinuityの色混合を減らすが、edge-aware filterだけではdisoccluded pixelに隠れていた背景色を生成できず、別plane warp referenceと一致しない。2.5Dで正しいocclusion/parallaxを狙う場合はlayer別source imageとmask/depthの再合成が必要。depth-aware tapsは同一color layer内での漏れ防止に使える補助策であり、欠けた背景復元の代替ではない。
+
+試験はsynthetic opaque sign・stylized background、一定screen warpのCPU stress caseで、実写depth・GPU sampler/timestampは未検証。depth-aware tapsは最大4 tapを同じclassで選び再正規化する処理で、shaderのbranch/costを測っていない。[比較図](../assets/thermal-depth-edge-sampling-study.png)、[全shift render](../assets/thermal-depth-edge-sampling-render.png)、[JSON/script](../assets/thermal-depth-edge-sampling-study.json)、[再生成code](../experiments/thermal_depth_edge_sampling_study.py)。

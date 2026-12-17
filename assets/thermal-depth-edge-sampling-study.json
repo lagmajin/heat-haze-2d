@@ -1,0 +1,75 @@
+{
+  "study": "thermal-depth-edge-cross-layer-sampling",
+  "resolution": [
+    960,
+    540
+  ],
+  "scene": "Road background with synthetic opaque sign panel on a separate foreground depth layer.",
+  "method": "Displacement varies with target depth; compare direct bilinear sampling of composited RGB, same-label depth-aware bilinear taps, and independent per-layer warp/composite reference.",
+  "displacementProfile": "Horizontal Gaussian envelope centered at y=270px, sigma=105px; paired background/foreground peak shifts 4/1, 8/2, and 16/4px.",
+  "results": [
+    {
+      "backgroundShiftPx": 4.0,
+      "foregroundShiftPx": 1.0,
+      "naiveVsLayeredReference": {
+        "maeRgbCode": 0.09279093891382217,
+        "rmseRgbCode": 3.1255316734313965,
+        "maxRgbDifference": 192.55078125,
+        "changedPixels": 978
+      },
+      "depthAwareBilinearVsLayeredReference": {
+        "maeRgbCode": 0.05512604862451553,
+        "rmseRgbCode": 2.5413222312927246,
+        "maxRgbDifference": 189.78602600097656,
+        "changedPixels": 579
+      },
+      "meanCrossLayerBilinearWeightIn12pxEdgeBand": 0.04693010449409485,
+      "depthAwareRejectedCrossLayerWeight": 0.04693010449409485,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundShiftPx": 8.0,
+      "foregroundShiftPx": 2.0,
+      "naiveVsLayeredReference": {
+        "maeRgbCode": 0.17695242166519165,
+        "rmseRgbCode": 4.520229816436768,
+        "maxRgbDifference": 193.0,
+        "changedPixels": 1546
+      },
+      "depthAwareBilinearVsLayeredReference": {
+        "maeRgbCode": 0.11045394092798233,
+        "rmseRgbCode": 3.6421985626220703,
+        "maxRgbDifference": 193.0,
+        "changedPixels": 1111
+      },
+      "meanCrossLayerBilinearWeightIn12pxEdgeBand": 0.0938602089881897,
+      "depthAwareRejectedCrossLayerWeight": 0.0938602089881897,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundShiftPx": 16.0,
+      "foregroundShiftPx": 4.0,
+      "naiveVsLayeredReference": {
+        "maeRgbCode": 0.3328857123851776,
+        "rmseRgbCode": 6.366156101226807,
+        "maxRgbDifference": 193.0,
+        "changedPixels": 2673
+      },
+      "depthAwareBilinearVsLayeredReference": {
+        "maeRgbCode": 0.217017263174057,
+        "rmseRgbCode": 5.216121673583984,
+        "maxRgbDifference": 193.0,
+        "changedPixels": 2091
+      },
+      "meanCrossLayerBilinearWeightIn12pxEdgeBand": 0.16624535620212555,
+      "depthAwareRejectedCrossLayerWeight": 0.16624535620212555,
+      "edgeBandPixels": 19208
+    }
+  ],
+  "limitations": [
+    "Synthetic opaque foreground panel and stylized background; not a calibrated real scene.",
+    "Depth-aware same-label filtering cannot synthesize disoccluded pixels; layer-separated reference uses known hidden foreground/background planes.",
+    "The tests isolate source-color cross-layer leakage; no GPU timing or shader implementation was measured.",
+    "Edge band is fixed at 12px and the displacement is an illustrative stress condition."
+  ]
+}
