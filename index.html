@@ -41,6 +41,10 @@
     .note { border:1px solid #2b3334; border-radius:12px; padding:15px 17px; background:#171b1dcc; }
     .note h2 { margin:0 0 7px; font-size:12px; color:#cdd8d0; font-weight:600; }
     .note p { margin:0; color:#919b96; font-size:12px; line-height:1.65; }
+    .benchmark { padding:16px 20px; border-top:1px solid #30383a; background:#121718; }
+    .benchmark-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .benchmark-head p { margin:0; color:#89958e; font-size:11px; }
+    .benchmark pre { max-height:260px; overflow:auto; margin:12px 0 0; padding:12px; border-radius:8px; background:#0d1112; color:#c3d4ca; font:11px/1.55 ui-monospace,monospace; white-space:pre-wrap; }
     @media(max-width:900px) { .controls{grid-template-columns:repeat(3,1fr)}.controls button{grid-column:span 3} }
     @media(max-width:760px) { main{width:calc(100% - 22px);padding-top:23px} header{align-items:flex-start}.badge{display:none}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.sources{flex-direction:column;gap:12px}.notes{grid-template-columns:1fr}.canvas-wrap{overflow:hidden} }
   </style>
@@ -71,6 +75,10 @@
       <div><label for="lens">輪郭レンズ成分 <span class="value" id="lensOut"></span></label><input id="lens" type="range" min="0" max="100" value="50" step="1"></div>
       <button id="save">PNGを書き出す ↗</button>
     </div>
+    <div class="benchmark">
+      <div class="benchmark-head"><button id="runBenchmark">固定条件でCPU比較</button><p>時刻1.2秒・5回暖機・30フレーム計測。マスク外スキップON/OFFを比較します。</p><button id="downloadBenchmark" hidden>JSON保存</button></div>
+      <pre id="benchmarkResult" aria-live="polite">比較条件を固定して、Canvas参照のフレーム時間とON/OFFの画像差を記録します。</pre>
+    </div>
   </section>
   <div class="notes">
     <article class="note"><h2>入力レイヤー</h2><p>背景、深度、熱源の各画像を独立して指定できます。熱源マスクを指定しない場合は、中央の道路に合わせた熱源を使います。</p></article>
@@ -87,7 +95,7 @@
   const srgbToLinear=new Float32Array(256),linearToSrgb=new Uint8Array(4097);
   for(let i=0;i<256;i++){const v=i/255;srgbToLinear[i]=v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}
   for(let i=0;i<=4096;i++){const v=i/4096,s=v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;linearToSrgb[i]=Math.round(Math.max(0,Math.min(1,s))*255)}
-  let imageData, pixels, depthPixels=null, heatValues=null, heatGradientX=null, heatGradientY=null, customHeatMask=false, raf, t=0;
+  let imageData, pixels, depthPixels=null, heatValues=null, heatGradientX=null, heatGradientY=null, customBackground=false, customHeatMask=false, raf, t=0, benchmarkReport=null, benchmarkRunning=false;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   function drawCover(target,image){
     const factor=Math.max(W/image.naturalWidth,H/image.naturalHeight);
@@ -199,12 +207,44 @@
     ctx.putImageData(out,0,0);
     if(raf)raf=requestAnimationFrame(draw);
   }
+  const median=values=>{const sorted=[...values].sort((a,b)=>a-b),m=Math.floor(sorted.length/2);return sorted.length%2?sorted[m]:(sorted[m-1]+sorted[m])/2};
+  const percentile=(values,p)=>{const sorted=[...values].sort((a,b)=>a-b);return sorted[Math.min(sorted.length-1,Math.ceil(sorted.length*p)-1)]};
+  async function runBenchmark(){
+    if(benchmarkRunning)return;
+    benchmarkRunning=true;const button=document.getElementById('runBenchmark'),result=document.getElementById('benchmarkResult');button.disabled=true;button.textContent='計測中…';
+    const skip=document.getElementById('skipInactive'),savedSkip=skip.checked,savedMode=document.getElementById('viewMode').value,savedRaf=raf;
+    if(savedRaf)cancelAnimationFrame(savedRaf);raf=0;
+    try{
+      document.getElementById('viewMode').value='composite';
+      const speed=Number(controls[2].value),fixedNow=speed===0?0:1200*42/speed;
+      async function measure(skipValue){
+        skip.checked=skipValue;for(let i=0;i<5;i++)draw(fixedNow);
+        await new Promise(resolve=>setTimeout(resolve,0));
+        const samples=[];
+        for(let i=0;i<30;i++){
+          const start=performance.now();draw(fixedNow);samples.push(performance.now()-start);
+          if(i%5===4)await new Promise(resolve=>setTimeout(resolve,0));
+        }
+        return {samplesMs:samples,frame:ctx.getImageData(0,0,W,H).data.slice()};
+      }
+      result.textContent='暖機と30フレーム計測を実行しています…';
+      const enabled=await measure(true),disabled=await measure(false);
+      let changedPixels=0,maxAbsDiff=0,sumAbsDiff=0,channels=0;
+      for(let i=0;i<enabled.frame.length;i+=4){let changed=false;for(let c=0;c<3;c++){const d=Math.abs(enabled.frame[i+c]-disabled.frame[i+c]);if(d)changed=true;maxAbsDiff=Math.max(maxAbsDiff,d);sumAbsDiff+=d;channels++}if(changed)changedPixels++}
+      const round=v=>Number(v.toFixed(3));
+      benchmarkReport={benchmark:'heat-haze-canvas-skip',resolution:{width:W,height:H},fixedTimeSeconds:1.2,warmupFrames:5,measuredFrames:30,samplingMode:document.getElementById('samplingMode').value,inputs:{background:customBackground?'uploaded':'procedural',depthMap:depthPixels?'uploaded':'screen-y fallback',heatMask:customHeatMask?'uploaded':'procedural'},settings:{strengthPx:Number(controls[0].value),noiseScalePx:Number(controls[1].value),speed:Number(controls[2].value),heatWidthPercent:Number(controls[3].value),depthWeightPercent:Number(controls[4].value),lensMixPercent:Number(controls[5].value)},browser:navigator.userAgent,measurements:{skipOn:{medianMs:round(median(enabled.samplesMs)),p95Ms:round(percentile(enabled.samplesMs,.95))},skipOff:{medianMs:round(median(disabled.samplesMs)),p95Ms:round(percentile(disabled.samplesMs,.95))}},imageDifference:{changedRgbPixels:changedPixels,maxAbsDiff:maxAbsDiff,maeRgb:round(sumAbsDiff/channels)},notes:'Synchronous Canvas CPU time in this browser; excludes request scheduling and display. Not GPU timing.'};
+      result.textContent=JSON.stringify(benchmarkReport,null,2);document.getElementById('downloadBenchmark').hidden=false;
+    }catch(error){result.textContent=`計測に失敗しました: ${error.message}`}
+    finally{skip.checked=savedSkip;document.getElementById('viewMode').value=savedMode;raf=requestAnimationFrame(draw);benchmarkRunning=false;button.disabled=false;button.textContent='固定条件でCPU比較'}
+  }
   function update(){controls.forEach((el,i)=>document.getElementById(el.id+'Out').textContent=fmt[i](el.value));}
   controls.forEach(c=>c.addEventListener('input',()=>{update();if(!customHeatMask&&(c.id==='scale'||c.id==='heat'))buildHeatField()}));update();landscape();buildHeatField();raf=requestAnimationFrame(draw);
-  document.getElementById('backgroundFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{drawCover(bg,img);pixels=bg.getImageData(0,0,W,H).data}));
+  document.getElementById('backgroundFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{drawCover(bg,img);pixels=bg.getImageData(0,0,W,H).data;customBackground=true}));
   document.getElementById('depthFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{depthPixels=readLayerPixels(img)}));
   document.getElementById('heatFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{customHeatMask=true;buildHeatField(readLayerPixels(img))}));
   document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a'),mode=document.getElementById('viewMode').value;a.download=mode==='heat'?'heat-source-mask-preview.png':mode==='depth'?'depth-map-preview.png':'heat-haze-study.png';a.href=canvas.toDataURL('image/png');a.click();});
+  document.getElementById('runBenchmark').addEventListener('click',runBenchmark);
+  document.getElementById('downloadBenchmark').addEventListener('click',()=>{if(!benchmarkReport)return;const a=document.createElement('a'),blob=new Blob([JSON.stringify(benchmarkReport,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='heat-haze-canvas-benchmark.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 })();
 </script>
 </body>

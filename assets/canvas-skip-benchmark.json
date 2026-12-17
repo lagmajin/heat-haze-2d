@@ -1,0 +1,40 @@
+{
+  "benchmark": "heat-haze-canvas-skip",
+  "dateUtc": "2026-12-17",
+  "resolution": { "width": 960, "height": 540 },
+  "fixedTimeSeconds": 1.2,
+  "warmupFrames": 5,
+  "measuredFrames": 30,
+  "inputs": {
+    "background": "procedural",
+    "depthMap": "screen-y fallback",
+    "heatMask": "procedural"
+  },
+  "settings": {
+    "strengthPx": 8,
+    "noiseScalePx": 28,
+    "speed": 42,
+    "heatWidthPercent": 30,
+    "depthWeightPercent": 65,
+    "lensMixPercent": 50
+  },
+  "browser": "HeadlessChrome/156.0.0.0 on Linux x86_64",
+  "measurements": {
+    "linear": {
+      "skipOn": { "medianMs": 11.9, "p95Ms": 17.1 },
+      "skipOff": { "medianMs": 17.0, "p95Ms": 19.2 },
+      "imageDifference": { "changedRgbPixels": 0, "maxAbsDiff": 0, "maeRgb": 0 }
+    },
+    "srgb": {
+      "skipOn": { "medianMs": 8.5, "p95Ms": 11.7 },
+      "skipOff": { "medianMs": 15.7, "p95Ms": 19.1 },
+      "imageDifference": { "changedRgbPixels": 0, "maxAbsDiff": 0, "maeRgb": 0 }
+    },
+    "nearest": {
+      "skipOn": { "medianMs": 8.5, "p95Ms": 10.9 },
+      "skipOff": { "medianMs": 15.5, "p95Ms": 17.3 },
+      "imageDifference": { "changedRgbPixels": 0, "maxAbsDiff": 0, "maeRgb": 0 }
+    }
+  },
+  "notes": "Synchronous Canvas CPU time; excludes request scheduling and display. This is not GPU timing. Runs were sequential in one browser session and can be affected by host load."
+}

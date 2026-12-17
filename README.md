@@ -14,6 +14,8 @@
 
 補間方式の比較: [linear-light・sRGB・ニアレスト](assets/sampling-comparison.png)。レイヤー確認用: [熱源マスク](assets/heat-layer-preview.png) / [深度マップ](assets/depth-layer-preview.png)。
 
+デモの「固定条件でCPU比較」ボタンで、固定時刻のフレームを5回暖機した後に30回測り、マスク外スキップON/OFFの中央値・p95と画像差をJSONへ書き出せます。ブラウザー/CPU上のCanvas計測で、GPU計測ではありません。今回の記録は [ベンチマークJSON](assets/canvas-skip-benchmark.json) です。手続き背景にサンプル深度・熱源マスクを使った固定時刻1.2秒のレンダーは [PNG](assets/heat-haze-fixed-frame.png)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

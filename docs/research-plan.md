@@ -47,6 +47,12 @@
 
 透過PNGに白いRGBとマスク濃度をアルファ値として持たせた画像を追加し、通常のグレースケールマスクと比較した。輝度×アルファをマスク値にすることで、同じ初期条件と固定時刻ではRGBA出力チャンネルに差がなかった。透明な領域をRGBだけで読むと誤って白い熱源になるため、アルファを含めた値の読み方を明示する。サンプルは [`assets/sample-road-heat-mask-alpha.png`](../assets/sample-road-heat-mask-alpha.png)。
 
+### 固定条件でマスク外スキップを計測する
+
+デモへ固定時刻のCPUベンチボタンを追加した。HeadlessChrome 156/Linux x86_64で、960×540、時刻1.2秒、線形光補間、強度8px、スケール28px、速度42/100、熱源幅30%、深度影響65%、レンズ混合50%、手続きマスク・背景、5フレーム暖機、30フレーム計測を行った。マスク外スキップON/OFFの中央値は12.35/17.60ms（最初の単独実行）、別の連続方式比較ではlinear-light 11.9/17.0ms、sRGB値8.5/15.7ms、ニアレスト8.5/15.5ms。p95は同方式順に17.1/19.2、11.7/19.1、10.9/17.3ms。いずれもON/OFFのRGB出力差は0画素だった。
+
+単独実行と連続計測で時間が変わるので、中央値を固定性能値とは扱わない。同期Canvas CPU時間でありGPUの効果量ではない。条件を記録したJSONは [`assets/canvas-skip-benchmark.json`](../assets/canvas-skip-benchmark.json)。同じ固定時刻のレンダーは [`assets/heat-haze-fixed-frame.png`](../assets/heat-haze-fixed-frame.png)。
+
 ## 実験記録テンプレート
 
 各比較で以下を記録する。
