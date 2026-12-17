@@ -1,5 +1,13 @@
 # 本番レンダリングへの移行計画
 
+## 温度から屈折へ：薄層光路積分の基準
+
+温度場を屈折へ結ぶ最小モデルとして、一定圧力の理想気体とGladstone–Dale近似から `n(T)-1=(n_air,0-1) T_ambient/T` を置き、背景空気との差分屈折率を光路方向に積分する。薄層・小角近似では偏向角を `alpha ~= grad_perp(OPL)`、投影変位を `f_pixels*(1-z_layer/z_background)*alpha` とする。これにより、screen-space displacementは温度そのものではなく、温度由来の光路長差の横勾配に対応する。
+
+960×540の合成上昇Gaussian plume（300K ambient、最大+80K、光路5m）を256点CPU積分に対して比較した。1/2/4/8点の変位誤差p95は0.00992/0.00229/0.000562/0.000140px。中央の道路画像差も1点でMAE 0.00100/255、4点で0.000071/255だった。1点なら基準比99.61%、4点なら98.44%の積分field評価数を省く名目計数となる。ただしこの場は奥行き方向に滑らかで、N=256も連続積分の真値ではない。層内の急変や乱流に必要な点数を決める結果ではない。
+
+このモデルは直線光路上で一度だけ勾配を積分するfirst-order thin screenで、ray path feedback、熱輸送、乱流、波長依存、実カメラ校正を含まない。sample count×pixel countは演算回数の代理値で、CPU/GPU時間・帯域・shader性能ではない。GPU実装ではまずdepth samplesを固定し、同じ温度場から生成したOPL/変位とlinear-light合成画像をCPU基準に照合してから、実デバイスtimestampを取る。図・JSON・再生成コードは [`assets/thermal-optical-path-integration-study.png`](../assets/thermal-optical-path-integration-study.png)、[`assets/thermal-optical-path-integration-render-sheet.png`](../assets/thermal-optical-path-integration-render-sheet.png)、[`assets/thermal-optical-path-integration-study.json`](../assets/thermal-optical-path-integration-study.json)、[`experiments/thermal_optical_path_integration_study.py`](../experiments/thermal_optical_path_integration_study.py)。
+
 この試作を本番品質へ進めるときは、画質と計算量を同じ入力、解像度、時刻、変位上限で比較する。CPU Canvas は参照実装として残し、最終ターゲットは HLSL を使う GPU のフルスクリーン・パスとする。CUDA は次点候補で、オフライン連番処理や NVIDIA 専用パイプラインが要件になった場合に検討する。
 
 ## 現在の参照実装

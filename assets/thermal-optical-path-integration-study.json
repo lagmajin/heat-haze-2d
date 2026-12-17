@@ -1,0 +1,207 @@
+{
+  "study": "thermal-optical-path-line-integration",
+  "resolution": [
+    960,
+    540
+  ],
+  "physicalModel": {
+    "refractiveIndex": "n(T)-1=(n_air,0-1)*T_ambient/T at constant pressure, assuming ideal-gas density and Gladstone-Dale proportionality.",
+    "opticalPath": "OPL(x,y)=integral_[0,L](n(x,y,z)-n_ambient) dz.",
+    "rayAngle": "small-angle thin-screen approximation alpha ~= gradient_perpendicular(OPL).",
+    "pixelShift": "f_pixels*(1-z_layer/z_background)*alpha; y sign converted from world-up to screen-down."
+  },
+  "parameters": {
+    "ambientTemperatureK": 300.0,
+    "referenceAirRefractivity": 0.000277,
+    "maximumTemperatureRiseK": 80.0,
+    "lineOfSightPathLengthM": 5.0,
+    "layerDepthM": 8.0,
+    "backgroundDepthM": 80.0,
+    "focalLengthPixels": 1200.0,
+    "plumeSigmaXM": 0.2,
+    "plumeVerticalScaleM": 0.8,
+    "centerDriftAcrossPathM": 0.12,
+    "widthGrowthFractionAcrossPath": 0.4,
+    "depthTemperatureDecayExponent": 0.3
+  },
+  "quadratureSamples": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "referenceSamples": 256,
+  "results": [
+    {
+      "lineOfSightSamples": 1,
+      "fieldEvaluationsPerOutputFrame": 518400,
+      "fieldEvaluationReductionVs256": 0.99609375,
+      "displacementErrorPx": {
+        "mean": 0.0017764909425750375,
+        "p95": 0.00992208905518055,
+        "p99": 0.03486337885260582,
+        "max": 0.7305116653442383
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 1197,
+        "changedPercent": 0.2309027777777778,
+        "maeRgbCode": 0.0010037294238683127,
+        "rmseRgbCode": 0.03340078052856992,
+        "maxRgbDifference": 5
+      },
+      "maximumAbsoluteDisplacementPx": 20.942232131958008,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 2,
+      "fieldEvaluationsPerOutputFrame": 1036800,
+      "fieldEvaluationReductionVs256": 0.9921875,
+      "displacementErrorPx": {
+        "mean": 0.00042150996159762144,
+        "p95": 0.00228804606013,
+        "p99": 0.008416044525802135,
+        "max": 0.1783428192138672
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 356,
+        "changedPercent": 0.06867283950617284,
+        "maeRgbCode": 0.0002469135802469136,
+        "rmseRgbCode": 0.015713484026367724,
+        "maxRgbDifference": 1
+      },
+      "maximumAbsoluteDisplacementPx": 20.785247802734375,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 4,
+      "fieldEvaluationsPerOutputFrame": 2073600,
+      "fieldEvaluationReductionVs256": 0.984375,
+      "displacementErrorPx": {
+        "mean": 0.00010394077253295109,
+        "p95": 0.0005624820478260517,
+        "p99": 0.002072859089821577,
+        "max": 0.04410552978515625
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 105,
+        "changedPercent": 0.02025462962962963,
+        "maeRgbCode": 7.073045267489711e-05,
+        "rmseRgbCode": 0.008410139872493031,
+        "maxRgbDifference": 1
+      },
+      "maximumAbsoluteDisplacementPx": 20.739269256591797,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 8,
+      "fieldEvaluationsPerOutputFrame": 4147200,
+      "fieldEvaluationReductionVs256": 0.96875,
+      "displacementErrorPx": {
+        "mean": 2.5878565793391317e-05,
+        "p95": 0.00013998232316225767,
+        "p99": 0.000516318017616868,
+        "max": 0.010982513427734375
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 28,
+        "changedPercent": 0.005401234567901235,
+        "maeRgbCode": 1.8647119341563785e-05,
+        "rmseRgbCode": 0.004318231043096673,
+        "maxRgbDifference": 1
+      },
+      "maximumAbsoluteDisplacementPx": 20.727140426635742,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 16,
+      "fieldEvaluationsPerOutputFrame": 8294400,
+      "fieldEvaluationReductionVs256": 0.9375,
+      "displacementErrorPx": {
+        "mean": 6.450304681493435e-06,
+        "p95": 3.495014607324265e-05,
+        "p99": 0.0001285954931518063,
+        "max": 0.002735137939453125
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 8,
+        "changedPercent": 0.00154320987654321,
+        "maeRgbCode": 5.1440329218107e-06,
+        "rmseRgbCode": 0.0022680460581325722,
+        "maxRgbDifference": 1
+      },
+      "maximumAbsoluteDisplacementPx": 20.72406578063965,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 32,
+      "fieldEvaluationsPerOutputFrame": 16588800,
+      "fieldEvaluationReductionVs256": 0.875,
+      "displacementErrorPx": {
+        "mean": 1.6148533177329227e-06,
+        "p95": 8.765676284383517e-06,
+        "p99": 3.202420339221135e-05,
+        "max": 0.00067901611328125
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 1,
+        "changedPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      },
+      "maximumAbsoluteDisplacementPx": 20.723297119140625,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    },
+    {
+      "lineOfSightSamples": 64,
+      "fieldEvaluationsPerOutputFrame": 33177600,
+      "fieldEvaluationReductionVs256": 0.75,
+      "displacementErrorPx": {
+        "mean": 4.6272208464870346e-07,
+        "p95": 2.4919379484344972e-06,
+        "p99": 9.184628652292304e-06,
+        "max": 0.0001659393310546875
+      },
+      "midpointImageDifferenceVs256": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "maximumAbsoluteDisplacementPx": 20.72310447692871,
+      "temperatureRangeK": [
+        300.0,
+        380.0
+      ]
+    }
+  ],
+  "limits": [
+    "This is a first-order straight-ray thin-screen model; it omits ray-path feedback, turbulence, wavelength dispersion, real camera calibration, heat transfer and air motion.",
+    "Temperature profile is a synthetic rising Gaussian plume. Physical parameters are illustrative ranges, not measurements of the demo scene.",
+    "The 256-sample CPU integration is a numerical reference, not exact continuous integration.",
+    "Field evaluation counts are sample count times output pixels; GPU time, memory traffic, texture filtering and shader implementation are not measured.",
+    "The final image is linear-light bilinear sampling of the same synthetic road background; image differences are not perceptual scores."
+  ]
+}
