@@ -260,3 +260,9 @@ done
 ```
 
 The 8/16/32 px DXIL sizes were 5,084/5,088/5,096 bytes for cull and 6,784/6,796/6,800 for composite. SPIR-V sizes were respectively 2,796 bytes for cull and 6,416 for composite at all three sizes. These small differences are compiler output size only and say nothing about GPU execution time. The 32×32 configuration uses 1,024 threads per group, the D3D compute limit; practical occupancy, Vulkan limits, register pressure, and device support need checking. Larger tiles can reduce group/list overhead while increasing extra covered pixels around thin or scattered masks. Smaller tiles do the reverse and may increase dispatch and atomic/list traffic. Since edge size also changes coverage, compare image parity and total pipeline timestamp, including cull/copy, on the target GPU before selecting a default. All tile cull and composite dispatch parameters must use the same define.
+
+### 8/16/32 px tile-edge nominal payload model
+
+既存の6形状×5寸法support/coverage集計から8/16/32pxを選び、fullscreen早期returnとcopy+cull+tile compositeの名目payload式を同じ960×540条件で再計算した。式はbaseline=`17*N+support`、cull build=`9*N+12*activeTiles`、毎フレーム=`8*N+9*tileCoverage+9*support`。mask listをKフレーム再利用する比は`(cullBuild/K+毎フレーム)/baseline`。全36形状/寸法組×6 reuse数のJSONは [`assets/tile-edge-payload-sweep.json`](../assets/tile-edge-payload-sweep.json)、図は [`assets/tile-edge-payload-sweep.png`](../assets/tile-edge-payload-sweep.png)、再生成コードは [`experiments/tile_edge_payload_sweep.py`](../experiments/tile_edge_payload_sweep.py)。
+
+K=4の分散点比は8px 0.774、16px 0.939、32px 1.118。薄波はそれぞれ0.704/0.740/0.814。roadは0.670/0.671/0.681でほぼ同じ。小タイルはこの式では散在・細形状の過剰coverageを減らすが、active tile数・appendとdispatch件数を増やす。モデルにGPU cache、barrier/dispatch、occupancy、bandwidth、copy overlapを含めないので、速度の結論ではない。実機では同じmask・画質条件でcull/copy/composite全体のtimestampと画像差を測る。
