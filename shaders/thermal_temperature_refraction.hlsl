@@ -1,5 +1,8 @@
 // First GPU path from a normalized temperature-rise texture to a thin-screen
 // refracted image. Prototype only: DXC compilation is not device execution.
+#ifndef HEAT_INDEX_LINEARIZED
+#define HEAT_INDEX_LINEARIZED 0
+#endif
 Texture2D<float4> SourceColor : register(t0); // sRGB SRV, samples are linear RGB
 Texture2D<float> TemperatureRise : register(t1); // linear UNORM/FP texture, normalized deltaT/maxRise
 SamplerState LinearClamp : register(s0);
@@ -10,6 +13,7 @@ cbuffer ThermalRefractionParams : register(b0)
     float4 OutputSize;   // width, height, 1/width, 1/height
     float4 Thermal;      // ambient K, maximum rise K, ambient refractivity (n-1), world m/output pixel
     float4 Projection;   // focal pixels, screen-to-background factor, path length m, max shift px
+    float4 Approximation; // x = ambient linearized index slope, n-units/K; reserved yzw
 };
 
 float3 LinearToSRGB(float3 value)
@@ -21,9 +25,15 @@ float3 LinearToSRGB(float3 value)
 
 float RefractiveIndex(float normalizedRise)
 {
-    float temperatureK = Thermal.x + saturate(normalizedRise) * Thermal.y;
+    float deltaTK = saturate(normalizedRise) * Thermal.y;
+#if HEAT_INDEX_LINEARIZED
+    // First-order expansion around ambient; no temperature reciprocal.
+    return 1.0 + Thermal.z - Approximation.x * deltaTK;
+#else
+    float temperatureK = Thermal.x + deltaTK;
     // Constant-pressure ideal-gas density and Gladstone-Dale approximation.
     return 1.0 + Thermal.z * Thermal.x / max(temperatureK, 1.0);
+#endif
 }
 
 [numthreads(8, 8, 1)]

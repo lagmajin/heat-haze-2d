@@ -515,3 +515,11 @@ nominal field計算比0.25/0.0625は低解像度場の画素数だけであり�
 前項のbicubic ringingを抑えるため、再構成温度へ `max(T, T_ambient)` をかけ、0.5/0.25 sample per axis・0.3px/frame移動31 frameで誤差を再測定した。clampされた画素は全screenの0.256%/0.715%、温度minimumはそれぞれ300Kへ戻った。raw bicubicのminimum 299.90K/298.58Kと比べundershootを消した。active support内displacement p99はhalf 0.00966px、quarter 0.02897pxのまま、temporal increment p99もhalf 0.00966px、quarter 0.01366pxのままで、このsmooth plumeでは観測可能な誤差増加はなかった。
 
 clampは温度下限を保証する簡潔なshader操作候補だが、clamp境界で勾配が変わる可能性がある。今回その差はthreshold内で見えなかったものの、細線mask、強いtemperature noise、実測場には一般化しない。GPU clamp命令やbicubic tap費、sampler artifactも未測定。[図・render比較・JSON・script](../assets/thermal-bicubic-clamp-study.png)、[frame/render sheet](../assets/thermal-bicubic-clamp-render.png)、[JSON](../assets/thermal-bicubic-clamp-study.json)、[再生成code](../experiments/thermal_bicubic_clamp_study.py)。
+
+### 逆温度式のambient一次近似
+
+HLSL exact式 `n-1=Nref*T0/(T0+deltaT)` のdivision/reciprocalを減らす案として、ambient一次展開 `n-1 ~= Nref-(Nref/T0)*deltaT` を比較した。300K、5m path、同じsmooth plumeで最大上昇20/80/150/240Kを試したとき、変位error p99は0.023/0.338/1.10/2.50px。20K上昇では小さいが、80Kでsubpixelを超え、以降さらに広がる。線形式は昇温の強い中心部で屈折率変化を過大評価し、shader defaultのexact式を維持する。
+
+`HEAT_INDEX_LINEARIZED=1` shader variantもDXCでcompileし、DXIL binaryはexact 5,304 bytesから5,224 bytes（−80B）、Vulkan SPIR-Vは4,676から4,564 bytes（−112B）へ小さくなった。これはbinary payload差で、命令latencyやGPU速度の改善を示さない。一次式用の `Approximation.x=Nref/T_ambient` をconstant bufferへ追加した。compile sizeが少し下がっても80Kのimage RMSEは0.826/255、edge最大差は140 codeで、広い合成条件の本番defaultには不適。
+
+実写のambient近傍の数K変動だけを扱うなら一次式を別候補として測れるが、熱プルーム80K等の条件ではexact reciprocalが必要。DXIL/SPIR-V compileのみでdispatch/timingは未実施。温度場・画像・compile結果・再生成scriptは [`assets/thermal-index-linearization-study.png`](../assets/thermal-index-linearization-study.png)、[`assets/thermal-index-linearization-render.png`](../assets/thermal-index-linearization-render.png)、[`assets/thermal-index-linearization-study.json`](../assets/thermal-index-linearization-study.json)、[`experiments/thermal_index_linearization_study.py`](../experiments/thermal_index_linearization_study.py)。

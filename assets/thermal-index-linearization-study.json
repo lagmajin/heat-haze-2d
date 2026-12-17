@@ -1,0 +1,134 @@
+{
+  "study": "thermal-index-exact-vs-ambient-linearized",
+  "resolution": [
+    960,
+    540
+  ],
+  "exact": "n-1=Nref*T_ambient/(T_ambient+deltaT), constant-pressure ideal-gas Gladstone-Dale.",
+  "linearized": "n-1=Nref-(Nref/T_ambient)*deltaT, first-order Taylor expansion at ambient.",
+  "parameters": {
+    "ambientK": 300.0,
+    "referenceRefractivity": 0.000277,
+    "pathM": 5.0,
+    "focalPixels": 1200.0,
+    "maximumPixelDisplacement": 18
+  },
+  "cases": [
+    {
+      "maximumTemperatureRiseK": 20.0,
+      "peakTemperatureK": 320.0,
+      "exactMaxDisplacementPx": 1.6032054442505217,
+      "linearizedMaxDisplacementPx": 1.7028681810937751,
+      "displacementErrorPx": {
+        "mean": 0.002515956232065157,
+        "p95": 0.011657216783166377,
+        "p99": 0.02327077527373142,
+        "max": 0.12420618185959853
+      },
+      "imageDifferenceVsExact": {
+        "changedPixels": 255,
+        "changedPercent": 0.04918981481481481,
+        "maeRgbCode": 0.0002694187242798354,
+        "rmseRgbCode": 0.01773214629833848,
+        "maxRgbDifference": 2
+      },
+      "peakIndexChangeRelativePercent": -0.3638803346660608
+    },
+    {
+      "maximumTemperatureRiseK": 80.0,
+      "peakTemperatureK": 380.0,
+      "exactMaxDisplacementPx": 5.595465332755012,
+      "linearizedMaxDisplacementPx": 6.811472724554957,
+      "displacementErrorPx": {
+        "mean": 0.03580100779463237,
+        "p95": 0.16189548093120032,
+        "p99": 0.3383579504599708,
+        "max": 1.656030826678867
+      },
+      "imageDifferenceVsExact": {
+        "changedPixels": 3026,
+        "changedPercent": 0.5837191358024691,
+        "maeRgbCode": 0.012745627572016461,
+        "rmseRgbCode": 0.8256606657576852,
+        "maxRgbDifference": 140
+      },
+      "peakIndexChangeRelativePercent": -5.822085355164051
+    },
+    {
+      "maximumTemperatureRiseK": 150.0,
+      "peakTemperatureK": 450.0,
+      "exactMaxDisplacementPx": 9.202589017001104,
+      "linearizedMaxDisplacementPx": 12.771511358518062,
+      "displacementErrorPx": {
+        "mean": 0.111739381585711,
+        "p95": 0.4925465169392611,
+        "p99": 1.1018502196056636,
+        "max": 4.876851920149194
+      },
+      "imageDifferenceVsExact": {
+        "changedPixels": 4698,
+        "changedPercent": 0.9062499999999999,
+        "maeRgbCode": 0.03281700102880659,
+        "rmseRgbCode": 1.6454726906012154,
+        "maxRgbDifference": 179
+      },
+      "peakIndexChangeRelativePercent": -20.468268826956017
+    },
+    {
+      "maximumTemperatureRiseK": 240.0,
+      "peakTemperatureK": 540.0,
+      "exactMaxDisplacementPx": 12.937757661931615,
+      "linearizedMaxDisplacementPx": 20.434418173664866,
+      "displacementErrorPx": {
+        "mean": 0.2485685469607163,
+        "p95": 1.0779046510788561,
+        "p99": 2.503570957567186,
+        "max": 10.146931447114758
+      },
+      "imageDifferenceVsExact": {
+        "changedPixels": 8070,
+        "changedPercent": 1.556712962962963,
+        "maeRgbCode": 0.03247878086419753,
+        "rmseRgbCode": 1.306715648883504,
+        "maxRgbDifference": 179
+      },
+      "peakIndexChangeRelativePercent": -52.39876819691639
+    }
+  ],
+  "shaderCompile": [
+    {
+      "indexModel": "exact",
+      "target": "dxil",
+      "returnCode": 0,
+      "binaryBytes": 5304,
+      "stderr": ""
+    },
+    {
+      "indexModel": "exact",
+      "target": "spirv",
+      "returnCode": 0,
+      "binaryBytes": 4676,
+      "stderr": ""
+    },
+    {
+      "indexModel": "linearized",
+      "target": "dxil",
+      "returnCode": 0,
+      "binaryBytes": 5224,
+      "stderr": ""
+    },
+    {
+      "indexModel": "linearized",
+      "target": "spirv",
+      "returnCode": 0,
+      "binaryBytes": 4564,
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "Synthetic smooth plume and single background; no measured temperature/pressure data.",
+    "DXC binary sizes do not predict execution time; GPU dispatch is unavailable.",
+    "The linear model is a Taylor approximation and its slope error grows as temperature departs from ambient.",
+    "Metrics use the exact model as reference; perception and temporal stability are not measured."
+  ]
+}
