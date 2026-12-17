@@ -13,7 +13,7 @@
       "backend": "dxil",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e8.dxil",
       "bytes": 5084,
-      "sha256": "5f62a30e9731bfd6b29fd6eb94dae3b8f95d7137547746523a8644eeadd03c88",
+      "sha256": "b40de4d4412328be1bf81783340e4e33a92bfcf51aab6614f169555a9c29e376",
       "compile_command": "dxc -D HEAT_TILE_EDGE=8 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e8.dxil shaders/heat_haze_tile_cull.hlsl",
       "dxil_validator": "passed"
     },
@@ -22,8 +22,8 @@
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e8.spv",
-      "bytes": 2796,
-      "sha256": "e55695109a8c16cc8e74e81834bba33ad5c72d7a78572cb3bdba3bcbbb17b291",
+      "bytes": 2740,
+      "sha256": "10cc850245f64e85889e45a9bb365144521e4fb52a6969781753ce7b6536b2aa",
       "compile_command": "dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -D HEAT_TILE_EDGE=8 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e8.spv shaders/heat_haze_tile_cull.hlsl",
       "spirv_compile": "passed"
     },
@@ -53,7 +53,7 @@
       "backend": "dxil",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e16.dxil",
       "bytes": 5088,
-      "sha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123",
+      "sha256": "04b4dc2b5eaf4cfe3cb068dc550c41df50a2738db2e04f96ddf152a1750b2601",
       "compile_command": "dxc -D HEAT_TILE_EDGE=16 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e16.dxil shaders/heat_haze_tile_cull.hlsl",
       "dxil_validator": "passed"
     },
@@ -62,8 +62,8 @@
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e16.spv",
-      "bytes": 2796,
-      "sha256": "a223677f59ef0bb0ef03ea481ca67cf332819b46f446bf39794e14bd17f4e611",
+      "bytes": 2740,
+      "sha256": "8dfcc0c70776c044d2684a63eadc2642f58da7f08e6f9e861e8c2bae410fa0eb",
       "compile_command": "dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -D HEAT_TILE_EDGE=16 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e16.spv shaders/heat_haze_tile_cull.hlsl",
       "spirv_compile": "passed"
     },
@@ -93,7 +93,7 @@
       "backend": "dxil",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e32.dxil",
       "bytes": 5096,
-      "sha256": "d11a9b57eec0f595c106c321e663cf78f12f7a32788acb0224622fa7f17ccd93",
+      "sha256": "7e579f5e8aa29f0359d52b74d06e2329c2219a59945c8257dad6b30e8787ce42",
       "compile_command": "dxc -D HEAT_TILE_EDGE=32 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e32.dxil shaders/heat_haze_tile_cull.hlsl",
       "dxil_validator": "passed"
     },
@@ -102,8 +102,8 @@
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
       "path": "assets/tile-edge-variants/heat_haze_tile_cull-e32.spv",
-      "bytes": 2796,
-      "sha256": "592cd31c729fe0c5b234758c7d1f992cf3f8d1aa86ad471281c08b070a091f14",
+      "bytes": 2740,
+      "sha256": "0fb3083f00ed2c62d70f6121073cc34182d85bbfc14043ead7b709576f36bdd8",
       "compile_command": "dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -D HEAT_TILE_EDGE=32 -T cs_6_0 -E CSMain -O3 -Fo assets/tile-edge-variants/heat_haze_tile_cull-e32.spv shaders/heat_haze_tile_cull.hlsl",
       "spirv_compile": "passed"
     },

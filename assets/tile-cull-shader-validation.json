@@ -10,11 +10,11 @@
   "outputs": {
     "DXIL": {
       "bytes": 5088,
-      "sha256": "15d6a17b4e865f22e04698d9e7d0aef5b0612823b8ba5c53582b4dce96952f1d"
+      "sha256": "04b4dc2b5eaf4cfe3cb068dc550c41df50a2738db2e04f96ddf152a1750b2601"
     },
     "SPIR-V 1.2": {
-      "bytes": 2796,
-      "sha256": "eaebd30d472755604693098dcb282969dd1e5493bc36f33493257240a4f694ef"
+      "bytes": 2740,
+      "sha256": "8dfcc0c70776c044d2684a63eadc2642f58da7f08e6f9e861e8c2bae410fa0eb"
     }
   },
   "dxilValidation": "dxv validation succeeded",

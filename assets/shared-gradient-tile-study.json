@@ -13,6 +13,8 @@
   "sharedElement": "float (4 bytes)",
   "geometryValidation": {
     "cases": 867,
+    "gradientAllExact": true,
+    "supportComparatorAllExact": true,
     "allExact": true,
     "widthAndHeightValues": [
       1,
@@ -39,92 +41,110 @@
       {
         "mask": "road",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "road",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "road",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "single_disk",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "single_disk",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "single_disk",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "four_islands",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "four_islands",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "four_islands",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "clustered_islands",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "clustered_islands",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "clustered_islands",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "thin_waves",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "thin_waves",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "thin_waves",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "dispersed_dots",
         "edge": 8,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "dispersed_dots",
         "edge": 16,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       },
       {
         "mask": "dispersed_dots",
         "edge": 32,
-        "exact": true
+        "gradientExact": true,
+        "supportExact": true
       }
     ]
   },
@@ -480,8 +500,8 @@
         "edgePixels": 8,
         "shader": "heat_haze_tile_cull",
         "backend": "dxil",
-        "bytes": 5352,
-        "sha256": "e4d4b5ab39ce809468ec3042a41fbcca2bc8dde9078775be7348f139a7842c86",
+        "bytes": 5328,
+        "sha256": "982d7559447a0a69257a052bbb7eea6138a9d0ed0cce6d769e95bdbf0a614b49",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e8.dxil",
         "dxilValidator": "passed"
       },
@@ -489,8 +509,8 @@
         "edgePixels": 8,
         "shader": "heat_haze_tile_cull",
         "backend": "spirv",
-        "bytes": 3936,
-        "sha256": "1baed3ad0e53249c582d5840f2d306b79484edf7ced37f4e4ad5e0afd50c667f",
+        "bytes": 3796,
+        "sha256": "e6024755d2790c4dba2bcf110a4cad13b800248c05da4707909a3af11a46bfd3",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e8.spv",
         "dxilValidator": null
       },
@@ -516,8 +536,8 @@
         "edgePixels": 16,
         "shader": "heat_haze_tile_cull",
         "backend": "dxil",
-        "bytes": 5360,
-        "sha256": "11f27fd2975d194e3a766e00baf248be0aab3ca3fcf576685019a6c99248a0e2",
+        "bytes": 5340,
+        "sha256": "e9cb07a590e5c7aec8c6afeef3d9e4608d191a352673885c5d7f1ce7d15e8c1a",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e16.dxil",
         "dxilValidator": "passed"
       },
@@ -525,8 +545,8 @@
         "edgePixels": 16,
         "shader": "heat_haze_tile_cull",
         "backend": "spirv",
-        "bytes": 3936,
-        "sha256": "f50fcf78c45015b621453596149b18f70ec105c6e1b07677239e9b18814d2e09",
+        "bytes": 3796,
+        "sha256": "485e4a0e8cdb53a24b9c3f6fa216d75a0b189c4ba1645630705a0256439e441f",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e16.spv",
         "dxilValidator": null
       },
@@ -552,8 +572,8 @@
         "edgePixels": 32,
         "shader": "heat_haze_tile_cull",
         "backend": "dxil",
-        "bytes": 5384,
-        "sha256": "cba60dde253026c7870f5a4070221a1ccc518bcf7452d7685c988a49b502cdfa",
+        "bytes": 5348,
+        "sha256": "fa4732f7f8dc6b0b950045b572aadfb5da8e35d643355fec5ac5f7326efe2265",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e32.dxil",
         "dxilValidator": "passed"
       },
@@ -561,8 +581,8 @@
         "edgePixels": 32,
         "shader": "heat_haze_tile_cull",
         "backend": "spirv",
-        "bytes": 3936,
-        "sha256": "2a1a84c4521f3907e2700ae874c3563f1e6e439ee5f80b1a67e1e728a5930c6b",
+        "bytes": 3796,
+        "sha256": "f837f4f13e0c39aca27dd741d34d13162cbd182b55d08fbd0f9dbd56b876cdc3",
         "path": "assets/shared-gradient-shader-variants/heat_haze_tile_cull-e32.spv",
         "dxilValidator": null
       },
@@ -585,6 +605,26 @@
         "dxilValidator": null
       }
     ]
+  },
+  "cullSupportOpcodeComparison": {
+    "baselineCommit": "27dbeb0",
+    "edgePixels": 16,
+    "beforeRawGradientForCullSupport": {
+      "fsub": 2,
+      "fmul": 2,
+      "fcmp": 3,
+      "textureLoadCallsites": 1,
+      "dxilBytes": 5360,
+      "source": "pre-optimization shared-halo shader"
+    },
+    "afterNeighborEqualityPredicate": {
+      "fsub": 0,
+      "fmul": 0,
+      "fcmp": 3,
+      "textureLoadCallsites": 1,
+      "dxilBytes": 5340,
+      "source": "optimized shared-halo shader"
+    }
   },
   "limits": [
     "Exact CPU central-difference geometry; HLSL was compile-validated but not executed on GPU.",

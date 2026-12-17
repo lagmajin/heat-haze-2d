@@ -7,15 +7,15 @@
       "shader": "heat_haze_tile_cull",
       "backend": "dxil",
       "bytes": 5088,
-      "sha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123",
+      "sha256": "04b4dc2b5eaf4cfe3cb068dc550c41df50a2738db2e04f96ddf152a1750b2601",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive0.dxil"
     },
     {
       "gradientMode": "precomputed-texture",
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
-      "bytes": 2796,
-      "sha256": "a223677f59ef0bb0ef03ea481ca67cf332819b46f446bf39794e14bd17f4e611",
+      "bytes": 2740,
+      "sha256": "8dfcc0c70776c044d2684a63eadc2642f58da7f08e6f9e861e8c2bae410fa0eb",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive0.spv"
     },
     {
@@ -38,16 +38,16 @@
       "gradientMode": "derived-from-R8-mask",
       "shader": "heat_haze_tile_cull",
       "backend": "dxil",
-      "bytes": 5040,
-      "sha256": "d6f143a6972a690ad2eff1f8671ac254c82d426865c62435d97bcc791015ed13",
+      "bytes": 5008,
+      "sha256": "e575656ef8abc208349a33c7dca8581a9a4d2fd0b5b7426ae86c7f58712b758f",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive1.dxil"
     },
     {
       "gradientMode": "derived-from-R8-mask",
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
-      "bytes": 4188,
-      "sha256": "7db175f235f83a889dfb61e2a06f2c6188ff818be37ba5dc8d0b2b911bd9e457",
+      "bytes": 4048,
+      "sha256": "08c133fd21454cd9a4a0b3e59f7b451bf5e8cdbf736b63015c75f80fe5997b26",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive1.spv"
     },
     {
@@ -71,15 +71,15 @@
       "shader": "heat_haze_tile_cull",
       "backend": "dxil",
       "bytes": 5104,
-      "sha256": "54e70a5a0c5ccde4f128dcabb62d5b8e899c45e6fb23b8cb9ca1b623b002e953",
+      "sha256": "b7be358a517ead06efbf9acb8e72c7e4872f72d6ea198847bf179f898e54dc4b",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-gradient2.dxil"
     },
     {
       "gradientMode": "RG8-UNORM-zero-centered",
       "shader": "heat_haze_tile_cull",
       "backend": "spirv",
-      "bytes": 2852,
-      "sha256": "64ed130f4f8db687820f697cfc05fa944501f8027154603fb588eed30e9febb8",
+      "bytes": 2796,
+      "sha256": "b5ebe80b7ddc529c0182756c465815e6e5185cb0137cc9457e25c17334f69650",
       "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-gradient2.spv"
     },
     {

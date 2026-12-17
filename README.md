@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+cull側はgradient値を生成せず`right != left || down != up`で同じsupportを判定するよう最適化しました。DXIL静的IRでfsub/fmul各2件を除去、867端数寸法条件と6 maskでsupport一致です。[比較値](assets/shared-gradient-tile-study.json)。
+
 1px halo付きshared-memory tileからgradientを計算するHLSL案を追加しました。端数寸法867条件と6種maskでCPU gradient一致、DXIL/SPIR-V 12変種をcompile検証しました。[payload/共有memory比較図](assets/shared-gradient-tile-model.png)、[JSON](assets/shared-gradient-tile-study.json)、[再生成・compile script](experiments/shared_gradient_tile_study.py)。GPU時間ではありません。
 
 DXIL最適化後のdirect-gradient callsiteを数え、cull/compositeのtexture Loadが2→5/3→6になることを確認しました。[DXIL JSON](assets/dxil-gradient-opcode-study.json)、[再生成スクリプト](experiments/dxil_gradient_opcode_study.py)。静的命令列でありGPU時間ではありません。

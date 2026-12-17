@@ -15,11 +15,11 @@
     "heat_haze_tile_cull": {
       "dxil": {
         "bytes": 5088,
-        "sha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123"
+        "sha256": "04b4dc2b5eaf4cfe3cb068dc550c41df50a2738db2e04f96ddf152a1750b2601"
       },
       "spv": {
-        "bytes": 2796,
-        "sha256": "a223677f59ef0bb0ef03ea481ca67cf332819b46f446bf39794e14bd17f4e611"
+        "bytes": 2740,
+        "sha256": "8dfcc0c70776c044d2684a63eadc2642f58da7f08e6f9e861e8c2bae410fa0eb"
       }
     },
     "heat_haze_tile_composite": {

@@ -323,3 +323,9 @@ direct R8 pathの隣接texture loadをgroup内で再利用する案をcull/compo
 shared pathの論理R8 global loadsはcull全画面でdirect 5-load pathの31.5%/25.5%/22.7%（edge 8/16/32）。compositeはactive tileのhalo重複と端数pad込みで形状依存し、この6 maskではおよそ22.5〜31.8%。その代わりgroupshared floatはgroupあたり400/1,296/4,624 bytes（8/16/32 edge）。cullのgroup barrierは2→3、compositeは0→1となる。DXC 1.10.2611で3 edge×2 shaderのDXIL/SPIR-V計12本を生成しDXIL validator通過。sizes/hashesはJSON内に記録。32pxは1,024 thread/group上限条件も同時に持つ。
 
 load数削減だけで速いとは判断できない。共有memory read、barrier latency、loop predicates、address arithmetic、occupancy、cacheのdirect R8再利用を含めない論理モデルだからである。GPUで同じ入力/画像を比較し、cull+composite全体timestamp、必要ならtexture/global load counterとoccupancyを取る。
+
+### cullでgradientを算出せずsupportだけ判定する
+
+cull prepassはgradient値をcompositeへ渡さず、active tile判定に`gradient != 0`だけを使う。R8 UNORM maskの同じ正規化値同士を比較するため、中央差分のゼロ判定は`right == left && down == up`と等価であり、浮動小数差分値そのものを作らずにsupportを判定できる。shared tile pathをこのpredicateへ変え、幅/高さ1〜129から選んだ867寸法/edgeケース、実mask6種×edge3でgradientおよびsupportをCPU一致させた。
+
+DXIL edge16の静的callsite比較では、旧shared cullの`fsub` 2・`fmul` 2が0・0となり、`fcmp`は3のまま。DXILは5,360→5,340 bytes。textureLoad callsiteは1で同数。これは静的命令列とバイナリサイズで、実GPU時間の測定ではない。再現できるよう旧ソースcommitとcountsを [`assets/shared-gradient-tile-study.json`](../assets/shared-gradient-tile-study.json) に記録し、[study script](../experiments/shared_gradient_tile_study.py)で現版をコンパイルして計測する。

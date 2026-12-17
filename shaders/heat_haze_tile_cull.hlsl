@@ -74,9 +74,11 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
 #if HEAT_HAZE_SHARED_GRADIENT
         uint2 sharedCenter = groupThreadId.xy + 1;
         float heat = SharedHeat[sharedCenter.y][sharedCenter.x];
-        float2 gradient = float2(
-            (SharedHeat[sharedCenter.y][sharedCenter.x + 1] - SharedHeat[sharedCenter.y][sharedCenter.x - 1]) * 0.5,
-            (SharedHeat[sharedCenter.y + 1][sharedCenter.x] - SharedHeat[sharedCenter.y - 1][sharedCenter.x]) * 0.5);
+        float left = SharedHeat[sharedCenter.y][sharedCenter.x - 1];
+        float right = SharedHeat[sharedCenter.y][sharedCenter.x + 1];
+        float up = SharedHeat[sharedCenter.y - 1][sharedCenter.x];
+        float down = SharedHeat[sharedCenter.y + 1][sharedCenter.x];
+        bool hasGradient = (right != left) || (down != up);
 #elif HEAT_HAZE_DERIVE_GRADIENT
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         uint2 leftCoord = uint2(dispatchId.x > 0 ? dispatchId.x - 1 : dispatchId.x, dispatchId.y);
@@ -87,15 +89,17 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
         float right = dispatchId.x + 1 < OutputSize.x ? HeatMask.Load(int3(rightCoord, 0)) : heat;
         float up = dispatchId.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
         float down = dispatchId.y + 1 < OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
-        float2 gradient = float2((right - left) * 0.5, (down - up) * 0.5);
+        bool hasGradient = (right != left) || (down != up);
 #elif HEAT_HAZE_GRADIENT_UNORM_BIASED
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0)) - (128.0 / 255.0);
+        bool hasGradient = any(gradient != 0.0);
 #else
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
+        bool hasGradient = any(gradient != 0.0);
 #endif
-        if (heat > 0.0 || any(gradient != 0.0))
+        if (heat > 0.0 || hasGradient)
             InterlockedOr(GroupHasEffect, 1);
     }
 
