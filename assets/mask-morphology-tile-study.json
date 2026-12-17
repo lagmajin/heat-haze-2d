@@ -1,0 +1,648 @@
+{
+  "study": "heat-mask-morphology-active-tile-sweep",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "tileSizesPixels": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "maskCases": [
+    {
+      "name": "road",
+      "source": "assets/sample-road-heat-mask.png"
+    },
+    {
+      "name": "single_disk",
+      "source": "synthetic centered disk, radius 101px"
+    },
+    {
+      "name": "four_islands",
+      "source": "synthetic four disks, radius 50px"
+    },
+    {
+      "name": "clustered_islands",
+      "source": "synthetic 4x4 disks, radius 25px"
+    },
+    {
+      "name": "thin_waves",
+      "source": "synthetic four thin sinusoidal curves, width 7px"
+    },
+    {
+      "name": "dispersed_dots",
+      "source": "synthetic 20x20 grid of disks, radius 5px"
+    }
+  ],
+  "activeRule": "A tile is active if any pixel has nonzero heat or nonzero central-difference mask gradient.",
+  "results": [
+    {
+      "maskName": "road",
+      "tileSize": 4,
+      "heatPixels": 32130,
+      "effectSupportPixels": 32673,
+      "effectSupportPercent": 6.302662037037036,
+      "activeTiles": 2111,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 33776,
+      "tileCoveragePercent": 6.515432098765432,
+      "tileOverdrawVsSupport": 1.0337587610565298,
+      "outputBoundsXYXY": [
+        400,
+        312,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.037037037037037,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "road",
+      "tileSize": 8,
+      "heatPixels": 32130,
+      "effectSupportPixels": 32673,
+      "effectSupportPercent": 6.302662037037036,
+      "activeTiles": 554,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 34816,
+      "tileCoveragePercent": 6.716049382716049,
+      "tileOverdrawVsSupport": 1.0655893245187158,
+      "outputBoundsXYXY": [
+        400,
+        312,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.037037037037037,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "road",
+      "tileSize": 16,
+      "heatPixels": 32130,
+      "effectSupportPixels": 32673,
+      "effectSupportPercent": 6.302662037037036,
+      "activeTiles": 146,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 36736,
+      "tileCoveragePercent": 7.08641975308642,
+      "tileOverdrawVsSupport": 1.1243534416796743,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.28395061728395,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "road",
+      "tileSize": 32,
+      "heatPixels": 32130,
+      "effectSupportPixels": 32673,
+      "effectSupportPercent": 6.302662037037036,
+      "activeTiles": 46,
+      "totalTiles": 510,
+      "tileCoveragePixels": 46336,
+      "tileCoveragePercent": 8.938271604938272,
+      "tileOverdrawVsSupport": 1.4181740274844672,
+      "outputBoundsXYXY": [
+        384,
+        288,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 9.333333333333334,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "road",
+      "tileSize": 64,
+      "heatPixels": 32130,
+      "effectSupportPixels": 32673,
+      "effectSupportPercent": 6.302662037037036,
+      "activeTiles": 15,
+      "totalTiles": 135,
+      "tileCoveragePixels": 54528,
+      "tileCoveragePercent": 10.518518518518519,
+      "tileOverdrawVsSupport": 1.6689009273712239,
+      "outputBoundsXYXY": [
+        384,
+        256,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 10.518518518518519,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "single_disk",
+      "tileSize": 4,
+      "heatPixels": 32017,
+      "effectSupportPixels": 32589,
+      "effectSupportPercent": 6.286458333333334,
+      "activeTiles": 2120,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 33920,
+      "tileCoveragePercent": 6.5432098765432105,
+      "tileOverdrawVsSupport": 1.0408420019024824,
+      "outputBoundsXYXY": [
+        376,
+        232,
+        584,
+        440
+      ],
+      "outputBoundsPercent": 8.345679012345679,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "single_disk",
+      "tileSize": 8,
+      "heatPixels": 32017,
+      "effectSupportPixels": 32589,
+      "effectSupportPercent": 6.286458333333334,
+      "activeTiles": 552,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 35328,
+      "tileCoveragePercent": 6.814814814814815,
+      "tileOverdrawVsSupport": 1.0840467642456044,
+      "outputBoundsXYXY": [
+        376,
+        232,
+        584,
+        440
+      ],
+      "outputBoundsPercent": 8.345679012345679,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "single_disk",
+      "tileSize": 16,
+      "heatPixels": 32017,
+      "effectSupportPixels": 32589,
+      "effectSupportPercent": 6.286458333333334,
+      "activeTiles": 152,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 38912,
+      "tileCoveragePercent": 7.506172839506172,
+      "tileOverdrawVsSupport": 1.1940225229371875,
+      "outputBoundsXYXY": [
+        368,
+        224,
+        592,
+        448
+      ],
+      "outputBoundsPercent": 9.679012345679013,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "single_disk",
+      "tileSize": 32,
+      "heatPixels": 32017,
+      "effectSupportPixels": 32589,
+      "effectSupportPercent": 6.286458333333334,
+      "activeTiles": 44,
+      "totalTiles": 510,
+      "tileCoveragePixels": 45056,
+      "tileCoveragePercent": 8.691358024691358,
+      "tileOverdrawVsSupport": 1.3825523949799012,
+      "outputBoundsXYXY": [
+        352,
+        224,
+        608,
+        448
+      ],
+      "outputBoundsPercent": 11.06172839506173,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "single_disk",
+      "tileSize": 64,
+      "heatPixels": 32017,
+      "effectSupportPixels": 32589,
+      "effectSupportPercent": 6.286458333333334,
+      "activeTiles": 16,
+      "totalTiles": 135,
+      "tileCoveragePixels": 65536,
+      "tileCoveragePercent": 12.641975308641976,
+      "tileOverdrawVsSupport": 2.0109853017889474,
+      "outputBoundsXYXY": [
+        320,
+        192,
+        640,
+        448
+      ],
+      "outputBoundsPercent": 15.802469135802468,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "four_islands",
+      "tileSize": 4,
+      "heatPixels": 31380,
+      "effectSupportPixels": 32516,
+      "effectSupportPercent": 6.272376543209876,
+      "activeTiles": 2192,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 35072,
+      "tileCoveragePercent": 6.765432098765432,
+      "tileOverdrawVsSupport": 1.0786074547914872,
+      "outputBoundsXYXY": [
+        208,
+        112,
+        752,
+        428
+      ],
+      "outputBoundsPercent": 33.160493827160494,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "four_islands",
+      "tileSize": 8,
+      "heatPixels": 31380,
+      "effectSupportPixels": 32516,
+      "effectSupportPercent": 6.272376543209876,
+      "activeTiles": 598,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 38272,
+      "tileCoveragePercent": 7.382716049382716,
+      "tileOverdrawVsSupport": 1.1770205437323165,
+      "outputBoundsXYXY": [
+        208,
+        112,
+        752,
+        432
+      ],
+      "outputBoundsPercent": 33.58024691358025,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "four_islands",
+      "tileSize": 16,
+      "heatPixels": 31380,
+      "effectSupportPixels": 32516,
+      "effectSupportPercent": 6.272376543209876,
+      "activeTiles": 174,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 44544,
+      "tileCoveragePercent": 8.592592592592592,
+      "tileOverdrawVsSupport": 1.3699101980563415,
+      "outputBoundsXYXY": [
+        208,
+        112,
+        752,
+        432
+      ],
+      "outputBoundsPercent": 33.58024691358025,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "four_islands",
+      "tileSize": 32,
+      "heatPixels": 31380,
+      "effectSupportPixels": 32516,
+      "effectSupportPercent": 6.272376543209876,
+      "activeTiles": 60,
+      "totalTiles": 510,
+      "tileCoveragePixels": 61440,
+      "tileCoveragePercent": 11.851851851851853,
+      "tileOverdrawVsSupport": 1.8895313076639193,
+      "outputBoundsXYXY": [
+        192,
+        96,
+        768,
+        448
+      ],
+      "outputBoundsPercent": 39.111111111111114,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "four_islands",
+      "tileSize": 64,
+      "heatPixels": 31380,
+      "effectSupportPixels": 32516,
+      "effectSupportPercent": 6.272376543209876,
+      "activeTiles": 20,
+      "totalTiles": 135,
+      "tileCoveragePixels": 81920,
+      "tileCoveragePercent": 15.802469135802468,
+      "tileOverdrawVsSupport": 2.519375076885226,
+      "outputBoundsXYXY": [
+        192,
+        64,
+        768,
+        448
+      ],
+      "outputBoundsPercent": 42.66666666666667,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "tileSize": 4,
+      "heatPixels": 31376,
+      "effectSupportPixels": 33680,
+      "effectSupportPercent": 6.496913580246913,
+      "activeTiles": 2448,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 39168,
+      "tileCoveragePercent": 7.555555555555555,
+      "tileOverdrawVsSupport": 1.1629453681710213,
+      "outputBoundsXYXY": [
+        384,
+        212,
+        620,
+        448
+      ],
+      "outputBoundsPercent": 10.743827160493828,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "tileSize": 8,
+      "heatPixels": 31376,
+      "effectSupportPixels": 33680,
+      "effectSupportPercent": 6.496913580246913,
+      "activeTiles": 728,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 46592,
+      "tileCoveragePercent": 8.987654320987655,
+      "tileOverdrawVsSupport": 1.383372921615202,
+      "outputBoundsXYXY": [
+        384,
+        208,
+        624,
+        448
+      ],
+      "outputBoundsPercent": 11.11111111111111,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "tileSize": 16,
+      "heatPixels": 31376,
+      "effectSupportPixels": 33680,
+      "effectSupportPercent": 6.496913580246913,
+      "activeTiles": 217,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 55552,
+      "tileCoveragePercent": 10.716049382716049,
+      "tileOverdrawVsSupport": 1.6494061757719716,
+      "outputBoundsXYXY": [
+        384,
+        208,
+        624,
+        448
+      ],
+      "outputBoundsPercent": 11.11111111111111,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "tileSize": 32,
+      "heatPixels": 31376,
+      "effectSupportPixels": 33680,
+      "effectSupportPercent": 6.496913580246913,
+      "activeTiles": 64,
+      "totalTiles": 510,
+      "tileCoveragePixels": 65536,
+      "tileCoveragePercent": 12.641975308641976,
+      "tileOverdrawVsSupport": 1.9458432304038005,
+      "outputBoundsXYXY": [
+        384,
+        192,
+        640,
+        448
+      ],
+      "outputBoundsPercent": 12.641975308641976,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "tileSize": 64,
+      "heatPixels": 31376,
+      "effectSupportPixels": 33680,
+      "effectSupportPercent": 6.496913580246913,
+      "activeTiles": 16,
+      "totalTiles": 135,
+      "tileCoveragePixels": 65536,
+      "tileCoveragePercent": 12.641975308641976,
+      "tileOverdrawVsSupport": 1.9458432304038005,
+      "outputBoundsXYXY": [
+        384,
+        192,
+        640,
+        448
+      ],
+      "outputBoundsPercent": 12.641975308641976,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "thin_waves",
+      "tileSize": 4,
+      "heatPixels": 26872,
+      "effectSupportPixels": 34556,
+      "effectSupportPercent": 6.665895061728396,
+      "activeTiles": 3012,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 48192,
+      "tileCoveragePercent": 9.296296296296298,
+      "tileOverdrawVsSupport": 1.3946058571593936,
+      "outputBoundsXYXY": [
+        0,
+        44,
+        960,
+        452
+      ],
+      "outputBoundsPercent": 75.55555555555556,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "thin_waves",
+      "tileSize": 8,
+      "heatPixels": 26872,
+      "effectSupportPixels": 34556,
+      "effectSupportPercent": 6.665895061728396,
+      "activeTiles": 1049,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 67136,
+      "tileCoveragePercent": 12.950617283950617,
+      "tileOverdrawVsSupport": 1.942817455724042,
+      "outputBoundsXYXY": [
+        0,
+        40,
+        960,
+        456
+      ],
+      "outputBoundsPercent": 77.03703703703704,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "thin_waves",
+      "tileSize": 16,
+      "heatPixels": 26872,
+      "effectSupportPixels": 34556,
+      "effectSupportPercent": 6.665895061728396,
+      "activeTiles": 401,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 102656,
+      "tileCoveragePercent": 19.80246913580247,
+      "tileOverdrawVsSupport": 2.9707142030327582,
+      "outputBoundsXYXY": [
+        0,
+        32,
+        960,
+        464
+      ],
+      "outputBoundsPercent": 80.0,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "thin_waves",
+      "tileSize": 32,
+      "heatPixels": 26872,
+      "effectSupportPixels": 34556,
+      "effectSupportPercent": 6.665895061728396,
+      "activeTiles": 171,
+      "totalTiles": 510,
+      "tileCoveragePixels": 175104,
+      "tileCoveragePercent": 33.77777777777778,
+      "tileOverdrawVsSupport": 5.067253154300266,
+      "outputBoundsXYXY": [
+        0,
+        32,
+        960,
+        480
+      ],
+      "outputBoundsPercent": 82.96296296296296,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "thin_waves",
+      "tileSize": 64,
+      "heatPixels": 26872,
+      "effectSupportPixels": 34556,
+      "effectSupportPercent": 6.665895061728396,
+      "activeTiles": 78,
+      "totalTiles": 135,
+      "tileCoveragePixels": 319488,
+      "tileCoveragePercent": 61.62962962962963,
+      "tileOverdrawVsSupport": 9.245514527144346,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        512
+      ],
+      "outputBoundsPercent": 94.81481481481482,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "tileSize": 4,
+      "heatPixels": 31332,
+      "effectSupportPixels": 43412,
+      "effectSupportPercent": 8.374228395061728,
+      "activeTiles": 4737,
+      "totalTiles": 32400,
+      "tileCoveragePixels": 75792,
+      "tileCoveragePercent": 14.62037037037037,
+      "tileOverdrawVsSupport": 1.7458767161153599,
+      "outputBoundsXYXY": [
+        8,
+        8,
+        952,
+        532
+      ],
+      "outputBoundsPercent": 95.41975308641976,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "tileSize": 8,
+      "heatPixels": 31332,
+      "effectSupportPixels": 43412,
+      "effectSupportPercent": 8.374228395061728,
+      "activeTiles": 1992,
+      "totalTiles": 8160,
+      "tileCoveragePixels": 127488,
+      "tileCoveragePercent": 24.592592592592595,
+      "tileOverdrawVsSupport": 2.936699530083848,
+      "outputBoundsXYXY": [
+        8,
+        8,
+        952,
+        536
+      ],
+      "outputBoundsPercent": 96.14814814814815,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "tileSize": 16,
+      "heatPixels": 31332,
+      "effectSupportPixels": 43412,
+      "effectSupportPercent": 8.374228395061728,
+      "activeTiles": 1141,
+      "totalTiles": 2040,
+      "tileCoveragePixels": 289984,
+      "tileCoveragePercent": 55.93827160493827,
+      "tileOverdrawVsSupport": 6.679812033539114,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "outputBoundsPercent": 100.0,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "tileSize": 32,
+      "heatPixels": 31332,
+      "effectSupportPixels": 43412,
+      "effectSupportPercent": 8.374228395061728,
+      "activeTiles": 459,
+      "totalTiles": 510,
+      "tileCoveragePixels": 466560,
+      "tileCoveragePercent": 90.0,
+      "tileOverdrawVsSupport": 10.747258822445406,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "outputBoundsPercent": 100.0,
+      "coverageContainsFullSupport": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "tileSize": 64,
+      "heatPixels": 31332,
+      "effectSupportPixels": 43412,
+      "effectSupportPercent": 8.374228395061728,
+      "activeTiles": 135,
+      "totalTiles": 135,
+      "tileCoveragePixels": 518400,
+      "tileCoveragePercent": 100.0,
+      "tileOverdrawVsSupport": 11.941398691606008,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "outputBoundsPercent": 100.0,
+      "coverageContainsFullSupport": true
+    }
+  ],
+  "limits": [
+    "Static CPU mask coverage; not GPU time or wavefront divergence.",
+    "Synthetic morphologies are diagnostic cases, not a sample of all production masks.",
+    "Every reported active-tile coverage is a conservative superset of heat/gradient support."
+  ]
+}

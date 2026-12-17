@@ -117,6 +117,12 @@ CPU画像試験1フレームの結果でGPU時間や別maskでの支持域サイ
 
 この集計は固定画像マスクに対するCPU上の理想カバレッジであり、タイルリスト構築・GPU dispatch・マスク帯域・wave内分岐発散・速度を測っていない。出力処理ROIは熱源または輪郭勾配が有効な出力pixel supportを覆う。背景textureはその変位先をフル画像からsampleできるので、出力ROI自体を変位量だけ膨らませる必要はない。一方、背景texture自体をcropする場合は最大変位とfilter footprint分だけcrop boundsを拡張する。再生成スクリプトは [`experiments/mask_tile_study.py`](../experiments/mask_tile_study.py)、数値は [`assets/mask-tile-study.json`](../assets/mask-tile-study.json)、可視化は [`assets/mask-tile-study.png`](../assets/mask-tile-study.png) と [`assets/mask-tile-coverage.png`](../assets/mask-tile-coverage.png)。
 
+### mask形状によるtile efficiencyの変化
+
+HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR central-difference gradient != 0`として6形状を比較した。支持面積は全ケース6.27〜8.37%と近いが、16px tileで処理する面積はroad 7.09%、single disk 7.51%、four islands 8.59%、clustered islands 10.72%、thin waves 19.80%、dispersed dots 55.94%。単一外接rectangle ROIは同じ順に7.28%、9.68%、33.58%、11.11%、80.00%、100.00%。
+
+この結果から、単一の疎なroad supportなら16px tileまたはbboxが詰まるが、分離した/細長い/点在するmaskはbboxを大きく処理してしまう。tile listは分散dotでも改善する一方、16px tileでもsupportの6.68倍を処理し、4px tileへ細分するとtile数とGPU管理コストが増えるため、自動的な速度優位とは言えない。形状adaptiveなtile粒度か、mask近傍に密なregionを合併する方法が候補。数値・可視化・再現コードは [`assets/mask-morphology-tile-study.json`](../assets/mask-morphology-tile-study.json)、[`assets/mask-morphology-tile-coverage.png`](../assets/mask-morphology-tile-coverage.png)、[`assets/mask-morphology-tile-cost.png`](../assets/mask-morphology-tile-cost.png)、[`experiments/mask_morphology_tile_study.py`](../experiments/mask_morphology_tile_study.py)。これはCPU上の面積計数と合成maskであり、GPU timestamp/分岐効率の測定ではない。
+
 ### HLSL active tile compactionの試作
 
 [`shaders/heat_haze_tile_cull.hlsl`](../shaders/heat_haze_tile_cull.hlsl)は16×16スレッド群ごとに熱源maskまたは勾配が有効な画素を検査し、groupshared flagでタイルを1回だけactive listへatomic appendするcompute prepass。DXC 1.10.2611でDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通した。DXIL 5,088 bytes、SPIR-V 2,796 bytes。再現コマンド・hashは [`assets/tile-cull-shader-validation.json`](../assets/tile-cull-shader-validation.json)。
