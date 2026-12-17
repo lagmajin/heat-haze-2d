@@ -1,0 +1,1196 @@
+{
+  "study": "heat-mask-edge-gaussian-prefilter-quality",
+  "resolution": [
+    960,
+    540
+  ],
+  "maskCases": [
+    "road",
+    "single_disk",
+    "four_islands",
+    "clustered_islands",
+    "thin_waves",
+    "dispersed_dots"
+  ],
+  "gaussianSigmaPixels": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "tileEdgesPixels": [
+    8,
+    16,
+    32
+  ],
+  "thresholdCode": 1,
+  "supportRule": "heat > 1/255 OR abs(gradient.x) > 1/255 OR abs(gradient.y) > 1/255, matching one-code cull threshold scale.",
+  "renderConditions": {
+    "timeSeconds": 1.2,
+    "noiseScalePixels": 28.0,
+    "strengthPixels": 18.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5
+  },
+  "blur": "Separable scipy Gaussian blur in float32 with nearest boundary, truncate=3 sigma; sigma 0 preserves source mask.",
+  "results": [
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 28724,
+      "supportPercent": 5.540895061728395,
+      "gradientMagnitude": {
+        "mean": 0.0006157475872896612,
+        "p95": 0.0019607844296842813,
+        "max": 0.029994230717420578
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 20825,
+        "mean": 0.003402774455025792,
+        "p95": 0.00784313678741455,
+        "max": 0.0156862735748291
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 490,
+          "totalTiles": 8160,
+          "coveragePixels": 30784,
+          "coveragePercent": 5.938271604938271
+        },
+        "16": {
+          "activeTiles": 137,
+          "totalTiles": 2040,
+          "coveragePixels": 34432,
+          "coveragePercent": 6.6419753086419755
+        },
+        "32": {
+          "activeTiles": 42,
+          "totalTiles": 510,
+          "coveragePixels": 42240,
+          "coveragePercent": 8.148148148148149
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 29768,
+      "supportPercent": 5.742283950617284,
+      "gradientMagnitude": {
+        "mean": 0.0006145146326161921,
+        "p95": 0.0019607841968536377,
+        "max": 0.02951270528137684
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 21545,
+        "mean": 0.0019400188466534019,
+        "p95": 0.004331350326538086,
+        "max": 0.010039865970611572
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 500,
+          "totalTiles": 8160,
+          "coveragePixels": 31424,
+          "coveragePercent": 6.061728395061729
+        },
+        "16": {
+          "activeTiles": 140,
+          "totalTiles": 2040,
+          "coveragePixels": 35200,
+          "coveragePercent": 6.790123456790123
+        },
+        "32": {
+          "activeTiles": 44,
+          "totalTiles": 510,
+          "coveragePixels": 44288,
+          "coveragePercent": 8.54320987654321
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 3186,
+        "changedPercent": 0.6145833333333333,
+        "maeRgbCode": 0.006682741769547325,
+        "rmseRgbCode": 0.22687405409114786,
+        "maxRgbDifference": 33
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 30230,
+      "supportPercent": 5.831404320987654,
+      "gradientMagnitude": {
+        "mean": 0.0006133277784101665,
+        "p95": 0.0018619829788804054,
+        "max": 0.028778482228517532
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 21605,
+        "mean": 0.0007558225188404322,
+        "p95": 0.0018903515301644802,
+        "max": 0.005349874496459961
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 514,
+          "totalTiles": 8160,
+          "coveragePixels": 32288,
+          "coveragePercent": 6.228395061728395
+        },
+        "16": {
+          "activeTiles": 141,
+          "totalTiles": 2040,
+          "coveragePixels": 35456,
+          "coveragePercent": 6.839506172839506
+        },
+        "32": {
+          "activeTiles": 44,
+          "totalTiles": 510,
+          "coveragePixels": 44288,
+          "coveragePercent": 8.54320987654321
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 6491,
+        "changedPercent": 1.2521219135802468,
+        "maeRgbCode": 0.014755015432098766,
+        "rmseRgbCode": 0.4464257054581727,
+        "maxRgbDifference": 65
+      }
+    },
+    {
+      "maskName": "road",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 30361,
+      "supportPercent": 5.856674382716049,
+      "gradientMagnitude": {
+        "mean": 0.0006114019197411835,
+        "p95": 0.001802240964025259,
+        "max": 0.028162121772766113
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 21609,
+        "mean": 0.0006879002903588116,
+        "p95": 0.0017344951629638672,
+        "max": 0.0034716129302978516
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 516,
+          "totalTiles": 8160,
+          "coveragePixels": 32416,
+          "coveragePercent": 6.253086419753086
+        },
+        "16": {
+          "activeTiles": 142,
+          "totalTiles": 2040,
+          "coveragePixels": 35712,
+          "coveragePercent": 6.888888888888889
+        },
+        "32": {
+          "activeTiles": 44,
+          "totalTiles": 510,
+          "coveragePixels": 44288,
+          "coveragePercent": 8.54320987654321
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 7641,
+        "changedPercent": 1.4739583333333335,
+        "maeRgbCode": 0.016799125514403292,
+        "rmseRgbCode": 0.48627113768098945,
+        "maxRgbDifference": 72
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 32589,
+      "supportPercent": 6.286458333333334,
+      "gradientMagnitude": {
+        "mean": 0.001289704698137939,
+        "p95": 0.0,
+        "max": 0.7071067690849304
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 1140,
+        "mean": 1.4245613813400269,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 552,
+          "totalTiles": 8160,
+          "coveragePixels": 35328,
+          "coveragePercent": 6.814814814814815
+        },
+        "16": {
+          "activeTiles": 152,
+          "totalTiles": 2040,
+          "coveragePixels": 38912,
+          "coveragePercent": 7.506172839506172
+        },
+        "32": {
+          "activeTiles": 44,
+          "totalTiles": 510,
+          "coveragePixels": 45056,
+          "coveragePercent": 8.691358024691358
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 33413,
+      "supportPercent": 6.445408950617285,
+      "gradientMagnitude": {
+        "mean": 0.001253628870472312,
+        "p95": 0.0,
+        "max": 0.5750175714492798
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 2760,
+        "mean": 0.4088733494281769,
+        "p95": 1.0699248313903809,
+        "max": 1.459729790687561
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 563,
+          "totalTiles": 8160,
+          "coveragePixels": 36032,
+          "coveragePercent": 6.950617283950618
+        },
+        "16": {
+          "activeTiles": 160,
+          "totalTiles": 2040,
+          "coveragePixels": 40960,
+          "coveragePercent": 7.901234567901234
+        },
+        "32": {
+          "activeTiles": 46,
+          "totalTiles": 510,
+          "coveragePixels": 47104,
+          "coveragePercent": 9.08641975308642
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 1074,
+        "changedPercent": 0.20717592592592593,
+        "maeRgbCode": 0.012510288065843622,
+        "rmseRgbCode": 0.913118835765889,
+        "maxRgbDifference": 172
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 33997,
+      "supportPercent": 6.558063271604938,
+      "gradientMagnitude": {
+        "mean": 0.001228438108228147,
+        "p95": 0.0,
+        "max": 0.36152470111846924
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 3900,
+        "mean": 0.12730509042739868,
+        "p95": 0.23168325424194336,
+        "max": 0.26699161529541016
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 574,
+          "totalTiles": 8160,
+          "coveragePixels": 36736,
+          "coveragePercent": 7.08641975308642
+        },
+        "16": {
+          "activeTiles": 164,
+          "totalTiles": 2040,
+          "coveragePixels": 41984,
+          "coveragePercent": 8.098765432098766
+        },
+        "32": {
+          "activeTiles": 48,
+          "totalTiles": 510,
+          "coveragePixels": 49152,
+          "coveragePercent": 9.481481481481481
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 1965,
+        "changedPercent": 0.37905092592592593,
+        "maeRgbCode": 0.02935185185185185,
+        "rmseRgbCode": 1.400050520840355,
+        "maxRgbDifference": 177
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 35757,
+      "supportPercent": 6.897569444444445,
+      "gradientMagnitude": {
+        "mean": 0.0012239649659022689,
+        "p95": 0.0,
+        "max": 0.1954008787870407
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 7304,
+        "mean": 0.03381769359111786,
+        "p95": 0.059143781661987305,
+        "max": 0.06382852792739868
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 610,
+          "totalTiles": 8160,
+          "coveragePixels": 39040,
+          "coveragePercent": 7.530864197530865
+        },
+        "16": {
+          "activeTiles": 164,
+          "totalTiles": 2040,
+          "coveragePixels": 41984,
+          "coveragePercent": 8.098765432098766
+        },
+        "32": {
+          "activeTiles": 48,
+          "totalTiles": 510,
+          "coveragePixels": 49152,
+          "coveragePercent": 9.481481481481481
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 3542,
+        "changedPercent": 0.6832561728395061,
+        "maeRgbCode": 0.06878600823045268,
+        "rmseRgbCode": 2.419898860247502,
+        "maxRgbDifference": 177
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 32516,
+      "supportPercent": 6.272376543209876,
+      "gradientMagnitude": {
+        "mean": 0.0025530648417770863,
+        "p95": 0.0,
+        "max": 0.7071067690849304
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 2256,
+        "mean": 1.432624101638794,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 598,
+          "totalTiles": 8160,
+          "coveragePixels": 38272,
+          "coveragePercent": 7.382716049382716
+        },
+        "16": {
+          "activeTiles": 174,
+          "totalTiles": 2040,
+          "coveragePixels": 44544,
+          "coveragePercent": 8.592592592592592
+        },
+        "32": {
+          "activeTiles": 60,
+          "totalTiles": 510,
+          "coveragePixels": 61440,
+          "coveragePercent": 11.851851851851853
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 34180,
+      "supportPercent": 6.593364197530864,
+      "gradientMagnitude": {
+        "mean": 0.0024805967696011066,
+        "p95": 0.0,
+        "max": 0.5750175714492798
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 5472,
+        "mean": 0.4091823995113373,
+        "p95": 1.0584979057312012,
+        "max": 1.459729790687561
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 622,
+          "totalTiles": 8160,
+          "coveragePixels": 39808,
+          "coveragePercent": 7.679012345679012
+        },
+        "16": {
+          "activeTiles": 181,
+          "totalTiles": 2040,
+          "coveragePixels": 46336,
+          "coveragePercent": 8.938271604938272
+        },
+        "32": {
+          "activeTiles": 60,
+          "totalTiles": 510,
+          "coveragePixels": 61440,
+          "coveragePercent": 11.851851851851853
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 2902,
+        "changedPercent": 0.5597993827160493,
+        "maeRgbCode": 0.04633359053497942,
+        "rmseRgbCode": 2.0511116252356807,
+        "maxRgbDifference": 169
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 35364,
+      "supportPercent": 6.8217592592592595,
+      "gradientMagnitude": {
+        "mean": 0.0024318736977875233,
+        "p95": 0.0,
+        "max": 0.3615192174911499
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 7728,
+        "mean": 0.12698787450790405,
+        "p95": 0.23168325424194336,
+        "max": 0.2668306827545166
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 648,
+          "totalTiles": 8160,
+          "coveragePixels": 41472,
+          "coveragePercent": 8.0
+        },
+        "16": {
+          "activeTiles": 188,
+          "totalTiles": 2040,
+          "coveragePixels": 48128,
+          "coveragePercent": 9.283950617283951
+        },
+        "32": {
+          "activeTiles": 61,
+          "totalTiles": 510,
+          "coveragePixels": 62464,
+          "coveragePercent": 12.049382716049383
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 5290,
+        "changedPercent": 1.0204475308641976,
+        "maeRgbCode": 0.08919881687242798,
+        "rmseRgbCode": 2.8879525726244872,
+        "maxRgbDifference": 169
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 38948,
+      "supportPercent": 7.513117283950617,
+      "gradientMagnitude": {
+        "mean": 0.0024223285727202892,
+        "p95": 0.0,
+        "max": 0.1952868551015854
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 14432,
+        "mean": 0.0338648222386837,
+        "p95": 0.059738218784332275,
+        "max": 0.06433534622192383
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 716,
+          "totalTiles": 8160,
+          "coveragePixels": 45824,
+          "coveragePercent": 8.839506172839506
+        },
+        "16": {
+          "activeTiles": 204,
+          "totalTiles": 2040,
+          "coveragePixels": 52224,
+          "coveragePercent": 10.074074074074074
+        },
+        "32": {
+          "activeTiles": 64,
+          "totalTiles": 510,
+          "coveragePixels": 65536,
+          "coveragePercent": 12.641975308641976
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 9267,
+        "changedPercent": 1.7876157407407407,
+        "maeRgbCode": 0.16145897633744857,
+        "rmseRgbCode": 3.9049847951048413,
+        "maxRgbDifference": 169
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 33680,
+      "supportPercent": 6.496913580246913,
+      "gradientMagnitude": {
+        "mean": 0.005124209448695183,
+        "p95": 0.0,
+        "max": 0.7071067690849304
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 4544,
+        "mean": 1.436619758605957,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 728,
+          "totalTiles": 8160,
+          "coveragePixels": 46592,
+          "coveragePercent": 8.987654320987655
+        },
+        "16": {
+          "activeTiles": 217,
+          "totalTiles": 2040,
+          "coveragePixels": 55552,
+          "coveragePercent": 10.716049382716049
+        },
+        "32": {
+          "activeTiles": 64,
+          "totalTiles": 510,
+          "coveragePixels": 65536,
+          "coveragePercent": 12.641975308641976
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 37136,
+      "supportPercent": 7.16358024691358,
+      "gradientMagnitude": {
+        "mean": 0.004963048733770847,
+        "p95": 0.0,
+        "max": 0.575017511844635
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 11008,
+        "mean": 0.4091637134552002,
+        "p95": 1.0584979057312012,
+        "max": 1.459729790687561
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 778,
+          "totalTiles": 8160,
+          "coveragePixels": 49792,
+          "coveragePercent": 9.604938271604938
+        },
+        "16": {
+          "activeTiles": 224,
+          "totalTiles": 2040,
+          "coveragePixels": 57344,
+          "coveragePercent": 11.06172839506173
+        },
+        "32": {
+          "activeTiles": 68,
+          "totalTiles": 510,
+          "coveragePixels": 69632,
+          "coveragePercent": 13.432098765432098
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 4767,
+        "changedPercent": 0.9195601851851852,
+        "maeRgbCode": 0.0652417695473251,
+        "rmseRgbCode": 2.09208900856371,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 39632,
+      "supportPercent": 7.645061728395061,
+      "gradientMagnitude": {
+        "mean": 0.004865055903792381,
+        "p95": 0.0,
+        "max": 0.3611406087875366
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 15552,
+        "mean": 0.1257323920726776,
+        "p95": 0.22089537978172302,
+        "max": 0.2672310471534729
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 816,
+          "totalTiles": 8160,
+          "coveragePixels": 52224,
+          "coveragePercent": 10.074074074074074
+        },
+        "16": {
+          "activeTiles": 234,
+          "totalTiles": 2040,
+          "coveragePixels": 59904,
+          "coveragePercent": 11.555555555555555
+        },
+        "32": {
+          "activeTiles": 73,
+          "totalTiles": 510,
+          "coveragePixels": 74752,
+          "coveragePercent": 14.419753086419753
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 8680,
+        "changedPercent": 1.6743827160493825,
+        "maeRgbCode": 0.13433513374485598,
+        "rmseRgbCode": 3.050883422960279,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 46824,
+      "supportPercent": 9.032407407407407,
+      "gradientMagnitude": {
+        "mean": 0.004821555223315954,
+        "p95": 0.007974105887115002,
+        "max": 0.19473546743392944
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 28304,
+        "mean": 0.03440453112125397,
+        "p95": 0.06220787763595581,
+        "max": 0.0690343976020813
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 882,
+          "totalTiles": 8160,
+          "coveragePixels": 56448,
+          "coveragePercent": 10.888888888888888
+        },
+        "16": {
+          "activeTiles": 246,
+          "totalTiles": 2040,
+          "coveragePixels": 62976,
+          "coveragePercent": 12.148148148148149
+        },
+        "32": {
+          "activeTiles": 77,
+          "totalTiles": 510,
+          "coveragePixels": 78848,
+          "coveragePercent": 15.209876543209877
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 15102,
+        "changedPercent": 2.913194444444444,
+        "maeRgbCode": 0.2529848251028807,
+        "rmseRgbCode": 4.228849422510999,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 34556,
+      "supportPercent": 6.665895061728396,
+      "gradientMagnitude": {
+        "mean": 0.016026495024561882,
+        "p95": 0.0,
+        "max": 1.1180340051651
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 15368,
+        "mean": 1.1949505805969238,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 1049,
+          "totalTiles": 8160,
+          "coveragePixels": 67136,
+          "coveragePercent": 12.950617283950617
+        },
+        "16": {
+          "activeTiles": 401,
+          "totalTiles": 2040,
+          "coveragePixels": 102656,
+          "coveragePercent": 19.80246913580247
+        },
+        "32": {
+          "activeTiles": 171,
+          "totalTiles": 510,
+          "coveragePixels": 175104,
+          "coveragePercent": 33.77777777777778
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 43734,
+      "supportPercent": 8.436342592592592,
+      "gradientMagnitude": {
+        "mean": 0.015622514300048351,
+        "p95": 0.05334330350160599,
+        "max": 0.810595691204071
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 33720,
+        "mean": 0.4004039466381073,
+        "p95": 1.0699248313903809,
+        "max": 1.2986340522766113
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 1197,
+          "totalTiles": 8160,
+          "coveragePixels": 76608,
+          "coveragePercent": 14.777777777777779
+        },
+        "16": {
+          "activeTiles": 437,
+          "totalTiles": 2040,
+          "coveragePixels": 111872,
+          "coveragePercent": 21.580246913580247
+        },
+        "32": {
+          "activeTiles": 182,
+          "totalTiles": 510,
+          "coveragePixels": 186368,
+          "coveragePercent": 35.95061728395062
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 17411,
+        "changedPercent": 3.3586033950617282,
+        "maeRgbCode": 0.2109400720164609,
+        "rmseRgbCode": 3.8335904704417407,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 51414,
+      "supportPercent": 9.917824074074074,
+      "gradientMagnitude": {
+        "mean": 0.015211671590805054,
+        "p95": 0.14264102280139923,
+        "max": 0.36988934874534607
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 49074,
+        "mean": 0.1265324503183365,
+        "p95": 0.21824362874031067,
+        "max": 0.3401791453361511
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 1313,
+          "totalTiles": 8160,
+          "coveragePixels": 84032,
+          "coveragePercent": 16.209876543209877
+        },
+        "16": {
+          "activeTiles": 467,
+          "totalTiles": 2040,
+          "coveragePixels": 119552,
+          "coveragePercent": 23.061728395061728
+        },
+        "32": {
+          "activeTiles": 191,
+          "totalTiles": 510,
+          "coveragePixels": 195584,
+          "coveragePercent": 37.72839506172839
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 30395,
+        "changedPercent": 5.863233024691358,
+        "maeRgbCode": 0.3874884259259259,
+        "rmseRgbCode": 5.294803920795442,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 72496,
+      "supportPercent": 13.984567901234568,
+      "gradientMagnitude": {
+        "mean": 0.013666828162968159,
+        "p95": 0.1406787633895874,
+        "max": 0.19218918681144714
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 71431,
+        "mean": 0.0419035442173481,
+        "p95": 0.07875341176986694,
+        "max": 0.10523301362991333
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 1631,
+          "totalTiles": 8160,
+          "coveragePixels": 104384,
+          "coveragePercent": 20.135802469135804
+        },
+        "16": {
+          "activeTiles": 551,
+          "totalTiles": 2040,
+          "coveragePixels": 141056,
+          "coveragePercent": 27.209876543209877
+        },
+        "32": {
+          "activeTiles": 213,
+          "totalTiles": 510,
+          "coveragePixels": 218112,
+          "coveragePercent": 42.074074074074076
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 45099,
+        "changedPercent": 8.699652777777779,
+        "maeRgbCode": 0.5952964248971193,
+        "rmseRgbCode": 6.517013731640824,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 43412,
+      "supportPercent": 8.374228395061728,
+      "gradientMagnitude": {
+        "mean": 0.02537723444402218,
+        "p95": 0.0,
+        "max": 0.7071067690849304
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 22560,
+        "mean": 1.4070922136306763,
+        "p95": 2.0,
+        "max": 3.0
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 1992,
+          "totalTiles": 8160,
+          "coveragePixels": 127488,
+          "coveragePercent": 24.592592592592595
+        },
+        "16": {
+          "activeTiles": 1141,
+          "totalTiles": 2040,
+          "coveragePixels": 289984,
+          "coveragePercent": 55.93827160493827
+        },
+        "32": {
+          "activeTiles": 459,
+          "totalTiles": 510,
+          "coveragePixels": 466560,
+          "coveragePercent": 90.0
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 0,
+        "changedPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 0.5,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 64084,
+      "supportPercent": 12.361882716049383,
+      "gradientMagnitude": {
+        "mean": 0.024594085291028023,
+        "p95": 0.1267397403717041,
+        "max": 0.575017511844635
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 54240,
+        "mean": 0.40820205211639404,
+        "p95": 1.0701605081558228,
+        "max": 1.459757924079895
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 2476,
+          "totalTiles": 8160,
+          "coveragePixels": 158464,
+          "coveragePercent": 30.567901234567902
+        },
+        "16": {
+          "activeTiles": 1231,
+          "totalTiles": 2040,
+          "coveragePixels": 312832,
+          "coveragePercent": 60.34567901234568
+        },
+        "32": {
+          "activeTiles": 476,
+          "totalTiles": 510,
+          "coveragePixels": 483840,
+          "coveragePercent": 93.33333333333333
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 26664,
+        "changedPercent": 5.143518518518519,
+        "maeRgbCode": 0.31680877057613166,
+        "rmseRgbCode": 5.227832941909919,
+        "maxRgbDifference": 182
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 80964,
+      "supportPercent": 15.618055555555554,
+      "gradientMagnitude": {
+        "mean": 0.023692216724157333,
+        "p95": 0.22012437880039215,
+        "max": 0.36103305220603943
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 77848,
+        "mean": 0.12479758262634277,
+        "p95": 0.25391924381256104,
+        "max": 0.33601880073547363
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 2899,
+          "totalTiles": 8160,
+          "coveragePixels": 185536,
+          "coveragePercent": 35.79012345679013
+        },
+        "16": {
+          "activeTiles": 1300,
+          "totalTiles": 2040,
+          "coveragePixels": 330304,
+          "coveragePercent": 63.716049382716044
+        },
+        "32": {
+          "activeTiles": 493,
+          "totalTiles": 510,
+          "coveragePixels": 501120,
+          "coveragePercent": 96.66666666666667
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 47903,
+        "changedPercent": 9.240547839506172,
+        "maeRgbCode": 0.6510545267489712,
+        "rmseRgbCode": 7.6060605201248865,
+        "maxRgbDifference": 183
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "gaussianSigmaPixels": 2.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "thresholdCode": 1,
+      "supportPixels": 133524,
+      "supportPercent": 25.756944444444446,
+      "gradientMagnitude": {
+        "mean": 0.021776601672172546,
+        "p95": 0.16035553812980652,
+        "max": 0.18837004899978638
+      },
+      "gradientCurvatureAbsOnEdgeBand": {
+        "edgePixels": 133520,
+        "mean": 0.03459145873785019,
+        "p95": 0.0951048731803894,
+        "max": 0.10581672191619873
+      },
+      "tileSupport": {
+        "8": {
+          "activeTiles": 4198,
+          "totalTiles": 8160,
+          "coveragePixels": 268672,
+          "coveragePercent": 51.827160493827165
+        },
+        "16": {
+          "activeTiles": 1496,
+          "totalTiles": 2040,
+          "coveragePixels": 380224,
+          "coveragePercent": 73.34567901234567
+        },
+        "32": {
+          "activeTiles": 510,
+          "totalTiles": 510,
+          "coveragePixels": 518400,
+          "coveragePercent": 100.0
+        }
+      },
+      "imageDifferenceVsUnblurred": {
+        "changedPixels": 85365,
+        "changedPercent": 16.46701388888889,
+        "maeRgbCode": 1.150153677983539,
+        "rmseRgbCode": 10.073491108966543,
+        "maxRgbDifference": 183
+      }
+    }
+  ],
+  "limits": [
+    "One static frame on one road background/depth map; synthetic morphologies are diagnostic shapes.",
+    "Gaussian blur changes the thermal support and appearance; measurements are not a perceptual quality score.",
+    "The thresholded support count models the existing 1-code cull threshold; exact-zero culling without threshold has different support.",
+    "Blur generation cost, GPU filtering, image texture format, temporal motion and GPU time are not measured."
+  ]
+}

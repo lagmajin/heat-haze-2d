@@ -117,6 +117,14 @@ CPU画像試験1フレームの結果でGPU時間や別maskでの支持域サイ
 
 この集計は固定画像マスクに対するCPU上の理想カバレッジであり、タイルリスト構築・GPU dispatch・マスク帯域・wave内分岐発散・速度を測っていない。出力処理ROIは熱源または輪郭勾配が有効な出力pixel supportを覆う。背景textureはその変位先をフル画像からsampleできるので、出力ROI自体を変位量だけ膨らませる必要はない。一方、背景texture自体をcropする場合は最大変位とfilter footprint分だけcrop boundsを拡張する。再生成スクリプトは [`experiments/mask_tile_study.py`](../experiments/mask_tile_study.py)、数値は [`assets/mask-tile-study.json`](../assets/mask-tile-study.json)、可視化は [`assets/mask-tile-study.png`](../assets/mask-tile-study.png) と [`assets/mask-tile-coverage.png`](../assets/mask-tile-coverage.png)。
 
+### mask blurが輪郭とtile活性に与える影響
+
+R8 heat maskへGaussian sigma 0/0.5/1/2pxを適用し、同じ960×540 scene・時刻1.2s・strength 18pxで出力画像、1-code thermal support、輪郭曲率、8/16/32px tile活性を比較した。blurはnearest boundary・3σ truncateのfloat32 prefilter。tile活性supportは`heat > 1/255 OR abs(gradient component) > 1/255`。
+
+roadではsigma=2pxでimage MAE=0.0168/255、edge-band curvature p95は0.00784→0.00173、16px active tilesは137→142と小幅増に留まった。thin wavesではsigma=1pxでMAE=0.3875、support 6.67%→9.92%、16px tiles 401→467、curvature p95 2.0→0.218。dispersed dotsは同じsigmaでMAE=0.6511、support 8.37%→15.62%、tiles 1,141→1,300。sigma=2pxではdots support 25.76%、tiles 1,496まで広がった。したがってblurで輪郭を滑らかにすると、細線・散在shapeでは効果領域とtile coverageが増え、work削減にならない。roadのような広く滑らかなmaskでは見た目差・tile増とも小さかった。
+
+blurはart-direction/edge smoothing knobとして有用だが、視覚上の好みや実写品質を数値差だけで決めない。静的maskなら前処理・cache化できるが、dynamic maskではblur convolutionのbuild費と更新頻度が追加される。本試験はGaussian filter費を計算量モデルへ含めず、tile geometryのみ測った。threshold 1/255を使わないexact-zero supportではactive areaがさらに増える可能性がある。図・JSON・再生成コードは [`assets/mask-edge-blur-quality-study.png`](../assets/mask-edge-blur-quality-study.png)、[`assets/mask-edge-blur-tile-support.png`](../assets/mask-edge-blur-tile-support.png)、[`assets/mask-edge-blur-render-comparison.png`](../assets/mask-edge-blur-render-comparison.png)、[`assets/mask-edge-blur-quality-study.json`](../assets/mask-edge-blur-quality-study.json)、[`experiments/mask_edge_blur_quality_study.py`](../experiments/mask_edge_blur_quality_study.py)。CPU image modelでGPU時間は未計測。
+
 ### mask形状によるtile efficiencyの変化
 
 HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR central-difference gradient != 0`として6形状を比較した。支持面積は全ケース6.27〜8.37%と近いが、16px tileで処理する面積はroad 7.09%、single disk 7.51%、four islands 8.59%、clustered islands 10.72%、thin waves 19.80%、dispersed dots 55.94%。単一外接rectangle ROIは同じ順に7.28%、9.68%、33.58%、11.11%、80.00%、100.00%。
