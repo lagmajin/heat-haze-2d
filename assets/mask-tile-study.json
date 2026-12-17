@@ -1,0 +1,98 @@
+{
+  "study": "heat-mask-active-tile-coverage",
+  "source": "assets/sample-road-heat-mask.png",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "activeRule": "A tile is active if any 8-bit heat-mask pixel is non-zero.",
+  "tileSizes": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "results": [
+    {
+      "tileSize": 4,
+      "activeTiles": 2056,
+      "totalTiles": 32400,
+      "activeTilePercent": 6.345679012345679,
+      "activeTileCoveragePixelsClipped": 32896,
+      "activeTileCoveragePercentOfImage": 6.345679012345679,
+      "activeTileOverdrawVsHeatPixels": 1.0238406473700592,
+      "evaluationsVsFullScreen": 0.06345679012345679,
+      "boundingRectTileCount": 2184,
+      "boundingRectPixels": 34944,
+      "boundingRectPercentOfImage": 6.7407407407407405,
+      "heatNonzeroPixels": 32130,
+      "imagePixels": 518400
+    },
+    {
+      "tileSize": 8,
+      "activeTiles": 548,
+      "totalTiles": 8160,
+      "activeTilePercent": 6.715686274509804,
+      "activeTileCoveragePixelsClipped": 34432,
+      "activeTileCoveragePercentOfImage": 6.6419753086419755,
+      "activeTileOverdrawVsHeatPixels": 1.0716464363523186,
+      "evaluationsVsFullScreen": 0.06641975308641976,
+      "boundingRectTileCount": 580,
+      "boundingRectPixels": 37120,
+      "boundingRectPercentOfImage": 7.160493827160494,
+      "heatNonzeroPixels": 32130,
+      "imagePixels": 518400
+    },
+    {
+      "tileSize": 16,
+      "activeTiles": 145,
+      "totalTiles": 2040,
+      "activeTilePercent": 7.107843137254902,
+      "activeTileCoveragePixelsClipped": 36480,
+      "activeTileCoveragePercentOfImage": 7.037037037037037,
+      "activeTileOverdrawVsHeatPixels": 1.1353874883286648,
+      "evaluationsVsFullScreen": 0.07037037037037037,
+      "boundingRectTileCount": 150,
+      "boundingRectPixels": 38400,
+      "boundingRectPercentOfImage": 7.4074074074074066,
+      "heatNonzeroPixels": 32130,
+      "imagePixels": 518400
+    },
+    {
+      "tileSize": 32,
+      "activeTiles": 46,
+      "totalTiles": 510,
+      "activeTilePercent": 9.019607843137255,
+      "activeTileCoveragePixelsClipped": 46336,
+      "activeTileCoveragePercentOfImage": 8.938271604938272,
+      "activeTileOverdrawVsHeatPixels": 1.4421413009648303,
+      "evaluationsVsFullScreen": 0.08938271604938272,
+      "boundingRectTileCount": 48,
+      "boundingRectPixels": 49152,
+      "boundingRectPercentOfImage": 9.481481481481481,
+      "heatNonzeroPixels": 32130,
+      "imagePixels": 518400
+    },
+    {
+      "tileSize": 64,
+      "activeTiles": 15,
+      "totalTiles": 135,
+      "activeTilePercent": 11.11111111111111,
+      "activeTileCoveragePixelsClipped": 54528,
+      "activeTileCoveragePercentOfImage": 10.518518518518519,
+      "activeTileOverdrawVsHeatPixels": 1.6971055088702147,
+      "evaluationsVsFullScreen": 0.10518518518518519,
+      "boundingRectTileCount": 15,
+      "boundingRectPixels": 61440,
+      "boundingRectPercentOfImage": 11.851851851851853,
+      "heatNonzeroPixels": 32130,
+      "imagePixels": 518400
+    }
+  ],
+  "limits": [
+    "Static CPU mask coverage only; no GPU runtime or wavefront divergence measured.",
+    "No displacement is computed outside the active heat support, so expansion for displaced output sampling is not included.",
+    "The tile count is conservative and may over-process many pixels for sparse or thin masks."
+  ]
+}

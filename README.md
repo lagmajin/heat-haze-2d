@@ -22,6 +22,8 @@
 
 最終出力解像度960×540・1280×720・1920×1080で、内部field全解像度/1⁄2/1⁄4を比較しました。画素固定と画面比率固定の条件、誤差、計算点数は[本番レンダリング計画](docs/production-rendering.md)と[再生成スクリプト](experiments/output_resolution_study.py)を参照。[比較画像](assets/output-resolution-render-comparison.png)、[グラフ](assets/output-resolution-study.png)、[全条件JSON](assets/output-resolution-study.json)。
 
+熱源マスクの空間タイル判定を4〜64pxで集計しました。[カバー図](assets/mask-tile-coverage.png)、[比較グラフ](assets/mask-tile-study.png)、[数値JSON](assets/mask-tile-study.json)、[再生成コード](experiments/mask_tile_study.py)。GPU実行時間ではなく、静的マスクに対する理想的なカバレッジ計数です。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)
