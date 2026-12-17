@@ -133,7 +133,21 @@ HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR centr
 
 [`shaders/heat_haze_tile_cull.hlsl`](../shaders/heat_haze_tile_cull.hlsl)は16×16スレッド群ごとに熱源maskまたは勾配が有効な画素を検査し、groupshared flagでタイルを1回だけactive listへatomic appendするcompute prepass。DXC 1.10.2611でDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通した。DXIL 5,088 bytes、SPIR-V 2,796 bytes。再現コマンド・hashは [`assets/tile-cull-shader-validation.json`](../assets/tile-cull-shader-validation.json)。
 
-これはコンパイル検証で、実機dispatchや出力画像一致は未確認。active counterのclear、dispatch group数分のlist capacity、追加Texture Load、barrier、group内atomic、list-driven後段dispatchの管理が必要。atomic appendの順序は非決定的で、順序依存の描画を避ける。従って疎マスク向けでも必ず速いとは限らない。GPU環境では(1)全画面pixel早期return、(2)全画面でtile active flag参照、(3)本prepass+active-list dispatchを同じ入出力・解像度で比較し、前処理込みtimestamp中央値/p95と出力差を測る。
+これはコンパイル検証で、実機dispatchや出力画像一致は未確認。cull前に12-byte indirect argument bufferを`{0,1,1}`へ初期化し、counter xはshaderがatomic incrementする。dispatch group数分のlist capacity、追加Texture Load、barrier、group内atomic、list-driven後段dispatchの管理も必要。cull後はUAV書き込みからindirect argument/readへbarrier/state transitionを行う。atomic appendの順序は非決定的で、順序依存の描画を避ける。従って疎マスク向けでも必ず速いとは限らない。GPU環境では(1)全画面pixel早期return、(2)全画面でtile active flag参照、(3)本prepass+active-list dispatchを同じ入出力・解像度で比較し、前処理込みtimestamp中央値/p95と出力差を測る。
+
+### copy+cull+tile compositeパイプライン案
+
+[`shaders/heat_haze_copy.hlsl`](../shaders/heat_haze_copy.hlsl)は背景をUNORM UAVへ初期化し、[`shaders/heat_haze_tile_cull.hlsl`](../shaders/heat_haze_tile_cull.hlsl)はheat/gradient有効タイルの座標をactive listへ詰め、[`shaders/heat_haze_tile_composite.hlsl`](../shaders/heat_haze_tile_composite.hlsl)は`DispatchIndirect`相当でactive tileだけを再描画する。未処理タイルも元背景を保持するため、動的背景では毎フレームのcopyが必要。maskが固定ならlist buildはmask更新時だけに償却できる。実装順はindirect argsを`{0,1,1}`に初期化 → cull build（args.xをcounterとしてatomic increment）→ UAV/indirect barrier → source-to-output copy → copy完了barrier → active tile compositeのindirect dispatch。copyはnon-sRGB UNORM SRVからUNORM UAVへencoded値を写す。compositeはsRGB SRVでlinear-light sampleし、結果を手動sRGB encodeしてUNORM UAVへ格納する。alphaはsRGB変換しない。
+
+DXC 1.10.2611で3 shaderすべてのDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通過。出力サイズとhashは [`assets/tiled-hlsl-pipeline-validation.json`](../assets/tiled-hlsl-pipeline-validation.json)。これはコンパイルだけで、実GPU descriptor、UAV format support、resource barrier、画像一致は未検証。cull前に12-byte indirect argsを`{0,1,1}`へ初期化し、cullがargs.xをatomic incrementする。list capacityはdispatch group数以上とし、cull後にUAV→indirect/read barrierを入れる。特にR8G8B8A8_UNORM storage UAVの可否とstate transitionを実機で確認する。
+
+### fullscreen早期returnとtile pipelineの名目payload比較
+
+マスク6形状のsupport/coverage値を使い、960×540で名目resource payload bytesを式計数した。基準pixel shaderは各screen pixelのheat R8 + gradient RG32F + source sample RGBA8 + target store RGBA8に、active support上のdepth R8を加える。tile方式は一回のcull buildで全画面heat+gradient（9 B/pixel）と各active tile list/counter（12 B/tile）を読み書きし、毎フレーム背景copy（8 B/pixel）とtile内判定/active composite（9 B/covered pixel + 9 B/support pixel）を行う。maskをKフレーム再利用する名目比は`[cullBuild/K + copyPlusTile] / fullscreenBaseline`。
+
+16px tileの例では、mask再利用K=1時のtile/fullscreen payload比はroad 1.067、thin waves 1.136、dispersed dots 1.335。K=2ではそれぞれ0.803、0.872、1.071、K=4では0.671、0.740、0.939。つまりこの単純モデルでも分散dotsは4回の再利用が必要になり、mask morphologyと更新頻度が両方効く。
+
+これはformat sizeに基づくnominal payloadで、実DRAM転送量やGPU時間ではない。texture bilinear cache、圧縮、copy engine overlap、barrier、shader命令数、occupancyを含まない。source sampleの4Bはfiltered resultをひとつの4B payloadとして数えており、実際のtap数を意味しない。dynamic backgroundならcopy費は毎フレーム残る。再生成コードは [`experiments/tiled_gpu_access_model.py`](../experiments/tiled_gpu_access_model.py)、全条件JSONは [`assets/tiled-gpu-access-model.json`](../assets/tiled-gpu-access-model.json)、mask形状/再利用回数のグラフは [`assets/tiled-gpu-access-model.png`](../assets/tiled-gpu-access-model.png)。CPU/GPUの時間計測は未実施。
 
 ### tile listを複数フレーム使う条件
 

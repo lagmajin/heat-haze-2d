@@ -1,0 +1,110 @@
+// Consumer pass for heat_haze_tile_cull.hlsl.
+// Dispatch indirectly with one 16x16 group per active tile after first
+// initializing OutputColor from the unmodified background.
+
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(0, 0)]]
+#endif
+Texture2D<float4> SourceColor : register(t0); // SRGB SRV; samples return linear RGB
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(1, 0)]]
+#endif
+Texture2D<float> HeatMask : register(t1);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(2, 0)]]
+#endif
+Texture2D<float> DepthMap : register(t2);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(3, 0)]]
+#endif
+Texture2D<float2> HeatGradient : register(t3);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(4, 0)]]
+#endif
+StructuredBuffer<uint2> ActiveTileList : register(t4);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(5, 0)]]
+#endif
+SamplerState LinearClamp : register(s0);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(6, 0)]]
+#endif
+RWTexture2D<float4> OutputColor : register(u0); // UNORM UAV; RGB is encoded below
+
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(7, 0)]]
+#endif
+cbuffer HeatHazeParams : register(b0)
+{
+    float4 OutputSize;
+    float4 Motion;
+    float4 Effect;
+};
+
+float SmoothNoise(float x, float y, float phase)
+{
+    return sin(x * 0.017 + y * 0.011 + phase)
+         + 0.55 * sin(x * 0.043 - y * 0.019 - phase * 0.72)
+         + 0.27 * sin(x * 0.009 + y * 0.038 + phase * 1.31);
+}
+
+float3 LinearToSRGB(float3 value)
+{
+    float3 lo = value * 12.92;
+    float3 hi = 1.055 * pow(max(value, 0.0), 1.0 / 2.4) - 0.055;
+    return lerp(hi, lo, value <= 0.0031308);
+}
+
+[numthreads(16, 16, 1)]
+void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID)
+{
+    uint2 tile = ActiveTileList[groupId.x];
+    uint2 pixelIndex = tile * 16 + groupThreadId.xy;
+    if (pixelIndex.x >= (uint)OutputSize.x || pixelIndex.y >= (uint)OutputSize.y)
+        return;
+
+    int3 pixelCoord = int3(pixelIndex, 0);
+    float heat = HeatMask.Load(pixelCoord);
+    float2 gradient = HeatGradient.Load(pixelCoord);
+    if (Motion.y == 0.0 || (heat <= 0.0 && all(gradient == 0.0)))
+        return; // Keep the background copied into the output UAV.
+
+    float2 pixel = float2(pixelIndex);
+    float2 uv = (pixel + 0.5) * OutputSize.zw;
+    float depth = Effect.w > 0.5
+        ? DepthMap.Load(pixelCoord)
+        : saturate((pixel.y - 260.0) / 280.0);
+    float depthScale = 1.0 - Effect.x * (1.0 - (0.34 + 0.66 * depth));
+    float mask = heat * depthScale;
+    gradient *= depthScale;
+
+    float gradientLengthSquared = dot(gradient, gradient);
+    float lensGain = max(Effect.z, 0.0);
+    float2 lensOffset = 0.0;
+    if (gradientLengthSquared > 1e-16)
+    {
+        if (gradientLengthSquared * lensGain * lensGain <= 1.0)
+            lensOffset = gradient * lensGain;
+        else
+            lensOffset = gradient * rsqrt(gradientLengthSquared);
+    }
+
+    float2 noiseOffset = 0.0;
+    if (Effect.y < 1.0 && mask > 0.0)
+    {
+        float time = Motion.x;
+        float noiseScale = max(0.45, Motion.z / 28.0);
+        float flowY = time * 34.0 * heat;
+        float noiseX = clamp(SmoothNoise(pixel.x / noiseScale,
+                                         pixel.y - flowY,
+                                         time * 1.25) * mask, -1.0, 1.0);
+        float noiseY = clamp(sin(pixel.x * 0.025 + time * 1.8) * 0.12 * mask,
+                             -1.0, 1.0);
+        noiseOffset = float2(noiseX, noiseY);
+    }
+
+    float2 displacement = Motion.y * lerp(noiseOffset, lensOffset, saturate(Effect.y));
+    float2 sourceUv = saturate(uv + displacement * OutputSize.zw);
+    float4 linearColor = SourceColor.SampleLevel(LinearClamp, sourceUv, 0.0);
+    OutputColor[pixelIndex] = float4(LinearToSRGB(saturate(linearColor.rgb)), linearColor.a);
+}

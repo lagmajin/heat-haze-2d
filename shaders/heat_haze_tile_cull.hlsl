@@ -1,5 +1,6 @@
 // Optional active-tile compaction prepass for sparse heat-haze masks.
-// Dispatch one 16x16 group per output tile. Clear ActiveTileCounter before dispatch.
+// Dispatch one 16x16 group per output tile. Before dispatch, initialize the
+// 12-byte DispatchArguments buffer to {0, 1, 1}; x is atomically incremented here.
 // The resulting list can drive an indirect tiled composite/field pass, but the
 // list-build and indirect-dispatch cost must be measured on target hardware.
 
@@ -18,7 +19,7 @@ RWStructuredBuffer<uint2> ActiveTileList : register(u0);
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(3, 0)]]
 #endif
-RWByteAddressBuffer ActiveTileCounter : register(u1);
+RWByteAddressBuffer DispatchArguments : register(u1);
 
 cbuffer TileCullParams : register(b0)
 {
@@ -49,7 +50,7 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
     if (groupIndex == 0 && GroupHasEffect != 0)
     {
         uint listIndex;
-        ActiveTileCounter.InterlockedAdd(0, 1, listIndex);
+        DispatchArguments.InterlockedAdd(0, 1, listIndex);
         ActiveTileList[listIndex] = groupId.xy;
     }
 }

@@ -38,6 +38,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 同じ6種マスクを背景画像へ適用し、全画面レンダーと16px active-tile ROIレンダーを強度8px/18pxで比較しました。[画像比較](assets/mask-morphology-roi-render-study.png)、[差分JSON](assets/mask-morphology-roi-render-study.json)、[再生成コード](experiments/mask_morphology_roi_render_study.py)。
 
+GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

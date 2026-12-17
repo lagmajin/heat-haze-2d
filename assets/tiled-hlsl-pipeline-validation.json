@@ -1,0 +1,50 @@
+{
+  "study": "tiled-hlsl-pipeline-compile-validation",
+  "compiler": "DXC 1.10.2611 Linux x86_64",
+  "outputs": {
+    "heat_haze_copy": {
+      "dxil": {
+        "bytes": 3800,
+        "sha256": "da7e778f05031acd5006fe6ef2ff1eb59a3bab346d2e7c0e8916d94951fe32f8"
+      },
+      "spv": {
+        "bytes": 1516,
+        "sha256": "b46c9951b76c8b44ffdbe7e2d210fba53896279fcb5488dc7e81a0ae83f2356e"
+      }
+    },
+    "heat_haze_tile_cull": {
+      "dxil": {
+        "bytes": 5088,
+        "sha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123"
+      },
+      "spv": {
+        "bytes": 2796,
+        "sha256": "a223677f59ef0bb0ef03ea481ca67cf332819b46f446bf39794e14bd17f4e611"
+      }
+    },
+    "heat_haze_tile_composite": {
+      "dxil": {
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7"
+      },
+      "spv": {
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d"
+      }
+    }
+  },
+  "validation": "dxv accepted all three DXIL compute shaders; all three also compiled to Vulkan 1.2 SPIR-V.",
+  "commands": [
+    "dxc -T cs_6_0 -E CSMain -O3 -Fo heat_haze_copy.dxil shaders/heat_haze_copy.hlsl",
+    "dxc -T cs_6_0 -E CSMain -O3 -Fo heat_haze_tile_cull.dxil shaders/heat_haze_tile_cull.hlsl",
+    "dxc -T cs_6_0 -E CSMain -O3 -Fo heat_haze_tile_composite.dxil shaders/heat_haze_tile_composite.hlsl",
+    "dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -T cs_6_0 -E CSMain -O3 -Fo output.spv shaders/<shader>.hlsl"
+  ],
+  "limits": [
+    "Compile validation only; no GPU execution, descriptor binding validation, output color comparison, or timing.",
+    "Before cull dispatch, initialize a 12-byte indirect argument buffer to {0,1,1}; shader atomically increments x and writes the active tile list.",
+    "The tile composite assumes OutputColor was initialized from the source before dispatch.",
+    "SourceColor must use an sRGB SRV in composite and a non-sRGB UNORM SRV in the copy pass; output UAV is UNORM with explicit sRGB encode in the composite.",
+    "Cull UAV writes must be synchronized before consuming the list/indirect args; device-side format support is unchecked."
+  ]
+}
