@@ -329,3 +329,9 @@ load数削減だけで速いとは判断できない。共有memory read、barri
 cull prepassはgradient値をcompositeへ渡さず、active tile判定に`gradient != 0`だけを使う。R8 UNORM maskの同じ正規化値同士を比較するため、中央差分のゼロ判定は`right == left && down == up`と等価であり、浮動小数差分値そのものを作らずにsupportを判定できる。shared tile pathをこのpredicateへ変え、幅/高さ1〜129から選んだ867寸法/edgeケース、実mask6種×edge3でgradientおよびsupportをCPU一致させた。
 
 DXIL edge16の静的callsite比較では、旧shared cullの`fsub` 2・`fmul` 2が0・0となり、`fcmp`は3のまま。DXILは5,360→5,340 bytes。textureLoad callsiteは1で同数。これは静的命令列とバイナリサイズで、実GPU時間の測定ではない。再現できるよう旧ソースcommitとcountsを [`assets/shared-gradient-tile-study.json`](../assets/shared-gradient-tile-study.json) に記録し、[study script](../experiments/shared_gradient_tile_study.py)で現版をコンパイルして計測する。
+
+### 周期sin近似の品質と静的shader出力
+
+noise位相に使う4つの`sin`を、range reduction付き7次/9次Taylor多項式へ置き換えた。float32で角度[-64,64]の1,000,001点を比較し、最大sin誤差は7次で1.57e-4、9次で3.64e-6。960×540のroad scene 6スケール/強度で、2秒・60fpsの121フレームを参照sinと比較。最大変位誤差は7次0.00151px、9次0.0000344px、最大フレーム間誤差はそれぞれ0.00148pxと0.0000320px。t=1.2sの最終8-bit画像では7次は最大11画素だけ1 code変化し、9次は全条件で画像一致した。図は [`assets/sine-approximation-render-comparison.png`](../assets/sine-approximation-render-comparison.png) と [`assets/sine-approximation-temporal-study.png`](../assets/sine-approximation-temporal-study.png)、全条件の誤差JSONは [`assets/sine-approximation-study.json`](../assets/sine-approximation-study.json)、再現scriptは [`experiments/sine_approximation_study.py`](../experiments/sine_approximation_study.py)。
+
+HLSL macro `HEAT_HAZE_FAST_SIN_DEGREE=0/7/9` を追加し、各variantのDXIL/SPIR-Vを生成してDXIL validationした。静的IRでは4 sin callsiteをなくせたが、DXIL sizeはexact 6,796B、7次7,248B、9次7,288B、SPIR-Vもexact 6,416Bに対し7次8,384B、9次8,560Bへ増加。従ってsin命令削減はruntime高速化を示さず、range reductionのfloor/absと多項式ALUが増える。画像差は8-bit出力でごく小さいが、動的精度・全adapterのshader loweringとGPU時間は未測定。実機timestamp/counter比較まで採用判断を保留する。

@@ -1,0 +1,1503 @@
+{
+  "study": "heat-haze-periodic-sine-approximation",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "parameters": {
+    "fps": 60,
+    "durationSeconds": 2.0,
+    "frames": 121,
+    "scalesPixels": [
+      12.0,
+      28.0,
+      50.0
+    ],
+    "strengthsPixels": [
+      8.0,
+      18.0
+    ],
+    "depthWeight": 0.65,
+    "lensMix": 0.5,
+    "fixedImageTimeSeconds": 1.2
+  },
+  "variants": [
+    {
+      "degree": 0,
+      "name": "exact_sin",
+      "callsPerActivePixel": 4
+    },
+    {
+      "degree": 7,
+      "name": "range-reduced Taylor polynomial degree 7",
+      "callsPerActivePixel": 0
+    },
+    {
+      "degree": 9,
+      "name": "range-reduced Taylor polynomial degree 9",
+      "callsPerActivePixel": 0
+    }
+  ],
+  "rangeTestRadians": [
+    -64,
+    64
+  ],
+  "rangeTestSamples": 1000001,
+  "rangeTestErrors": {
+    "7": {
+      "mean": 1.5887325395062812e-05,
+      "p95": 9.822845458984375e-05,
+      "p99": 0.00014317035675048828,
+      "max": 0.0001569986343383789
+    },
+    "9": {
+      "mean": 8.10227588831226e-07,
+      "p95": 2.592802047729492e-06,
+      "p99": 3.159046173095703e-06,
+      "max": 3.635883331298828e-06
+    }
+  },
+  "temporalResults": [
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 4.90801425515452e-05,
+        "p95": 0.00014019012451171875,
+        "p99": 0.00015360116958618164,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 1.930692790967828e-05,
+        "p95": 9.787092349142767e-05,
+        "p99": 0.00023508073354605585,
+        "max": 0.0006692409515380859
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 1.9710025052153843e-06,
+        "p95": 9.094062761505274e-06,
+        "p99": 2.2172927856445312e-05,
+        "max": 0.0006544589996337891
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.4811122360118157e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.635883331298828e-06
+      },
+      "displacementErrorPx": {
+        "mean": 5.944984270738343e-07,
+        "p95": 2.6226043701171875e-06,
+        "p99": 5.246563432592666e-06,
+        "max": 1.5259254723787308e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 9.052420654342895e-08,
+        "p95": 4.76837158203125e-07,
+        "p99": 7.158763537518098e-07,
+        "max": 1.430511474609375e-05
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 4.90801425515452e-05,
+        "p95": 0.00014019012451171875,
+        "p99": 0.00015360116958618164,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 4.3440828652659305e-05,
+        "p95": 0.0002202987961936742,
+        "p99": 0.0005288124666549265,
+        "max": 0.0015053750248625875
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 4.4420551030467855e-06,
+        "p95": 2.0504345229710452e-05,
+        "p99": 4.961169179296121e-05,
+        "max": 0.00147247314453125
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.4811122360118157e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.635883331298828e-06
+      },
+      "displacementErrorPx": {
+        "mean": 1.338174715970084e-06,
+        "p95": 5.7264096540166065e-06,
+        "p99": 1.1920953511435073e-05,
+        "max": 3.433310484979302e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 2.3413336034767635e-07,
+        "p95": 9.555351425660774e-07,
+        "p99": 1.9073495423072018e-06,
+        "max": 3.1948089599609375e-05
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 4.89725311014659e-05,
+        "p95": 0.00014036893844604492,
+        "p99": 0.00015366077423095703,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 2.4901035244976128e-05,
+        "p95": 0.00013542179658543319,
+        "p99": 0.000293133621162269,
+        "max": 0.0006196498870849609
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 2.500913214292712e-06,
+        "p95": 1.2874604180979077e-05,
+        "p99": 2.9313481682037222e-05,
+        "max": 5.871057874173857e-05
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.1045833959565208e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.6954879760742188e-06
+      },
+      "displacementErrorPx": {
+        "mean": 5.521044640509971e-07,
+        "p95": 2.623281716296333e-06,
+        "p99": 6.199330982781248e-06,
+        "max": 1.4305890545074362e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 1.0470099752963532e-07,
+        "p95": 4.7706993200336e-07,
+        "p99": 9.5367431640625e-07,
+        "max": 2.8610284061869606e-06
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 4.89725311014659e-05,
+        "p95": 0.00014036893844604492,
+        "p99": 0.00015366077423095703,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 5.602766793791954e-05,
+        "p95": 0.00030469897319562733,
+        "p99": 0.0006594916264293712,
+        "max": 0.0013942718505859375
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 5.634695631793847e-06,
+        "p95": 2.884889363485854e-05,
+        "p99": 6.580358603969216e-05,
+        "max": 0.0001322031021118164
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.1045833959565208e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.6954879760742188e-06
+      },
+      "displacementErrorPx": {
+        "mean": 1.2431226776383293e-06,
+        "p95": 5.728328687837347e-06,
+        "p99": 1.3830333045916632e-05,
+        "max": 3.1950090487953275e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 2.664747592942668e-07,
+        "p95": 9.76225123849872e-07,
+        "p99": 1.922192041092785e-06,
+        "max": 6.690055215585744e-06
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 5.007541543465033e-05,
+        "p95": 0.0001404881477355957,
+        "p99": 0.00015366077423095703,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 2.371639121686241e-05,
+        "p95": 0.0001278334457310846,
+        "p99": 0.0002865791611839086,
+        "max": 0.0006101131439208984
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 2.510267969415574e-06,
+        "p95": 1.335227170784492e-05,
+        "p99": 3.0040740966796875e-05,
+        "max": 5.602932651527226e-05
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.0790994865570326e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.635883331298828e-06
+      },
+      "displacementErrorPx": {
+        "mean": 5.328461325499887e-07,
+        "p95": 2.625312163218041e-06,
+        "p99": 6.199044037202839e-06,
+        "max": 1.359084762952989e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 1.0207275688581858e-07,
+        "p95": 4.7706993200336e-07,
+        "p99": 9.537034202367067e-07,
+        "max": 2.8611782454390777e-06
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 7,
+      "sinApproximationError": {
+        "mean": 5.007541543465033e-05,
+        "p95": 0.0001404881477355957,
+        "p99": 0.00015366077423095703,
+        "max": 0.0001569986343383789
+      },
+      "displacementErrorPx": {
+        "mean": 5.3362194062189775e-05,
+        "p95": 0.00028784358291886647,
+        "p99": 0.000644684053841047,
+        "max": 0.0013728141784667969
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 5.655911769422228e-06,
+        "p95": 3.004925383720547e-05,
+        "p99": 6.743836966052089e-05,
+        "max": 0.00012636386964004487
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "frameRate": 60,
+      "degree": 9,
+      "sinApproximationError": {
+        "mean": 1.0790994865570326e-06,
+        "p95": 3.0994415283203125e-06,
+        "p99": 3.3974647521972656e-06,
+        "max": 3.635883331298828e-06
+      },
+      "displacementErrorPx": {
+        "mean": 1.199761681064444e-06,
+        "p95": 5.833038358105114e-06,
+        "p99": 1.3746328886554475e-05,
+        "max": 3.075807762797922e-05
+      },
+      "frameToFrameDisplacementErrorPx": {
+        "mean": 2.624007328294675e-07,
+        "p95": 9.610960205463925e-07,
+        "p99": 1.922192041092785e-06,
+        "max": 6.675986242044019e-06
+      }
+    }
+  ],
+  "imageResults": [
+    {
+      "maskName": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 2,
+        "changedPixelPercent": 0.0003858024691358025,
+        "maeRgbCode": 1.286008230452675e-06,
+        "rmseRgbCode": 0.0011340230290662861,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 11,
+        "changedPixelPercent": 0.0021219135802469135,
+        "maeRgbCode": 7.073045267489712e-06,
+        "rmseRgbCode": 0.002659519743767606,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 8,
+        "changedPixelPercent": 0.00154320987654321,
+        "maeRgbCode": 5.787037037037037e-06,
+        "rmseRgbCode": 0.0024056261216234406,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 4,
+        "changedPixelPercent": 0.000771604938271605,
+        "maeRgbCode": 2.57201646090535e-06,
+        "rmseRgbCode": 0.0016037507477489605,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 19,
+        "changedPixelPercent": 0.0036651234567901233,
+        "maeRgbCode": 1.2217078189300412e-05,
+        "rmseRgbCode": 0.0034952937200327544,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 7,
+        "changedPixelPercent": 0.0013503086419753088,
+        "maeRgbCode": 4.501028806584362e-06,
+        "rmseRgbCode": 0.002121562821738815,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 19,
+        "changedPixelPercent": 0.0036651234567901233,
+        "maeRgbCode": 1.2217078189300412e-05,
+        "rmseRgbCode": 0.0034952937200327544,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 2,
+        "changedPixelPercent": 0.0003858024691358025,
+        "maeRgbCode": 1.286008230452675e-06,
+        "rmseRgbCode": 0.0011340230290662861,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 21,
+        "changedPixelPercent": 0.004050925925925926,
+        "maeRgbCode": 1.3503086419753087e-05,
+        "rmseRgbCode": 0.0036746545987008205,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 7,
+        "changedPixelPercent": 0.0013503086419753088,
+        "maeRgbCode": 4.501028806584362e-06,
+        "rmseRgbCode": 0.002121562821738815,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 13,
+        "changedPixelPercent": 0.002507716049382716,
+        "maeRgbCode": 8.359053497942386e-06,
+        "rmseRgbCode": 0.0028912027770362954,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 19,
+        "changedPixelPercent": 0.0036651234567901233,
+        "maeRgbCode": 1.2217078189300412e-05,
+        "rmseRgbCode": 0.0034952937200327544,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 2,
+        "changedPixelPercent": 0.0003858024691358025,
+        "maeRgbCode": 1.286008230452675e-06,
+        "rmseRgbCode": 0.0011340230290662861,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 12,
+        "changedPixelPercent": 0.0023148148148148147,
+        "maeRgbCode": 7.71604938271605e-06,
+        "rmseRgbCode": 0.002777777777777778,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 3,
+        "changedPixelPercent": 0.0005787037037037037,
+        "maeRgbCode": 1.9290123456790124e-06,
+        "rmseRgbCode": 0.001388888888888889,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 10,
+        "changedPixelPercent": 0.0019290123456790122,
+        "maeRgbCode": 6.430041152263374e-06,
+        "rmseRgbCode": 0.0025357525810424356,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 9,
+        "changedPixelPercent": 0.001736111111111111,
+        "maeRgbCode": 5.787037037037037e-06,
+        "rmseRgbCode": 0.0024056261216234406,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 3,
+        "changedPixelPercent": 0.0005787037037037037,
+        "maeRgbCode": 1.9290123456790124e-06,
+        "rmseRgbCode": 0.001388888888888889,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 3,
+        "changedPixelPercent": 0.0005787037037037037,
+        "maeRgbCode": 1.9290123456790124e-06,
+        "rmseRgbCode": 0.001388888888888889,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 13,
+        "changedPixelPercent": 0.002507716049382716,
+        "maeRgbCode": 8.359053497942386e-06,
+        "rmseRgbCode": 0.0028912027770362954,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 4,
+        "changedPixelPercent": 0.000771604938271605,
+        "maeRgbCode": 2.57201646090535e-06,
+        "rmseRgbCode": 0.0016037507477489605,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 13,
+        "changedPixelPercent": 0.002507716049382716,
+        "maeRgbCode": 8.359053497942386e-06,
+        "rmseRgbCode": 0.0028912027770362954,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 2,
+        "changedPixelPercent": 0.0003858024691358025,
+        "maeRgbCode": 1.286008230452675e-06,
+        "rmseRgbCode": 0.0011340230290662861,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 7,
+        "changedPixelPercent": 0.0013503086419753088,
+        "maeRgbCode": 4.501028806584362e-06,
+        "rmseRgbCode": 0.002121562821738815,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 2,
+        "changedPixelPercent": 0.0003858024691358025,
+        "maeRgbCode": 1.286008230452675e-06,
+        "rmseRgbCode": 0.0011340230290662861,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 8,
+        "changedPixelPercent": 0.00154320987654321,
+        "maeRgbCode": 5.1440329218107e-06,
+        "rmseRgbCode": 0.0022680460581325722,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 6,
+        "changedPixelPercent": 0.0011574074074074073,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 1,
+        "changedPixelPercent": 0.00019290123456790125,
+        "maeRgbCode": 6.430041152263375e-07,
+        "rmseRgbCode": 0.0008018753738744803,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 5,
+        "changedPixelPercent": 0.0009645061728395061,
+        "maeRgbCode": 3.858024691358025e-06,
+        "rmseRgbCode": 0.0019641855032959655,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 7,
+      "imageDifferenceVsExact": {
+        "changedPixels": 10,
+        "changedPixelPercent": 0.0019290123456790122,
+        "maeRgbCode": 6.430041152263374e-06,
+        "rmseRgbCode": 0.0025357525810424356,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "sinDegree": 9,
+      "imageDifferenceVsExact": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgbCode": 0.0,
+        "rmseRgbCode": 0.0,
+        "maxRgbDifference": 0
+      }
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "sinDegree": 0,
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin0.dxil",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        }
+      },
+      {
+        "sinDegree": 0,
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin0.spv",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null
+      },
+      {
+        "sinDegree": 7,
+        "backend": "dxil",
+        "bytes": 7248,
+        "sha256": "ca0413ff18978e944f2a9bad9f1350361204fef6bf201f7c9ebfc1df3ca114d3",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin7.dxil",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 6,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FAbs": 4,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Round_ni": 4,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        }
+      },
+      {
+        "sinDegree": 7,
+        "backend": "spirv",
+        "bytes": 8384,
+        "sha256": "0e5b82d9c56974fff1f2d34aac12509f25796baafa8a420900e8516979ecdbb2",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin7.spv",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null
+      },
+      {
+        "sinDegree": 9,
+        "backend": "dxil",
+        "bytes": 7288,
+        "sha256": "917911dd6417a70bdd05440206713f67232a1d2cfca0cd5e897d1f75caa887f4",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin9.dxil",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 6,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FAbs": 4,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Round_ni": 4,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        }
+      },
+      {
+        "sinDegree": 9,
+        "backend": "spirv",
+        "bytes": 8560,
+        "sha256": "03bd5556b06ca29e28c0418d05b77709d4b62f91d54f26bca7b54bcdff4f09a6",
+        "path": "assets/sine-approx-shader-variants/heat_haze_tile_composite-sin9.spv",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null
+      }
+    ]
+  },
+  "method": "HLSL formula range-reduces to [-pi,pi], folds to [-pi/2,pi/2], then evaluates Taylor polynomial. CPU float32 field and linear-light image model compared with NumPy sin reference.",
+  "limits": [
+    "Polynomial removes explicit sin callsites but adds range reduction, floor, abs, selection, and multiply-add operations; instruction count does not establish speed.",
+    "No GPU output, SFU utilization, occupancy, compiler lowering, or timestamp measurement.",
+    "Synthetic masks and procedural road texture; motion/temporal metrics are not perceptual judgments.",
+    "The final comparison uses one fixed road image and 8-bit sRGB output; other assets and larger displacements may reveal different pixel changes."
+  ]
+}

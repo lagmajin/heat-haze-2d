@@ -6,6 +6,9 @@
 #ifndef HEAT_TILE_EDGE
 #define HEAT_TILE_EDGE 16
 #endif
+#ifndef HEAT_HAZE_FAST_SIN_DEGREE
+#define HEAT_HAZE_FAST_SIN_DEGREE 0
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -58,11 +61,36 @@ cbuffer HeatHazeParams : register(b0)
     float4 Effect;
 };
 
+float HeatSin(float x)
+{
+#if HEAT_HAZE_FAST_SIN_DEGREE == 0
+    return sin(x);
+#else
+    const float INV_TWO_PI = 0.15915494309189535;
+    const float TWO_PI = 6.283185307179586;
+    const float PI = 3.141592653589793;
+    const float HALF_PI = 1.570796326794897;
+    float wrapped = x - TWO_PI * floor(x * INV_TWO_PI + 0.5);
+    float absolute = abs(wrapped);
+    float folded = absolute > HALF_PI ? PI - absolute : absolute;
+    float z = folded * folded;
+#if HEAT_HAZE_FAST_SIN_DEGREE == 7
+    float polynomial = 1.0 + z * (-0.166666666666667
+        + z * (0.008333333333333 - z * 0.000198412698413));
+#else
+    float polynomial = 1.0 + z * (-0.166666666666667
+        + z * (0.008333333333333 + z * (-0.000198412698413
+        + z * 0.000002755731922)));
+#endif
+    return (wrapped < 0.0 ? -1.0 : 1.0) * folded * polynomial;
+#endif
+}
+
 float SmoothNoise(float x, float y, float phase)
 {
-    return sin(x * 0.017 + y * 0.011 + phase)
-         + 0.55 * sin(x * 0.043 - y * 0.019 - phase * 0.72)
-         + 0.27 * sin(x * 0.009 + y * 0.038 + phase * 1.31);
+    return HeatSin(x * 0.017 + y * 0.011 + phase)
+         + 0.55 * HeatSin(x * 0.043 - y * 0.019 - phase * 0.72)
+         + 0.27 * HeatSin(x * 0.009 + y * 0.038 + phase * 1.31);
 }
 
 float3 LinearToSRGB(float3 value)
@@ -156,7 +184,7 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
         float noiseX = clamp(SmoothNoise(pixel.x / noiseScale,
                                          pixel.y - flowY,
                                          time * 1.25) * mask, -1.0, 1.0);
-        float noiseY = clamp(sin(pixel.x * 0.025 + time * 1.8) * 0.12 * mask,
+        float noiseY = clamp(HeatSin(pixel.x * 0.025 + time * 1.8) * 0.12 * mask,
                              -1.0, 1.0);
         noiseOffset = float2(noiseX, noiseY);
     }
