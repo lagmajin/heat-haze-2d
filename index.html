@@ -24,9 +24,13 @@
     .legend i { width:7px; height:7px; border-radius:50%; background:#f0a354; box-shadow:0 0 12px #ffb56b; }
     .sources { display:flex; gap:22px; padding:13px 20px; border-top:1px solid #30383a; background:#141819; }
     .sources label { margin:0; min-width:0; flex:1; color:#bdc7c1; }
+    .sources .checkline { display:flex; align-items:flex-start; gap:8px; padding-top:4px; }
+    .sources .checkline input { margin:3px 0 0; accent-color:#d6a568; }
+    .sources .checkline span { display:block; }
     .sources input[type=file] { display:block; max-width:310px; margin-top:6px; color:#87928c; font:11px inherit; }
     .sources input[type=file]::file-selector-button { border:1px solid #45534c; border-radius:6px; background:#202a25; color:#dce7df; padding:6px 9px; margin-right:8px; cursor:pointer; }
     .sources small { display:block; color:#7e8b84; font-size:10px; margin-top:5px; }
+    .sources select { display:block; width:100%; max-width:300px; margin-top:7px; padding:7px 9px; border:1px solid #45534c; border-radius:6px; background:#1a2020; color:#e1e9e4; font:12px inherit; }
     .controls { padding:20px; display:grid; grid-template-columns:repeat(6,1fr) auto; gap:17px; align-items:end; border-top:1px solid #30383a; }
     label { display:block; color:#aeb8b3; font-size:11px; margin-bottom:10px; }
     .value { float:right; color:#e6ebe7; font-variant-numeric:tabular-nums; }
@@ -54,6 +58,9 @@
       <label>背景画像を読み込む<input id="backgroundFile" type="file" accept="image/*"><small>画像は中央を基準に16:9へ切り抜きます</small></label>
       <label>深度マップを読み込む<input id="depthFile" type="file" accept="image/*"><small>白が手前、黒や透明が奥。背景と同じ構図・比率に合わせてください</small></label>
       <label>熱源マスクを読み込む<input id="heatFile" type="file" accept="image/*"><small>白が熱源、黒や透明が影響なし。同じ構図・比率に合わせてください</small></label>
+      <label for="viewMode">表示レイヤー<select id="viewMode"><option value="composite">合成結果</option><option value="heat">熱源マスク</option><option value="depth">深度マップ</option></select><small>マスクの位置合わせを確認できます</small></label>
+      <label for="samplingMode">背景補間<select id="samplingMode"><option value="linear">線形光</option><option value="srgb">sRGB</option><option value="nearest">最近傍</option></select><small>色の補間方式を比較します</small></label>
+      <label class="checkline"><input id="skipInactive" type="checkbox" checked><span>マスク外の計算を省略<small>比較時はOFFで同じ画像のまま負荷を比べます</small></span></label>
     </div>
     <div class="controls">
       <div><label for="strength">屈折強度 <span class="value" id="strengthOut"></span></label><input id="strength" type="range" min="0" max="18" value="8" step="1"></div>
@@ -77,6 +84,9 @@
   const bg=off.getContext('2d',{willReadFrequently:true});
   const controls=['strength','scale','speed','heat','depth','lens'].map(id=>document.getElementById(id));
   const fmt=[v=>`${v} px`,v=>`${v} px`,v=>`${(v/100).toFixed(2)}×`,v=>`${v}%`,v=>`${v}%`,v=>`${v}%`];
+  const srgbToLinear=new Float32Array(256),linearToSrgb=new Uint8Array(4097);
+  for(let i=0;i<256;i++){const v=i/255;srgbToLinear[i]=v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}
+  for(let i=0;i<=4096;i++){const v=i/4096,s=v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;linearToSrgb[i]=Math.round(Math.max(0,Math.min(1,s))*255)}
   let imageData, pixels, depthPixels=null, heatValues=null, heatGradientX=null, heatGradientY=null, customHeatMask=false, raf, t=0;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   function drawCover(target,image){
@@ -135,24 +145,56 @@
   }
   function smoothNoise(x,y,phase){return Math.sin(x*.017+y*.011+phase)+.55*Math.sin(x*.043-y*.019-phase*.72)+.27*Math.sin(x*.009+y*.038+phase*1.31);}
   function draw(now){
+    const viewMode=document.getElementById('viewMode').value;
+    if(viewMode!=='composite'){
+      const preview=ctx.createImageData(W,H),data=preview.data;
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        const pixel=y*W+x,i=pixel*4;
+        const value=viewMode==='heat'?heatValues[pixel]:(depthPixels?depthPixels[pixel]/255:clamp((y-260)/280,0,1));
+        const gray=Math.round(value*255);data[i]=gray;data[i+1]=gray;data[i+2]=gray;data[i+3]=255;
+      }
+      ctx.putImageData(preview,0,0);if(raf)raf=requestAnimationFrame(draw);return;
+    }
     t=now*.001*(Number(controls[2].value)/42);const strength=Number(controls[0].value), scale=Number(controls[1].value), spread=Number(controls[3].value)/100;
-    const out=ctx.createImageData(W,H), dst=out.data; const src=pixels, depthWeight=Number(controls[4].value)/100, lensMix=Number(controls[5].value)/100;
+    const samplingMode=document.getElementById('samplingMode').value;
+    const out=ctx.createImageData(W,H), dst=out.data; const src=pixels, depthWeight=Number(controls[4].value)/100, lensMix=Number(controls[5].value)/100, skipInactive=document.getElementById('skipInactive').checked;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const pixel=y*W+x,i=pixel*4;
+      const heatMask=heatValues[pixel],baseGradX=heatGradientX[pixel],baseGradY=heatGradientY[pixel];
+      const noiseActive=lensMix<1&&heatMask>0,lensActive=lensMix>0&&(baseGradX!==0||baseGradY!==0);
+      if(skipInactive&&(strength===0||(!noiseActive&&!lensActive))){
+        dst[i]=src[i];dst[i+1]=src[i+1];dst[i+2]=src[i+2];dst[i+3]=255;continue;
+      }
       const perspectiveDepth=depthPixels?depthPixels[pixel]/255:clamp((y-260)/280,0,1);
       const depthScale=1-depthWeight*(1-(.34+.66*perspectiveDepth));
-      const heatMask=heatValues[pixel], mask=heatMask*depthScale, flowY=t*34*heatMask;
-      const n=smoothNoise(x/Math.max(.45,scale/28),y-flowY,t*1.25);
+      const mask=heatMask*depthScale;
       // The same precomputed central-difference field drives built-in and uploaded masks.
-      const gradX=heatGradientX[pixel]*depthScale,gradY=heatGradientY[pixel]*depthScale;
+      const gradX=baseGradX*depthScale,gradY=baseGradY*depthScale;
       const gradLength=Math.hypot(gradX,gradY), gradAmp=clamp(gradLength*36,0,1);
       const lensX=gradLength>1e-8?gradX/gradLength*gradAmp:0;
       const lensY=gradLength>1e-8?gradY/gradLength*gradAmp:0;
-      const noiseX=clamp(n*mask,-1,1), noiseY=clamp(Math.sin(x*.025+t*1.8)*.12*mask,-1,1);
-      const dx=Math.round(strength*((1-lensMix)*noiseX+lensMix*lensX));
-      const dy=Math.round(strength*((1-lensMix)*noiseY+lensMix*lensY));
-      const sx=clamp(x+dx,0,W-1), sy=clamp(y+dy,0,H-1), si=(sy*W+sx)*4;
-      dst[i]=src[si];dst[i+1]=src[si+1];dst[i+2]=src[si+2];dst[i+3]=255;
+      let noiseX=0,noiseY=0;
+      if(lensMix<1&&(!skipInactive||heatMask>0)&&mask>0){
+        const n=smoothNoise(x/Math.max(.45,scale/28),y-t*34*heatMask,t*1.25);
+        noiseX=clamp(n*mask,-1,1);noiseY=clamp(Math.sin(x*.025+t*1.8)*.12*mask,-1,1);
+      }
+      const dx=strength*((1-lensMix)*noiseX+lensMix*lensX);
+      const dy=strength*((1-lensMix)*noiseY+lensMix*lensY);
+      if(dx===0&&dy===0){dst[i]=src[i];dst[i+1]=src[i+1];dst[i+2]=src[i+2];dst[i+3]=255;continue;}
+      const sx=clamp(x+dx,0,W-1), sy=clamp(y+dy,0,H-1);
+      if(samplingMode==='nearest'){
+        const si=(Math.round(sy)*W+Math.round(sx))*4;dst[i]=src[si];dst[i+1]=src[si+1];dst[i+2]=src[si+2];
+      }else{
+        const x0=Math.floor(sx),y0=Math.floor(sy),x1=Math.min(x0+1,W-1),y1=Math.min(y0+1,H-1),fx=sx-x0,fy=sy-y0;
+        const i00=(y0*W+x0)*4,i10=(y0*W+x1)*4,i01=(y1*W+x0)*4,i11=(y1*W+x1)*4;
+        for(let c=0;c<3;c++){
+          let a=src[i00+c],b=src[i10+c],d=src[i01+c],e=src[i11+c];
+          if(samplingMode==='linear'){a=srgbToLinear[a];b=srgbToLinear[b];d=srgbToLinear[d];e=srgbToLinear[e]}
+          const top=a+(b-a)*fx,bottom=d+(e-d)*fx,value=top+(bottom-top)*fy;
+          dst[i+c]=samplingMode==='linear'?linearToSrgb[Math.round(clamp(value,0,1)*4096)]:value;
+        }
+      }
+      dst[i+3]=255;
     }
     ctx.putImageData(out,0,0);
     if(raf)raf=requestAnimationFrame(draw);
@@ -162,7 +204,7 @@
   document.getElementById('backgroundFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{drawCover(bg,img);pixels=bg.getImageData(0,0,W,H).data}));
   document.getElementById('depthFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{depthPixels=readLayerPixels(img)}));
   document.getElementById('heatFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{customHeatMask=true;buildHeatField(readLayerPixels(img))}));
-  document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a');a.download='heat-haze-study.png';a.href=canvas.toDataURL('image/png');a.click();});
+  document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a'),mode=document.getElementById('viewMode').value;a.download=mode==='heat'?'heat-source-mask-preview.png':mode==='depth'?'depth-map-preview.png':'heat-haze-study.png';a.href=canvas.toDataURL('image/png');a.click();});
 })();
 </script>
 </body>
