@@ -11,7 +11,8 @@ import noise_resolution_quality_sweep as study
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT = 960, 540
-TIME, STRENGTH, NOISE_SCALE = 1.2, 8.0, 28.0
+TIME, NOISE_SCALE = 1.2, 28.0
+STRENGTHS = (8.0, 18.0, 32.0)
 TILE_SIZES = (8, 16, 32, 64)
 
 
@@ -47,7 +48,7 @@ def tile_coverage(active, tile_size):
     return full
 
 
-def displacements(heat, depth_scale, gx, gy):
+def displacements(heat, depth_scale, gx, gy, strength):
     yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH].astype(np.float32)
     mask = heat * depth_scale
     nx, ny = study.noise_field(xx, yy, heat, mask, NOISE_SCALE, TIME)
@@ -56,8 +57,8 @@ def displacements(heat, depth_scale, gx, gy):
     amp = np.clip(length * 36.0, 0.0, 1.0)
     lens_x = np.divide(grad_x, length, out=np.zeros_like(grad_x), where=length > 1e-8) * amp
     lens_y = np.divide(grad_y, length, out=np.zeros_like(grad_y), where=length > 1e-8) * amp
-    dx = STRENGTH * (0.5 * nx + 0.5 * lens_x)
-    dy = STRENGTH * (0.5 * ny + 0.5 * lens_y)
+    dx = strength * (0.5 * nx + 0.5 * lens_x)
+    dy = strength * (0.5 * ny + 0.5 * lens_y)
     return dx, dy
 
 
@@ -86,60 +87,64 @@ def main():
     background, heat, depth_scale, gx, gy = get_inputs()
     active = support(heat, gx, gy)
     exact_bounds = bounds(active)
-    dx, dy = displacements(heat, depth_scale, gx, gy)
-    full = study.image_sample_linear(background, dx, dy)
-    ref_check = np.asarray(Image.open(ROOT / "assets/heat-haze-fixed-frame.png").convert("RGB"), dtype=np.uint8)
-    reference_delta = np.abs(full.astype(np.int16) - ref_check.astype(np.int16))
-
     rows = []
     candidates = {}
-    for size in TILE_SIZES:
-        coverage = tile_coverage(active, size)
-        output_bounds = bounds(coverage)
-        expansion = int(np.ceil(STRENGTH)) + 1  # componentwise displacement bound plus bilinear footprint
-        sx0 = max(0, output_bounds[0] - expansion)
-        sy0 = max(0, output_bounds[1] - expansion)
-        sx1 = min(WIDTH, output_bounds[2] + expansion)
-        sy1 = min(HEIGHT, output_bounds[3] + expansion)
-        cropped_source = background[sy0:sy1, sx0:sx1]
-        candidate = background[..., :3].copy()
-        yy, xx = np.mgrid[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]].astype(np.float32)
-        local = coverage[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]]
-        sampled = linear_sample_crop(
-            cropped_source, xx, yy,
-            dx[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]],
-            dy[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]],
-            sx0, sy0, WIDTH, HEIGHT)
-        patch = candidate[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]]
-        patch[local] = sampled[local]
-        diff = np.abs(full.astype(np.int16) - candidate.astype(np.int16))
-        changed = np.any(diff != 0, axis=2)
-        rows.append({
-            "tileSize": size,
-            "activeTilePixels": int(coverage.sum()),
-            "activeTileCoveragePercent": float(coverage.mean() * 100.0),
-            "outputBoundsXYXY": output_bounds,
-            "outputBoundsPercent": float((output_bounds[2] - output_bounds[0]) * (output_bounds[3] - output_bounds[1]) / (WIDTH * HEIGHT) * 100.0),
-            "sourceCropExpansionPixels": expansion,
-            "sourceCropBoundsXYXY": [sx0, sy0, sx1, sy1],
-            "sourceCropPercent": float((sx1 - sx0) * (sy1 - sy0) / (WIDTH * HEIGHT) * 100.0),
-            "changedPixelsVsFullRender": int(changed.sum()),
-            "maxRgbDifference": int(diff.max()),
-        })
-        candidates[size] = candidate
+    references = {}
+    parity = {}
+    ref_check = np.asarray(Image.open(ROOT / "assets/heat-haze-fixed-frame.png").convert("RGB"), dtype=np.uint8)
+    for strength in STRENGTHS:
+        dx, dy = displacements(heat, depth_scale, gx, gy, strength)
+        full = study.image_sample_linear(background, dx, dy)
+        references[strength] = full
+        if strength == STRENGTHS[0]:
+            reference_delta = np.abs(full.astype(np.int16) - ref_check.astype(np.int16))
+            parity = {"changedPixels": int(np.any(reference_delta != 0, axis=2).sum()),
+                      "maxRgbDifference": int(reference_delta.max())}
+        for size in TILE_SIZES:
+            coverage = tile_coverage(active, size)
+            output_bounds = bounds(coverage)
+            expansion = int(np.ceil(strength)) + 1  # componentwise displacement bound plus bilinear footprint
+            sx0 = max(0, output_bounds[0] - expansion)
+            sy0 = max(0, output_bounds[1] - expansion)
+            sx1 = min(WIDTH, output_bounds[2] + expansion)
+            sy1 = min(HEIGHT, output_bounds[3] + expansion)
+            cropped_source = background[sy0:sy1, sx0:sx1]
+            candidate = background[..., :3].copy()
+            yy, xx = np.mgrid[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]].astype(np.float32)
+            local = coverage[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]]
+            sampled = linear_sample_crop(
+                cropped_source, xx, yy,
+                dx[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]],
+                dy[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]],
+                sx0, sy0, WIDTH, HEIGHT)
+            patch = candidate[output_bounds[1]:output_bounds[3], output_bounds[0]:output_bounds[2]]
+            patch[local] = sampled[local]
+            diff = np.abs(full.astype(np.int16) - candidate.astype(np.int16))
+            rows.append({
+                "strengthPixels": strength,
+                "tileSize": size,
+                "activeTilePixels": int(coverage.sum()),
+                "activeTileCoveragePercent": float(coverage.mean() * 100.0),
+                "outputBoundsXYXY": output_bounds,
+                "outputBoundsPercent": float((output_bounds[2] - output_bounds[0]) * (output_bounds[3] - output_bounds[1]) / (WIDTH * HEIGHT) * 100.0),
+                "sourceCropExpansionPixels": expansion,
+                "sourceCropBoundsXYXY": [sx0, sy0, sx1, sy1],
+                "sourceCropPercent": float((sx1 - sx0) * (sy1 - sy0) / (WIDTH * HEIGHT) * 100.0),
+                "changedPixelsVsFullRender": int(np.any(diff != 0, axis=2).sum()),
+                "maxRgbDifference": int(diff.max()),
+            })
+            candidates[(strength, size)] = candidate
 
     report = {
         "study": "output-roi-and-source-crop-safety",
         "resolution": {"width": WIDTH, "height": HEIGHT},
-        "parameters": {"timeSeconds": TIME, "strengthPixels": STRENGTH, "noiseScalePixels": NOISE_SCALE,
+        "parameters": {"timeSeconds": TIME, "strengthValuesPixels": list(STRENGTHS), "noiseScalePixels": NOISE_SCALE,
                        "depthWeight": 0.65, "lensMix": 0.5},
         "effectSupport": "nonzero heat OR nonzero central-difference gradient",
         "effectSupportBoundsXYXY": exact_bounds,
         "effectSupportPixels": int(active.sum()),
-        "sourceDisplacementComponentBoundPixels": STRENGTH,
-        "bilinearSourceCropExpansionPixels": int(np.ceil(STRENGTH)) + 1,
-        "fullRenderParityWithBrowserPng": {"changedPixels": int(np.any(reference_delta != 0, axis=2).sum()),
-                                           "maxRgbDifference": int(reference_delta.max())},
+        "sourceDisplacementComponentBoundPixels": "at most strengthPixels by construction (noise and lens components are clamped to [-1,1])",
+        "fullRenderParityWithBrowserPngAtStrength8": parity,
         "tileVariants": rows,
         "conclusion": "Output dispatch ROI bounds effect support; source texture crop bounds must be dilated by the componentwise displacement bound plus filter footprint. No output-ROI dilation is needed when sampling the full source texture.",
         "limits": ["CPU image simulation, one input scene and one fixed frame.",
@@ -150,26 +155,32 @@ def main():
 
     # Compact visual: active support, tiled ROI render, and absolute difference.
     size = 16
-    candidate = candidates[size]
+    visual_strength = 32.0
+    candidate = candidates[(visual_strength, size)]
+    full = references[visual_strength]
     diff = np.max(np.abs(full.astype(np.int16) - candidate.astype(np.int16)), axis=2)
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), constrained_layout=True)
+    fig, axes = plt.subplots(1, 5, figsize=(18, 4), constrained_layout=True)
     source = Image.fromarray(background[..., :3]).convert("RGB")
     draw = ImageDraw.Draw(source)
     bx0, by0, bx1, by1 = exact_bounds
-    tile = next(r for r in rows if r["tileSize"] == size)
+    tile = next(r for r in rows if r["tileSize"] == size and r["strengthPixels"] == visual_strength)
     sx0, sy0, sx1, sy1 = tile["sourceCropBoundsXYXY"]
     draw.rectangle((bx0, by0, bx1 - 1, by1 - 1), outline=(40, 120, 255), width=2)
     draw.rectangle((sx0, sy0, sx1 - 1, sy1 - 1), outline=(30, 220, 90), width=2)
     axes[0].imshow(source)
     axes[0].set_title("Output support (blue) / source crop (green)")
-    axes[1].imshow(candidate)
-    axes[1].set_title("Full vs 16px-tile ROI render")
-    axes[2].imshow(diff, cmap="magma", vmin=0, vmax=max(1, int(diff.max())))
-    axes[2].set_title(f"Absolute RGB difference; max={diff.max()}")
+    axes[1].imshow(candidates[(8.0, size)])
+    axes[1].set_title("8px strength · ROI render")
+    axes[2].imshow(candidates[(18.0, size)])
+    axes[2].set_title("18px strength · ROI render")
+    axes[3].imshow(candidate)
+    axes[3].set_title("32px strength · ROI render")
+    axes[4].imshow(diff, cmap="magma", vmin=0, vmax=max(1, int(diff.max())))
+    axes[4].set_title(f"32px absolute diff; max={diff.max()}")
     for ax in axes:
         ax.axis("off")
     fig.savefig(ROOT / "assets/output-roi-safety-study.png", dpi=150)
-    print(json.dumps({"supportBounds": exact_bounds, "parity": report["fullRenderParityWithBrowserPng"],
+    print(json.dumps({"supportBounds": exact_bounds, "parity": report["fullRenderParityWithBrowserPngAtStrength8"],
                       "variants": rows}, indent=2))
 
 

@@ -70,7 +70,13 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 変位のため出力領域そのものを最大変位分だけ広げる必要があるかを固定フレームで比較した。正しい出力supportは`HeatMask != 0 OR HeatGradient != 0`。960×540サンプルでsupport bboxはx=403..557、y=315..539（exclusive bounds [403,315,558,540]）。8px強度では各軸の変位上限が8pxなので、背景textureを別途cropするときはbilinear footprint 1pxも含め9px余白を付けた。16px tileでの出力処理bboxは[400,304,560,540]、画面の7.28%。対応するsource cropは[391,295,569,540]、8.41%。
 
-出力はsupport外を元背景pixelのまま残し、tile bbox内だけfull-size sourceからsampleした結果が全画面Python参照と完全一致（changed pixels=0, max RGB diff=0）。cropした背景から同じ出力tileをsampleした場合も0差だった。従って「出力処理範囲」と「背景の読み取り範囲」は別々に計算する。フルサイズsource SRVがある通常のfullscreen passなら出力tile boundsを変位量で広げない。source textureをcrop/streamする場合のみ、各成分の最大変位+filter footprintだけsource boundsを広げ、画面端では元のglobal clamp規則を保つ。
+出力はsupport外を元背景pixelのまま残し、tile bbox内だけfull-size sourceからsampleした結果が全画面Python参照と完全一致（changed pixels=0, max RGB diff=0）。cropした背景から同じ出力tileをsampleした場合も0差だった。strength 8/18/32pxで出力tile boundsは不変、source cropのみ拡大した。従って「出力処理範囲」と「背景の読み取り範囲」は別々に計算する。フルサイズsource SRVがある通常のfullscreen passなら出力tile boundsを変位量で広げない。source textureをcrop/streamする場合のみ、各成分の最大変位+filter footprintだけsource boundsを広げ、画面端では元のglobal clamp規則を保つ。
+
+| strength | 16px tileの出力面積 | source crop余白/面積 | 全画面差分画素 / 最大RGB差 |
+| ---: | ---: | ---: | ---: |
+| 8px | 7.28% | 9px / 8.41% | 0 / 0 |
+| 18px | 7.28% | 19px / 9.74% | 0 / 0 |
+| 32px | 7.28% | 33px / 11.73% | 0 / 0 |
 
 | tile edge | 出力tile bounds | 出力面積 | source crop (+9px) | source crop面積 | 全画面差分画素 / 最大RGB差 |
 | ---: | --- | ---: | --- | ---: | ---: |

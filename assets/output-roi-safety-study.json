@@ -6,7 +6,11 @@
   },
   "parameters": {
     "timeSeconds": 1.2,
-    "strengthPixels": 8.0,
+    "strengthValuesPixels": [
+      8.0,
+      18.0,
+      32.0
+    ],
     "noiseScalePixels": 28.0,
     "depthWeight": 0.65,
     "lensMix": 0.5
@@ -19,14 +23,14 @@
     540
   ],
   "effectSupportPixels": 32673,
-  "sourceDisplacementComponentBoundPixels": 8.0,
-  "bilinearSourceCropExpansionPixels": 9,
-  "fullRenderParityWithBrowserPng": {
+  "sourceDisplacementComponentBoundPixels": "at most strengthPixels by construction (noise and lens components are clamped to [-1,1])",
+  "fullRenderParityWithBrowserPngAtStrength8": {
     "changedPixels": 0,
     "maxRgbDifference": 0
   },
   "tileVariants": [
     {
+      "strengthPixels": 8.0,
       "tileSize": 8,
       "activeTilePixels": 34816,
       "activeTileCoveragePercent": 6.716049382716049,
@@ -49,6 +53,7 @@
       "maxRgbDifference": 0
     },
     {
+      "strengthPixels": 8.0,
       "tileSize": 16,
       "activeTilePixels": 36736,
       "activeTileCoveragePercent": 7.08641975308642,
@@ -71,6 +76,7 @@
       "maxRgbDifference": 0
     },
     {
+      "strengthPixels": 8.0,
       "tileSize": 32,
       "activeTilePixels": 46336,
       "activeTileCoveragePercent": 8.938271604938272,
@@ -93,6 +99,7 @@
       "maxRgbDifference": 0
     },
     {
+      "strengthPixels": 8.0,
       "tileSize": 64,
       "activeTilePixels": 54528,
       "activeTileCoveragePercent": 10.518518518518519,
@@ -111,6 +118,190 @@
         540
       ],
       "sourceCropPercent": 11.869212962962964,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 18.0,
+      "tileSize": 8,
+      "activeTilePixels": 34816,
+      "activeTileCoveragePercent": 6.716049382716049,
+      "outputBoundsXYXY": [
+        400,
+        312,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.037037037037037,
+      "sourceCropExpansionPixels": 19,
+      "sourceCropBoundsXYXY": [
+        381,
+        293,
+        579,
+        540
+      ],
+      "sourceCropPercent": 9.434027777777777,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 18.0,
+      "tileSize": 16,
+      "activeTilePixels": 36736,
+      "activeTileCoveragePercent": 7.08641975308642,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.28395061728395,
+      "sourceCropExpansionPixels": 19,
+      "sourceCropBoundsXYXY": [
+        381,
+        285,
+        579,
+        540
+      ],
+      "sourceCropPercent": 9.739583333333334,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 18.0,
+      "tileSize": 32,
+      "activeTilePixels": 46336,
+      "activeTileCoveragePercent": 8.938271604938272,
+      "outputBoundsXYXY": [
+        384,
+        288,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 9.333333333333334,
+      "sourceCropExpansionPixels": 19,
+      "sourceCropBoundsXYXY": [
+        365,
+        269,
+        595,
+        540
+      ],
+      "sourceCropPercent": 12.023533950617283,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 18.0,
+      "tileSize": 64,
+      "activeTilePixels": 54528,
+      "activeTileCoveragePercent": 10.518518518518519,
+      "outputBoundsXYXY": [
+        384,
+        256,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 10.518518518518519,
+      "sourceCropExpansionPixels": 19,
+      "sourceCropBoundsXYXY": [
+        365,
+        237,
+        595,
+        540
+      ],
+      "sourceCropPercent": 13.443287037037038,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 32.0,
+      "tileSize": 8,
+      "activeTilePixels": 34816,
+      "activeTileCoveragePercent": 6.716049382716049,
+      "outputBoundsXYXY": [
+        400,
+        312,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.037037037037037,
+      "sourceCropExpansionPixels": 33,
+      "sourceCropBoundsXYXY": [
+        367,
+        279,
+        593,
+        540
+      ],
+      "sourceCropPercent": 11.378472222222221,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 32.0,
+      "tileSize": 16,
+      "activeTilePixels": 36736,
+      "activeTileCoveragePercent": 7.08641975308642,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.28395061728395,
+      "sourceCropExpansionPixels": 33,
+      "sourceCropBoundsXYXY": [
+        367,
+        271,
+        593,
+        540
+      ],
+      "sourceCropPercent": 11.727237654320987,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 32.0,
+      "tileSize": 32,
+      "activeTilePixels": 46336,
+      "activeTileCoveragePercent": 8.938271604938272,
+      "outputBoundsXYXY": [
+        384,
+        288,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 9.333333333333334,
+      "sourceCropExpansionPixels": 33,
+      "sourceCropBoundsXYXY": [
+        351,
+        255,
+        609,
+        540
+      ],
+      "sourceCropPercent": 14.184027777777777,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "strengthPixels": 32.0,
+      "tileSize": 64,
+      "activeTilePixels": 54528,
+      "activeTileCoveragePercent": 10.518518518518519,
+      "outputBoundsXYXY": [
+        384,
+        256,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 10.518518518518519,
+      "sourceCropExpansionPixels": 33,
+      "sourceCropBoundsXYXY": [
+        351,
+        223,
+        609,
+        540
+      ],
+      "sourceCropPercent": 15.77662037037037,
       "changedPixelsVsFullRender": 0,
       "maxRgbDifference": 0
     }
