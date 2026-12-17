@@ -1,0 +1,147 @@
+{
+  "study": "thermal-bicubic-ambient-clamp-temporal",
+  "resolution": [
+    960,
+    540
+  ],
+  "motion": {
+    "pixelsPerSecond": 18.0,
+    "fps": 60,
+    "frames": 31,
+    "pixelsPerFrame": 0.3
+  },
+  "clamp": "max(reconstructedTemperature, ambientK); only ambient lower bound applied.",
+  "results": [
+    {
+      "samplesPerAxis": 0.5,
+      "variant": "bilinear_temperature",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        300.0,
+        372.0827941894531
+      ],
+      "fractionOfAllPixelsClamped": 0,
+      "displacementErrorPx": {
+        "p95": 0.009655952453613281,
+        "p99": 0.019311904907226562,
+        "max": 0.04923589155077934
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.009655952453613281,
+        "p99": 0.013655578717589378,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.0004729295267489712
+    },
+    {
+      "samplesPerAxis": 0.5,
+      "variant": "bicubic_temperature",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        299.90313720703125,
+        372.56939697265625
+      ],
+      "fractionOfAllPixelsClamped": 0,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.03053480200469494
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.00021862139917695473
+    },
+    {
+      "samplesPerAxis": 0.5,
+      "variant": "bicubic_clamp_ambient",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        300.0,
+        372.56939697265625
+      ],
+      "fractionOfAllPixelsClamped": 0.002560857228195938,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.03053480200469494
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.00021862139917695473
+    },
+    {
+      "samplesPerAxis": 0.25,
+      "variant": "bilinear_temperature",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        300.0,
+        371.72100830078125
+      ],
+      "fractionOfAllPixelsClamped": 0,
+      "displacementErrorPx": {
+        "p95": 0.013655578717589378,
+        "p99": 0.08690357208251953,
+        "max": 0.24139881134033203
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.013655578717589378,
+        "p99": 0.021591365337371826,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.0007246656378600822
+    },
+    {
+      "samplesPerAxis": 0.25,
+      "variant": "bicubic_temperature",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        298.57843017578125,
+        372.2381591796875
+      ],
+      "fractionOfAllPixelsClamped": 0,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.028967857360839844,
+        "max": 0.10665348172187805
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.013655578717589378,
+        "max": 0.038623809814453125
+      },
+      "frameImageMaeCodeP95": 0.0008018261316872428
+    },
+    {
+      "samplesPerAxis": 0.25,
+      "variant": "bicubic_clamp_ambient",
+      "frameCount": 31,
+      "temperatureRangeK": [
+        300.0,
+        372.2381591796875
+      ],
+      "fractionOfAllPixelsClamped": 0.007153088908801274,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.028967857360839844,
+        "max": 0.10665348172187805
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.013655578717589378,
+        "max": 0.038623809814453125
+      },
+      "frameImageMaeCodeP95": 0.00019965277777777776
+    }
+  ],
+  "limitations": [
+    "Clamp changes local temperature gradients and may create a kink at ambient; this experiment measures that side effect.",
+    "CPU SciPy interpolation; not GPU hardware sampler parity or timing.",
+    "Smooth synthetic plume and constant translation only; no subjective visual stability measure."
+  ]
+}

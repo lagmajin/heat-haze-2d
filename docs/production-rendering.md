@@ -509,3 +509,9 @@ nominal field計算比0.25/0.0625は低解像度場の画素数だけであり�
 これはdepth discontinuityの色混合を減らすが、edge-aware filterだけではdisoccluded pixelに隠れていた背景色を生成できず、別plane warp referenceと一致しない。2.5Dで正しいocclusion/parallaxを狙う場合はlayer別source imageとmask/depthの再合成が必要。depth-aware tapsは同一color layer内での漏れ防止に使える補助策であり、欠けた背景復元の代替ではない。
 
 試験はsynthetic opaque sign・stylized background、一定screen warpのCPU stress caseで、実写depth・GPU sampler/timestampは未検証。depth-aware tapsは最大4 tapを同じclassで選び再正規化する処理で、shaderのbranch/costを測っていない。[比較図](../assets/thermal-depth-edge-sampling-study.png)、[全shift render](../assets/thermal-depth-edge-sampling-render.png)、[JSON/script](../assets/thermal-depth-edge-sampling-study.json)、[再生成code](../experiments/thermal_depth_edge_sampling_study.py)。
+
+### Bicubic温度再構成後のambient clamp
+
+前項のbicubic ringingを抑えるため、再構成温度へ `max(T, T_ambient)` をかけ、0.5/0.25 sample per axis・0.3px/frame移動31 frameで誤差を再測定した。clampされた画素は全screenの0.256%/0.715%、温度minimumはそれぞれ300Kへ戻った。raw bicubicのminimum 299.90K/298.58Kと比べundershootを消した。active support内displacement p99はhalf 0.00966px、quarter 0.02897pxのまま、temporal increment p99もhalf 0.00966px、quarter 0.01366pxのままで、このsmooth plumeでは観測可能な誤差増加はなかった。
+
+clampは温度下限を保証する簡潔なshader操作候補だが、clamp境界で勾配が変わる可能性がある。今回その差はthreshold内で見えなかったものの、細線mask、強いtemperature noise、実測場には一般化しない。GPU clamp命令やbicubic tap費、sampler artifactも未測定。[図・render比較・JSON・script](../assets/thermal-bicubic-clamp-study.png)、[frame/render sheet](../assets/thermal-bicubic-clamp-render.png)、[JSON](../assets/thermal-bicubic-clamp-study.json)、[再生成code](../experiments/thermal_bicubic_clamp_study.py)。
