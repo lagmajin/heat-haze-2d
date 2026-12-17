@@ -1,0 +1,31 @@
+{
+  "study": "heat-haze-active-tile-compaction-shader-build",
+  "source": "shaders/heat_haze_tile_cull.hlsl",
+  "compiler": "DXC 1.10.2611 Linux x86_64",
+  "threadGroup": [
+    16,
+    16,
+    1
+  ],
+  "outputs": {
+    "DXIL": {
+      "bytes": 5088,
+      "sha256": "15d6a17b4e865f22e04698d9e7d0aef5b0612823b8ba5c53582b4dce96952f1d"
+    },
+    "SPIR-V 1.2": {
+      "bytes": 2796,
+      "sha256": "eaebd30d472755604693098dcb282969dd1e5493bc36f33493257240a4f694ef"
+    }
+  },
+  "dxilValidation": "dxv validation succeeded",
+  "commands": [
+    "dxc -T cs_6_0 -E CSMain -O3 -Fo heat_haze_tile_cull.dxil shaders/heat_haze_tile_cull.hlsl",
+    "dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -T cs_6_0 -E CSMain -O3 -Fo heat_haze_tile_cull.spv shaders/heat_haze_tile_cull.hlsl"
+  ],
+  "limits": [
+    "Compile and DXIL validation only; no GPU execution or timing.",
+    "Clear the active tile counter before dispatch and allocate list capacity for every dispatch group.",
+    "List order is nondeterministic due to atomic append.",
+    "The prepass adds mask/gradient reads, barriers, atomics, and a later indirect/list-driven dispatch."
+  ]
+}

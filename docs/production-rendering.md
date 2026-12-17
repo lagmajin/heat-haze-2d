@@ -72,6 +72,12 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 この集計は固定画像マスクに対するCPU上の理想カバレッジであり、タイルリスト構築・GPU dispatch・マスク帯域・wave内分岐発散・速度を測っていない。変位fieldを作る支持域と、変位先から背景を読む出力域は異なる。出力対象をタイル化するなら最大変位や境界フィルター幅を加味し、熱源境界が画面端にある場合もclamp後のsample規則を守る必要がある。再生成スクリプトは [`experiments/mask_tile_study.py`](../experiments/mask_tile_study.py)、数値は [`assets/mask-tile-study.json`](../assets/mask-tile-study.json)、可視化は [`assets/mask-tile-study.png`](../assets/mask-tile-study.png) と [`assets/mask-tile-coverage.png`](../assets/mask-tile-coverage.png)。
 
+### HLSL active tile compactionの試作
+
+[`shaders/heat_haze_tile_cull.hlsl`](../shaders/heat_haze_tile_cull.hlsl)は16×16スレッド群ごとに熱源maskまたは勾配が有効な画素を検査し、groupshared flagでタイルを1回だけactive listへatomic appendするcompute prepass。DXC 1.10.2611でDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通した。DXIL 5,088 bytes、SPIR-V 2,796 bytes。再現コマンド・hashは [`assets/tile-cull-shader-validation.json`](../assets/tile-cull-shader-validation.json)。
+
+これはコンパイル検証で、実機dispatchや出力画像一致は未確認。active counterのclear、dispatch group数分のlist capacity、追加Texture Load、barrier、group内atomic、list-driven後段dispatchの管理が必要。atomic appendの順序は非決定的で、順序依存の描画を避ける。従って疎マスク向けでも必ず速いとは限らない。GPU環境では(1)全画面pixel早期return、(2)全画面でtile active flag参照、(3)本prepass+active-list dispatchを同じ入出力・解像度で比較し、前処理込みtimestamp中央値/p95と出力差を測る。
+
 ## 半解像度ノイズ場の空間・時間誤差
 
 2×2低解像度レンダーターゲットの画素中心（元画像の画素インデックス座標で0.5, 2.5, …）にノイズ場を計算し、背景合成時に線形補間する案を調べた。960×540、procedural background、sample-road heat mask/depth、強度8px、スケール28px、深度影響65%、レンズ混合50%、60fps相当で効果時刻0〜2秒（121フレーム）。画像マスクを使うため、熱源幅スライダーは不適用。熱源のある画素・全時刻で、ノイズ由来の変位誤差は平均0.00226px、p95=0.00678px、p99=0.00955px、最大0.04473px。熱源かつ勾配非ゼロの境界ではp95=0.00700px、最大0.04473px。60fpsの隣接フレーム間に生じる追加変位誤差は熱源領域p95=0.000106px、最大0.000348px。

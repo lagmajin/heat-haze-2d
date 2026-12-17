@@ -1,0 +1,55 @@
+// Optional active-tile compaction prepass for sparse heat-haze masks.
+// Dispatch one 16x16 group per output tile. Clear ActiveTileCounter before dispatch.
+// The resulting list can drive an indirect tiled composite/field pass, but the
+// list-build and indirect-dispatch cost must be measured on target hardware.
+
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(0, 0)]]
+#endif
+Texture2D<float> HeatMask : register(t0);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(1, 0)]]
+#endif
+Texture2D<float2> HeatGradient : register(t1);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(2, 0)]]
+#endif
+RWStructuredBuffer<uint2> ActiveTileList : register(u0);
+#ifdef HEAT_HAZE_VULKAN
+[[vk::binding(3, 0)]]
+#endif
+RWByteAddressBuffer ActiveTileCounter : register(u1);
+
+cbuffer TileCullParams : register(b0)
+{
+    uint2 OutputSize;
+    uint2 Padding;
+};
+
+groupshared uint GroupHasEffect;
+
+[numthreads(16, 16, 1)]
+void CSMain(uint3 dispatchId : SV_DispatchThreadID,
+            uint3 groupId : SV_GroupID,
+            uint groupIndex : SV_GroupIndex)
+{
+    if (groupIndex == 0)
+        GroupHasEffect = 0;
+    GroupMemoryBarrierWithGroupSync();
+
+    if (dispatchId.x < OutputSize.x && dispatchId.y < OutputSize.y)
+    {
+        float heat = HeatMask.Load(int3(dispatchId.xy, 0));
+        float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
+        if (heat > 0.0 || any(gradient != 0.0))
+            InterlockedOr(GroupHasEffect, 1);
+    }
+
+    GroupMemoryBarrierWithGroupSync();
+    if (groupIndex == 0 && GroupHasEffect != 0)
+    {
+        uint listIndex;
+        ActiveTileCounter.InterlockedAdd(0, 1, listIndex);
+        ActiveTileList[listIndex] = groupId.xy;
+    }
+}

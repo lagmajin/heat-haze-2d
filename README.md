@@ -24,6 +24,8 @@
 
 熱源マスクの空間タイル判定を4〜64pxで集計しました。[カバー図](assets/mask-tile-coverage.png)、[比較グラフ](assets/mask-tile-study.png)、[数値JSON](assets/mask-tile-study.json)、[再生成コード](experiments/mask_tile_study.py)。GPU実行時間ではなく、静的マスクに対する理想的なカバレッジ計数です。
 
+HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイルしました。[shader](shaders/heat_haze_tile_cull.hlsl)、[ビルド検証記録](assets/tile-cull-shader-validation.json)。GPUでの実行・速度計測は未実施です。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)
