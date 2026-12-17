@@ -1,10 +1,13 @@
 // Consumer pass for heat_haze_tile_cull.hlsl.
 // Each active tile dispatches one HEAT_TILE_EDGE × HEAT_TILE_EDGE group.
-// Use the same HEAT_TILE_EDGE and output dimensions as the cull shader.
+// Use the same HEAT_TILE_EDGE, HEAT_TILE_LIST_LINEAR_INDEX, and output dimensions as the cull shader.
 // Initialize OutputColor from the unmodified background before this pass.
 
 #ifndef HEAT_TILE_EDGE
 #define HEAT_TILE_EDGE 16
+#endif
+#ifndef HEAT_TILE_LIST_LINEAR_INDEX
+#define HEAT_TILE_LIST_LINEAR_INDEX 0
 #endif
 #ifndef HEAT_HAZE_FAST_SIN_DEGREE
 #define HEAT_HAZE_FAST_SIN_DEGREE 0
@@ -62,7 +65,11 @@ Texture2D<float2> HeatGradient : register(t3);
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(4, 0)]]
 #endif
+#if HEAT_TILE_LIST_LINEAR_INDEX
+StructuredBuffer<uint> ActiveTileList : register(t4);
+#else
 StructuredBuffer<uint2> ActiveTileList : register(t4);
+#endif
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(5, 0)]]
 #endif
@@ -157,7 +164,13 @@ float2 LoadHeatGradient(uint2 pixelIndex, uint2 groupThreadId, float heat)
 void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
             uint groupIndex : SV_GroupIndex)
 {
+#if HEAT_TILE_LIST_LINEAR_INDEX
+    uint tileColumns = ((uint)OutputSize.x + HEAT_TILE_EDGE - 1) / HEAT_TILE_EDGE;
+    uint linearTileIndex = ActiveTileList[groupId.x];
+    uint2 tile = uint2(linearTileIndex % tileColumns, linearTileIndex / tileColumns);
+#else
     uint2 tile = ActiveTileList[groupId.x];
+#endif
 #if HEAT_HAZE_SHARED_GRADIENT
     const uint SharedSide = HEAT_TILE_EDGE + 2;
     for (uint sharedIndex = groupIndex; sharedIndex < SharedSide * SharedSide;

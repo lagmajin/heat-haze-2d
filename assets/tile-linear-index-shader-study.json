@@ -1,0 +1,303 @@
+{
+  "study": "linear-index-active-tile-shader-compile",
+  "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+  "tileEdgesPixels": [
+    8,
+    16,
+    32
+  ],
+  "modes": {
+    "uint2_xy": "Append uint2(x,y); 8 bytes/entry.",
+    "linear_uint": "Append row-major uint index y*ceil(width/edge)+x; 4 bytes/entry; consumer derives x=index%tileColumns and y=index/tileColumns."
+  },
+  "worstCaseCapacityAt960x540": {
+    "8": {
+      "tiles": 8160,
+      "uint2BufferBytes": 65280,
+      "linearIndexBufferBytes": 32640
+    },
+    "16": {
+      "tiles": 2040,
+      "uint2BufferBytes": 16320,
+      "linearIndexBufferBytes": 8160
+    },
+    "32": {
+      "tiles": 510,
+      "uint2BufferBytes": 4080,
+      "linearIndexBufferBytes": 2040
+    }
+  },
+  "variants": [
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 8,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e8-uint2_xy.dxil",
+      "bytes": 5084,
+      "sha256": "b40de4d4412328be1bf81783340e4e33a92bfcf51aab6614f169555a9c29e376",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e8-uint2_xy.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 8,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e8-uint2_xy.spv",
+      "bytes": 2740,
+      "sha256": "a7328edcf47d98be1dc6144eda8e4902572606f958db3eb0f3b7236fb0654f76",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e8-uint2_xy.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 8,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e8-uint2_xy.dxil",
+      "bytes": 6784,
+      "sha256": "6fbe4c23864659f56e83a73b6357b9d4771ed419f344a9a2d8ec61ab874bfbe4",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e8-uint2_xy.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 8,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e8-uint2_xy.spv",
+      "bytes": 6416,
+      "sha256": "1063a5ec8e9d91b20317528228563d16a44e822c5a88f096c90207ad93789213",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e8-uint2_xy.spv shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 8,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e8-linear_uint.dxil",
+      "bytes": 5076,
+      "sha256": "af80900b941bafd87aa0f38552c7c6c55c86e7416d8f7f164903658c7dacf281",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e8-linear_uint.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 8,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e8-linear_uint.spv",
+      "bytes": 2820,
+      "sha256": "05e13358214116a50dd9b3cfffb36a20b1eb9dd83a9d549debe0b07f988ba1aa",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e8-linear_uint.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 8,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e8-linear_uint.dxil",
+      "bytes": 6744,
+      "sha256": "0d5ce9b04d8d1adc5ffbb85fc1585c6a124d7f3e5f876c3fd79bd072c34abf51",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e8-linear_uint.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 8,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e8-linear_uint.spv",
+      "bytes": 6528,
+      "sha256": "41f6a71100dc03d799388789061b924cfe14a884b0159cce676310d18323adb1",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=8 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e8-linear_uint.spv shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 16,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e16-uint2_xy.dxil",
+      "bytes": 5088,
+      "sha256": "04b4dc2b5eaf4cfe3cb068dc550c41df50a2738db2e04f96ddf152a1750b2601",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e16-uint2_xy.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 16,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e16-uint2_xy.spv",
+      "bytes": 2740,
+      "sha256": "d8cc2c0ca6d849f08f4bb3ac27717b93aa1f4ecd43a335327451980e504a63d5",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e16-uint2_xy.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 16,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e16-uint2_xy.dxil",
+      "bytes": 6796,
+      "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e16-uint2_xy.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 16,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e16-uint2_xy.spv",
+      "bytes": 6416,
+      "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e16-uint2_xy.spv shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 16,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e16-linear_uint.dxil",
+      "bytes": 5068,
+      "sha256": "1d120174992ac50cfa9e6ffc7bd2d36747b03b499e37e4cb2a14a51cb192ed8f",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e16-linear_uint.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 16,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e16-linear_uint.spv",
+      "bytes": 2820,
+      "sha256": "3031fba04f2cd5d2f942790d3340e60ed734b0fe17d8d8f74de1ac3b34bc977a",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e16-linear_uint.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 16,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e16-linear_uint.dxil",
+      "bytes": 6744,
+      "sha256": "ba801ff954e55f232c8d27b814184772f85a79d7f846ee588367290d6502b3e9",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e16-linear_uint.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 16,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e16-linear_uint.spv",
+      "bytes": 6528,
+      "sha256": "020e131130ee181c639a7f037ef60bb6c077466ce397f77ad24603adfd59ce90",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=16 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e16-linear_uint.spv shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 32,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e32-uint2_xy.dxil",
+      "bytes": 5096,
+      "sha256": "7e579f5e8aa29f0359d52b74d06e2329c2219a59945c8257dad6b30e8787ce42",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e32-uint2_xy.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 32,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e32-uint2_xy.spv",
+      "bytes": 2740,
+      "sha256": "1cf2c74bfd663f3482ceb5432cce6a7cf09e3ae68884706b083f1c81bbeb2f87",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e32-uint2_xy.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 32,
+      "listMode": "uint2_xy",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e32-uint2_xy.dxil",
+      "bytes": 6800,
+      "sha256": "27210aa90376665d7a93f44264f4e1597ea2c98767a181fdee453ca7c680d0d4",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e32-uint2_xy.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 32,
+      "listMode": "uint2_xy",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e32-uint2_xy.spv",
+      "bytes": 6416,
+      "sha256": "3718969eb50ff9f651f81915d2634eece7da38563a737600604eff92de1a2bad",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=0 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e32-uint2_xy.spv shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 32,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e32-linear_uint.dxil",
+      "bytes": 5084,
+      "sha256": "a00baf042c285f6d2762537c7fa51400b96bb6a54dcd0a265753a432b4f1c727",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e32-linear_uint.dxil shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_cull",
+      "tileEdgePixels": 32,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_cull-e32-linear_uint.spv",
+      "bytes": 2820,
+      "sha256": "3cb0f28264d90b1b242d59a1e43f4ea5234354cae82d56549d39a4727fac37cb",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_cull-e32-linear_uint.spv shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 32,
+      "listMode": "linear_uint",
+      "backend": "dxil",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e32-linear_uint.dxil",
+      "bytes": 6744,
+      "sha256": "a014dcbd8461e65c976a4452b83654191654109972f0ed819afc580a432c7708",
+      "validation": "DXIL validator passed",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e32-linear_uint.dxil shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "shader": "heat_haze_tile_composite",
+      "tileEdgePixels": 32,
+      "listMode": "linear_uint",
+      "backend": "spirv",
+      "path": "assets/tile-linear-index-variants/heat_haze_tile_composite-e32-linear_uint.spv",
+      "bytes": 6528,
+      "sha256": "d67bc209ffbd1dbf15fca7a068d13454b6da2f60f41ed469224fa5edd954e365",
+      "validation": "not-applicable",
+      "compileCommand": "/workspace/.tools/dxc/bin/dxc -D HEAT_TILE_EDGE=32 -D HEAT_TILE_LIST_LINEAR_INDEX=1 -T cs_6_0 -E CSMain -O3 -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -Fo /workspace/assets/tile-linear-index-variants/heat_haze_tile_composite-e32-linear_uint.spv shaders/heat_haze_tile_composite.hlsl"
+    }
+  ],
+  "limits": [
+    "DXIL compile and validator plus Vulkan 1.2 SPIR-V compile only; no shader execution or image parity.",
+    "Linear-index consumer adds integer quotient/remainder by runtime tileColumns; compiler output size does not predict runtime cost.",
+    "Host API must bind identical tile edge, output width, mode macro, and matching 4-byte or 8-byte structured-buffer stride/capacity in both passes.",
+    "Indirect active group count and counter initialization/barriers are unchanged. Atomic append order remains nondeterministic.",
+    "GPU timestamps and resource binding validation remain required before choosing a format."
+  ]
+}

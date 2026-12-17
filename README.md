@@ -66,6 +66,8 @@ tile dispatchの端数寸法、list容量、異なるtile edgeによる取りこ
 
 tile listのuint2 append、線形index append、dense bitsetを最大容量と常駐metadata bytesで比較しました。[比較図](assets/tile-metadata-encoding-study.png)、[JSON](assets/tile-metadata-encoding-study.json)、[再生成コード](experiments/tile_metadata_encoding_study.py)。bitsetは最小ですが、active tile indirect dispatchには別のcompact段が必要です。GPU時間は未計測。
 
+row-major linear uint indexを実際のHLSL cull/composite両passへ追加し、uint2座標版と8/16/32px×DXIL/SPIR-Vを比較しました。[byte差・最大容量図](assets/tile-linear-index-shader-study.png)、[hash/compile JSON](assets/tile-linear-index-shader-study.json)、[再生成コード](experiments/tile_linear_index_shader_study.py)。DXIL validation通過。metadata容量は半減しますがSPIR-V binaryは大きくなり、実GPU速度は未測定です。
+
 HLSL cull/composite shaderを8/16/32px tile edgeでDXIL・SPIR-V生成し、12 variantのサイズと制約を記録しました。[全hash・サイズJSON](assets/tile-edge-shader-variants.json)と[再現条件](docs/production-rendering.md)。実機速度ではありません。
 
 compute compositeのsRGB SRV＋analytic encodeと参照LUT encodeを比較しました。[画像差分](assets/tile-color-encode-image-comparison.png)、[条件別グラフ](assets/tile-color-encode-parity-study.png)、[全数値JSON](assets/tile-color-encode-parity-study.json)。copyのUNORM code value往復は256値すべて差0でした。

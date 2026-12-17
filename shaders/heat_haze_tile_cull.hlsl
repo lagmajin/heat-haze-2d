@@ -2,7 +2,7 @@
 // Dispatch one HEAT_TILE_EDGE × HEAT_TILE_EDGE group per output tile.
 // Dispatch ceil(OutputSize / HEAT_TILE_EDGE) groups in X/Y.
 // Initialize the 12-byte DispatchArguments buffer to {0, 1, 1}; x is atomically incremented here.
-// ActiveTileList must hold at least ceil(width/edge) * ceil(height/edge) uint2 entries.
+// ActiveTileList must hold at least ceil(width/edge) * ceil(height/edge) entries: uint2 coordinates by default, or uint row-major indices with HEAT_TILE_LIST_LINEAR_INDEX=1.
 // The resulting list can drive an indirect tiled composite/field pass, but the
 // list-build and indirect-dispatch cost must be measured on target hardware.
 
@@ -21,6 +21,9 @@
 #ifndef HEAT_HAZE_CULL_MIN_CODE
 #define HEAT_HAZE_CULL_MIN_CODE 0
 #endif
+#ifndef HEAT_TILE_LIST_LINEAR_INDEX
+#define HEAT_TILE_LIST_LINEAR_INDEX 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -33,7 +36,11 @@ Texture2D<float2> HeatGradient : register(t1);
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(2, 0)]]
 #endif
+#if HEAT_TILE_LIST_LINEAR_INDEX
+RWStructuredBuffer<uint> ActiveTileList : register(u0);
+#else
 RWStructuredBuffer<uint2> ActiveTileList : register(u0);
+#endif
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(3, 0)]]
 #endif
@@ -134,6 +141,11 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
     {
         uint listIndex;
         DispatchArguments.InterlockedAdd(0, 1, listIndex);
+#if HEAT_TILE_LIST_LINEAR_INDEX
+        uint tileColumns = (OutputSize.x + HEAT_TILE_EDGE - 1) / HEAT_TILE_EDGE;
+        ActiveTileList[listIndex] = groupId.y * tileColumns + groupId.x;
+#else
         ActiveTileList[listIndex] = groupId.xy;
+#endif
     }
 }
