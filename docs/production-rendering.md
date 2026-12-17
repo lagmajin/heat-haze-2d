@@ -78,6 +78,12 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 これはコンパイル検証で、実機dispatchや出力画像一致は未確認。active counterのclear、dispatch group数分のlist capacity、追加Texture Load、barrier、group内atomic、list-driven後段dispatchの管理が必要。atomic appendの順序は非決定的で、順序依存の描画を避ける。従って疎マスク向けでも必ず速いとは限らない。GPU環境では(1)全画面pixel早期return、(2)全画面でtile active flag参照、(3)本prepass+active-list dispatchを同じ入出力・解像度で比較し、前処理込みtimestamp中央値/p95と出力差を測る。
 
+### tile listを複数フレーム使う条件
+
+同じ960×540道路マスクを使い続けるケースについて、単純な画素チェック数をモデル化した。基準は毎フレーム全画面518,400画素をmask/gradient判定し、効果の重い計算は熱源の非ゼロ32,130画素だけで行う。tile list方式はmask変更時に一度全画面を走査し、毎フレームactive tile画素だけmask判定する。16px tile（画面の7.04%）では、2フレーム再利用時のmask/gradient判定画素数は基準1,036,800から591,360（57.0%）へ減るが、tile内画素は毎フレーム再判定し、効果計算は引き続き熱源mask画素に限定する。マスクを毎フレーム再構築するならscreen-wide scanが残り、tile内チェックが追加されるため、この代理指標は基準より6〜11%増える（16〜64px tile）。
+
+これは画素訪問の下限モデルで、命令数や時間ではない。mask/gradient Load、atomic、barrier、counter clear、dispatch、cache locality、波面発散は重みづけしておらず、GPU損益分岐を示さない。効果maskが長く固定される場合にのみlist再利用を優先候補とし、更新頻度を含めたend-to-end GPU timestampで確認する。再生成コードは [`experiments/tile_cull_amortization_study.py`](../experiments/tile_cull_amortization_study.py)、全ケースは [`assets/tile-cull-amortization-study.json`](../assets/tile-cull-amortization-study.json)。
+
 ## 半解像度ノイズ場の空間・時間誤差
 
 2×2低解像度レンダーターゲットの画素中心（元画像の画素インデックス座標で0.5, 2.5, …）にノイズ場を計算し、背景合成時に線形補間する案を調べた。960×540、procedural background、sample-road heat mask/depth、強度8px、スケール28px、深度影響65%、レンズ混合50%、60fps相当で効果時刻0〜2秒（121フレーム）。画像マスクを使うため、熱源幅スライダーは不適用。熱源のある画素・全時刻で、ノイズ由来の変位誤差は平均0.00226px、p95=0.00678px、p99=0.00955px、最大0.04473px。熱源かつ勾配非ゼロの境界ではp95=0.00700px、最大0.04473px。60fpsの隣接フレーム間に生じる追加変位誤差は熱源領域p95=0.000106px、最大0.000348px。

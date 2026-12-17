@@ -26,6 +26,8 @@
 
 HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイルしました。[shader](shaders/heat_haze_tile_cull.hlsl)、[ビルド検証記録](assets/tile-cull-shader-validation.json)。GPUでの実行・速度計測は未実施です。
 
+同じマスクを複数フレーム使う場合のtile list再利用について、画素チェックと熱源内の効果評価を分けた[下限コストモデル](assets/tile-cull-amortization-study.json)と[再生成スクリプト](experiments/tile_cull_amortization_study.py)を追加しました。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)
