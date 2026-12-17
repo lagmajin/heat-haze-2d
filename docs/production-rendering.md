@@ -326,6 +326,14 @@ roadのB/1⁄8は、frame-wise displacement errorの各frame内のpixel誤差p95
 
 Temporal increment residualは、隣り合うframe間のcandidate変位増分からreference変位増分を引いた誤差であり、知覚ちらつき評価ではない。条件は単一背景/深度と診断用合成mask、CPU float32、mask縮小後にR8へ量子化なし。Mid-frame render sheet、全frame指標JSON、再生成scriptは [`assets/moving-mask-temporal-render-comparison.png`](../assets/moving-mask-temporal-render-comparison.png)、[`assets/moving-mask-temporal-resolution-study.png`](../assets/moving-mask-temporal-resolution-study.png)、[`assets/moving-mask-temporal-resolution-study.json`](../assets/moving-mask-temporal-resolution-study.json)、[`experiments/moving_mask_temporal_resolution_study.py`](../experiments/moving_mask_temporal_resolution_study.py)。GPU timestamp、実機filtering、主観的ちらつき判定は未検証。
 
+### 縮小heat textureのR8 UNORM量子化影響
+
+前項の動くmask時間系列を、縮小heat textureをfloat32保持する条件と、縮小時にnearest 8-bit codeへ一度丸めてR8 UNORMへ保存する条件で対にした。各frameのsubpixel移動後はfloat bilinear filter値として扱い、gradientはfloat32のままにした。3 mask×3縮小率×2勾配計算順、同じ31 frameを比較した。
+
+今回の全条件でR8量子化による追加差は小さかった。最大の変位error frame-wise p95差はroad/1⁄2の+0.0133px、temporal increment p95差は+0.000644px、中央frame画像MAE差は+0.000222 code/255。thin wavesとdispersed dotsはfloat32条件との差がほぼ0だった。この二つのmaskは主に0/1値で構成され、R8への保存で値が変わりにくい。一方、これはheat textureの量子化だけの結果で、gradientをRG8へ詰める精度とは別問題である。縮小率とmask supportがもたらす画質差は依然として大きい。
+
+R8は縮小heatのbase textureを一度だけquantizeし、移動時のbilinear sample後はfloatとして扱う。毎frame R8へ書き戻す方式、mipmap生成、実GPU sampler精度は試していない。全paired deltaと再生成できる図・JSON・scriptは [`assets/moving-mask-r8-quantization-study.png`](../assets/moving-mask-r8-quantization-study.png)、[`assets/moving-mask-temporal-resolution-study.json`](../assets/moving-mask-temporal-resolution-study.json)、[`experiments/moving_mask_temporal_resolution_study.py`](../experiments/moving_mask_temporal_resolution_study.py)。実機性能は未計測。
+
 ### Gradient storageの再利用損益モデル
 
 gradient fieldを毎mask更新時に作る費用、cull full-screen scan、composite active-tile coverage上のmask/gradient判定を足し、6 mask×8/16/32px tile×1/2/4/8/16/60 frame reuseを比較した。中央差分buildはR8 maskを5 logical byte load/pixel、field writeを形式サイズ（RG32F=8、RG16F=4、RG8_SNORM=2 B/pixel）と仮定。cullはstored形式でheat 1B+gradient形式、directはcenter heat 1B+4隣接R8 load。compositeにも同じpixel当たり読込みをactive tile coverage分だけ計上する。全variant JSONは [`assets/gradient-storage-amortization-study.json`](../assets/gradient-storage-amortization-study.json)、図は [`assets/gradient-storage-amortization-study.png`](../assets/gradient-storage-amortization-study.png)、再生成は [`experiments/gradient_storage_amortization_study.py`](../experiments/gradient_storage_amortization_study.py)。
