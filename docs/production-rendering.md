@@ -531,3 +531,11 @@ HLSL exact式 `n-1=Nref*T0/(T0+deltaT)` のdivision/reciprocalを減らす案と
 DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic road/signで背景最大変位5.60px、前景3.73pxを与え、単一composited warpとの差は平均0.0128/255、最大43 code。foreground displacementを小さくした2-plane parallaxを出力できることを確認した。samplerは温度4、background/foreground/mask各1で計7 logical sampling operations/pixelとなるため、単一passより負荷が増える。深度別source imageがなくmask/depthだけの場合、隠れた背景を復元することはできない。
 
 これはcompileと式上CPU renderで、GPU dispatch/parity/timestamp未測定。depth projection mappingは例示係数であり、3D camera calibrationや透過層は含まない。sRGB source SRV、linear mask/temperature texture、RGBA8_UNORM UAVへ明示sRGB encodeする想定で、hostのresource state・barrier・bindingは未実装。[shader](../shaders/thermal_layered_refraction.hlsl)、[compile JSON](../assets/thermal-layered-hlsl-reference.json)、[CPU image](../assets/thermal-layered-hlsl-reference.png)、[reproducer](../experiments/thermal_layered_hlsl_reference.py)。
+
+### 2-plane経路が必要になるparallax gap
+
+前景sign/道路背景の線形合成sceneで、背景ピークshift 4/8/12/16px、前景とのshift gap 0/1/2/4/8/12pxを掃引し、single composite warpと各plane独立warp+mask合成を比較した。gap=0では両方式は一致に近く、16px background shiftでもsilhouette edge-band MAE=0.0028 code（量子化誤差程度）。gap=1/2pxではedge p95差0 code、gap=4pxでedge p95約9.98 code、gap=8pxで約96 codeへ増える。大きな深度別shift差ではsilhouette境界が主な差分になる。
+
+この合成例では数pixelを越すparallax gapからmulti-plane renderの画質差が明瞭になる可能性があり、差が必要な素材で2-plane HLSL pathを選ぶ価値が上がる。ただしp95 RGB codeは知覚閾値でなく、synthetic signのedge mask・色に依存する。実写・動くmaskの視覚評価が必要。depth gapが小さい場合は追加plane/mask samplingのpixel costを正当化しにくい候補としてsingle composite pathを維持する。
+
+線形光量でwarp・alpha compositeした後sRGBへencodeして比較。背景とforeground planeのhidden pixelsが既知という前提で、単一合成画像ではdisocclusion色を復元できない。GPU時間や追加sampler/pass costは未計測。[gap sweep図](../assets/thermal-layer-parallax-sweep.png)、[render](../assets/thermal-layer-parallax-render.png)、[JSON/script](../assets/thermal-layer-parallax-sweep.json)、[再生成code](../experiments/thermal_layer_parallax_sweep.py)。

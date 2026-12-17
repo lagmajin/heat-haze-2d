@@ -1,0 +1,295 @@
+{
+  "study": "thermal-layered-refraction-parallax-gap-sweep",
+  "resolution": [
+    960,
+    540
+  ],
+  "scene": "Stylized road and synthetic opaque foreground sign with hidden background plane available; warp and composite in linear light, encode sRGB for metrics/images.",
+  "method": "Vary relative foreground/background horizontal peak shift; compare single composite warp at background shift against independently warped layers and foreground mask.",
+  "backgroundPeakShiftsPixels": [
+    4.0,
+    8.0,
+    12.0,
+    16.0
+  ],
+  "foregroundBackgroundGapsPixels": [
+    0.0,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    12.0
+  ],
+  "displacementEnvelope": "exp(-0.5*((y-270)/105)^2)",
+  "results": [
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 4.0,
+      "parallaxGapPx": 0.0,
+      "fullFrameMaeRgbCode": 0.00012458307901397347,
+      "edgeBandMaeRgbCode": 0.0033623420167714357,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 30.151123046875,
+      "changedEdgePixels": 7,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 3.0,
+      "parallaxGapPx": 1.0,
+      "fullFrameMaeRgbCode": 0.08283385634422302,
+      "edgeBandMaeRgbCode": 1.3872559070587158,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 183.5746612548828,
+      "changedEdgePixels": 764,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 2.0,
+      "parallaxGapPx": 2.0,
+      "fullFrameMaeRgbCode": 0.16580407321453094,
+      "edgeBandMaeRgbCode": 2.7762551307678223,
+      "edgeBandP95RgbDifference": 2.6341357231140137,
+      "edgeBandMaxRgbDifference": 188.99998474121094,
+      "changedEdgePixels": 1140,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 4.0,
+      "fullFrameMaeRgbCode": 0.3300756812095642,
+      "edgeBandMaeRgbCode": 5.536425590515137,
+      "edgeBandP95RgbDifference": 31.00000762939453,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1584,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 8.0,
+      "fullFrameMaeRgbCode": 0.3300756812095642,
+      "edgeBandMaeRgbCode": 5.536425590515137,
+      "edgeBandP95RgbDifference": 31.00000762939453,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1584,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 4.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 12.0,
+      "fullFrameMaeRgbCode": 0.3300756812095642,
+      "edgeBandMaeRgbCode": 5.536425590515137,
+      "edgeBandP95RgbDifference": 31.00000762939453,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1584,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 8.0,
+      "parallaxGapPx": 0.0,
+      "fullFrameMaeRgbCode": 0.00010370898235123605,
+      "edgeBandMaeRgbCode": 0.002798976143822074,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 29.65398406982422,
+      "changedEdgePixels": 7,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 7.0,
+      "parallaxGapPx": 1.0,
+      "fullFrameMaeRgbCode": 0.0827745720744133,
+      "edgeBandMaeRgbCode": 1.3881781101226807,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 178.64700317382812,
+      "changedEdgePixels": 770,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 6.0,
+      "parallaxGapPx": 2.0,
+      "fullFrameMaeRgbCode": 0.1656724065542221,
+      "edgeBandMaeRgbCode": 2.779266834259033,
+      "edgeBandP95RgbDifference": 2.94942307472229,
+      "edgeBandMaxRgbDifference": 192.03854370117188,
+      "changedEdgePixels": 1140,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 4.0,
+      "parallaxGapPx": 4.0,
+      "fullFrameMaeRgbCode": 0.33105137944221497,
+      "edgeBandMaeRgbCode": 5.5569233894348145,
+      "edgeBandP95RgbDifference": 31.00000762939453,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1874,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 8.0,
+      "fullFrameMaeRgbCode": 0.6610930562019348,
+      "edgeBandMaeRgbCode": 11.09243106842041,
+      "edgeBandP95RgbDifference": 99.60603332519531,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 3052,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 8.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 12.0,
+      "fullFrameMaeRgbCode": 0.6610930562019348,
+      "edgeBandMaeRgbCode": 11.09243106842041,
+      "edgeBandP95RgbDifference": 99.60603332519531,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 3052,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 12.0,
+      "parallaxGapPx": 0.0,
+      "fullFrameMaeRgbCode": 7.725627801846713e-05,
+      "edgeBandMaeRgbCode": 0.0020850508008152246,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 16.684677124023438,
+      "changedEdgePixels": 7,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 11.0,
+      "parallaxGapPx": 1.0,
+      "fullFrameMaeRgbCode": 0.08279383182525635,
+      "edgeBandMaeRgbCode": 1.5740798711776733,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 176.6976776123047,
+      "changedEdgePixels": 865,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 10.0,
+      "parallaxGapPx": 2.0,
+      "fullFrameMaeRgbCode": 0.16544045507907867,
+      "edgeBandMaeRgbCode": 2.9591548442840576,
+      "edgeBandP95RgbDifference": 4.423969745635986,
+      "edgeBandMaxRgbDifference": 191.9615936279297,
+      "changedEdgePixels": 1215,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 8.0,
+      "parallaxGapPx": 4.0,
+      "fullFrameMaeRgbCode": 0.33092665672302246,
+      "edgeBandMaeRgbCode": 5.738582134246826,
+      "edgeBandP95RgbDifference": 31.00000762939453,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1947,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 4.0,
+      "parallaxGapPx": 8.0,
+      "fullFrameMaeRgbCode": 0.6618385910987854,
+      "edgeBandMaeRgbCode": 11.291741371154785,
+      "edgeBandP95RgbDifference": 99.27095031738281,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 3409,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 12.0,
+      "foregroundPeakShiftPx": 0.0,
+      "parallaxGapPx": 12.0,
+      "fullFrameMaeRgbCode": 0.9919256567955017,
+      "edgeBandMaeRgbCode": 16.828474044799805,
+      "edgeBandP95RgbDifference": 155.99998474121094,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 4587,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 16.0,
+      "parallaxGapPx": 0.0,
+      "fullFrameMaeRgbCode": 0.00012306396092753857,
+      "edgeBandMaeRgbCode": 0.0027963609900325537,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 31.1666259765625,
+      "changedEdgePixels": 6,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 15.0,
+      "parallaxGapPx": 1.0,
+      "fullFrameMaeRgbCode": 0.08269001543521881,
+      "edgeBandMaeRgbCode": 0.762970507144928,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 152.0251922607422,
+      "changedEdgePixels": 501,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 14.0,
+      "parallaxGapPx": 2.0,
+      "fullFrameMaeRgbCode": 0.16554731130599976,
+      "edgeBandMaeRgbCode": 1.6579771041870117,
+      "edgeBandP95RgbDifference": 0.0,
+      "edgeBandMaxRgbDifference": 191.99998474121094,
+      "changedEdgePixels": 783,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 12.0,
+      "parallaxGapPx": 4.0,
+      "fullFrameMaeRgbCode": 0.3308280408382416,
+      "edgeBandMaeRgbCode": 3.956007480621338,
+      "edgeBandP95RgbDifference": 9.981897354125977,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 1532,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 8.0,
+      "parallaxGapPx": 8.0,
+      "fullFrameMaeRgbCode": 0.6617345809936523,
+      "edgeBandMaeRgbCode": 9.694046020507812,
+      "edgeBandP95RgbDifference": 96.06901550292969,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 2987,
+      "edgeBandPixels": 19208
+    },
+    {
+      "backgroundPeakShiftPx": 16.0,
+      "foregroundPeakShiftPx": 4.0,
+      "parallaxGapPx": 12.0,
+      "fullFrameMaeRgbCode": 0.9927873611450195,
+      "edgeBandMaeRgbCode": 15.251008033752441,
+      "edgeBandP95RgbDifference": 146.0,
+      "edgeBandMaxRgbDifference": 192.99998474121094,
+      "changedEdgePixels": 4449,
+      "edgeBandPixels": 19208
+    }
+  ],
+  "limitations": [
+    "Synthetic opaque sign, one stylized background, CPU bilinear sampler.",
+    "Hidden per-layer background is known in this scene; a single RGB+depth image cannot reconstruct disoccluded pixels.",
+    "No subjective quality judgment or GPU time; depth shift is illustrative, not calibrated camera projection."
+  ]
+}
