@@ -308,6 +308,16 @@ RG16Fは2 channelで8→4 B/pixelとなり、全条件で変位誤差最大0.002
 
 名目loadだけなら直接計算は4 B/pixelのneighbor R8 load（cacheなし仮定）対RG32F gradient 8 B/pixelを置換し得るが、load instruction数、cache reuse、cull+composite両段での再参照、gradient precompute costは除外している。RG16Fが安全な圧縮候補、直接計算はGPU A/B候補、RG8_SNORMは現mask/gradient scaleでは画質リスクが高い。実GPUではimage parityとcull/composite全体 timestampを比較するまで速度を選べない。
 
+### 低解像度maskで勾配を計算する順序
+
+960×540の同じ背景・深度・6種類maskで、入力maskをbilinearで1/2・1/4・1/8に縮小し、heatとgradientを再構成した時刻1.2sの画像をfull-resolution参照と比べた。比較は (A) heat maskを縮小してから低解像度格子で中央差分し、勾配を出力pixel単位へ換算して拡大する方法と、(B) 元解像度で勾配を求めてheatとgradientを別々に縮小・拡大する方法。座標はpixel center整列、境界はclamp、CPU float32。
+
+道路maskでは1/8でも熱源の0.5 threshold境界IoU=0.994、最大境界距離2px、出力RGB MAE=0.0212/255 (A) / 0.0188/255 (B)だった。これに対し、幅7pxの細波は1/4でIoU=0.849、最大境界ずれ2px、RGB MAE=0.683/0.466/255、1/8でIoU=0.550、最大境界ずれ7.21px、MAE=0.967/0.561/255へ悪化した。supportの細さと形で縮小可能な率が変わり、roadの結果を細線maskへ一般化できない。
+
+Bはこの固定画像条件の多くで最終RGB MAEが小さかったが、変位p95はA/Bの勝敗が形状・縮尺によって入れ替わった。低解像度での微分は格子間隔で割って出力pixel単位に戻す必要があり、勾配をheatと同じ「値」として単純に縮小すると単位を取り違える。また熱源境界は縮小マスクだけで変わるため、勾配の順序だけでは失われた細部を復元できない。実装時はheat supportの保持率、輪郭距離、変位誤差、最終画像差を一緒に比較する。
+
+名目ではR8 heat+RG32F gradientのfield storageは縮小率rで画面当たり9/(r²) bytes/pixel相当になり、1/4幅・高さなら全画面field容量が1/16となる。ただしreconstruction filter・追加pass・境界品質・GPU時間を含まない。低解像度maskはこの試験ではfloat32で補間しており、実際のR8への量子化差も未評価。全条件JSON/図/render sheetと再現scriptは [`assets/gradient-resampling-order-study.json`](../assets/gradient-resampling-order-study.json)、[`assets/gradient-resampling-order-study.png`](../assets/gradient-resampling-order-study.png)、[`assets/gradient-resampling-render-comparison.png`](../assets/gradient-resampling-render-comparison.png)、[`experiments/gradient_resampling_order_study.py`](../experiments/gradient_resampling_order_study.py)。GPUのformat/filter精度とtimestampは未計測。
+
 ### Gradient storageの再利用損益モデル
 
 gradient fieldを毎mask更新時に作る費用、cull full-screen scan、composite active-tile coverage上のmask/gradient判定を足し、6 mask×8/16/32px tile×1/2/4/8/16/60 frame reuseを比較した。中央差分buildはR8 maskを5 logical byte load/pixel、field writeを形式サイズ（RG32F=8、RG16F=4、RG8_SNORM=2 B/pixel）と仮定。cullはstored形式でheat 1B+gradient形式、directはcenter heat 1B+4隣接R8 load。compositeにも同じpixel当たり読込みをactive tile coverage分だけ計上する。全variant JSONは [`assets/gradient-storage-amortization-study.json`](../assets/gradient-storage-amortization-study.json)、図は [`assets/gradient-storage-amortization-study.png`](../assets/gradient-storage-amortization-study.png)、再生成は [`experiments/gradient_storage_amortization_study.py`](../experiments/gradient_storage_amortization_study.py)。
