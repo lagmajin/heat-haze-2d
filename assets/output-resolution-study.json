@@ -1,0 +1,533 @@
+{
+  "study": "final-output-resolution-sweep",
+  "resolutions": [
+    {
+      "width": 960,
+      "height": 540
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "resolutionModes": {
+    "fixed-pixel": "strength=8px, noiseScale=28px, analytic coordinates retain output pixels",
+    "scale-with-frame": "strength/noiseScale/flow/lens gain scale by output height relative to 540px"
+  },
+  "fieldFactors": [
+    1,
+    2,
+    4
+  ],
+  "fixedTimeSeconds": 1.2,
+  "depthWeightPercent": 65,
+  "lensMixPercent": 50,
+  "inputResampling": "Pillow bilinear; grayscale heat/depth resampled as 8-bit values; background resampled in sRGB",
+  "sourceImages": {
+    "background": "assets/sample-road-background.png",
+    "heatMask": "assets/sample-road-heat-mask.png",
+    "depthMap": "assets/sample-road-depth.png"
+  },
+  "browserParityAtNativeSize": {
+    "changedPixels": 0,
+    "maeRgb": 0.0,
+    "maxAbsDiff": 0
+  },
+  "variants": [
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 1,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 32130,
+      "minRoiFieldTexelsForActiveHeatBounds": 34496,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 2,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 129600,
+      "minRoiFieldTexelsForActiveHeatBounds": 8814,
+      "displacementErrorPx": {
+        "mean": 0.0023289579655797485,
+        "p95": 0.0071026271842700986,
+        "p99": 0.00990641659641119,
+        "max": 0.028464503774478442
+      },
+      "imageDifference": {
+        "changedPixels": 144,
+        "changedPixelPercent": 0.027777777777777776,
+        "maeRgb": 0.00011123971193415637,
+        "rmseRgb": 0.011311844187843163,
+        "maxAbsDiff": 3
+      }
+    },
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 4,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 32400,
+      "minRoiFieldTexelsForActiveHeatBounds": 2280,
+      "displacementErrorPx": {
+        "mean": 0.0040195385725400965,
+        "p95": 0.012342577638644707,
+        "p99": 0.020720241718725316,
+        "max": 0.08883374768353133
+      },
+      "imageDifference": {
+        "changedPixels": 275,
+        "changedPixelPercent": 0.05304783950617284,
+        "maeRgb": 0.00021026234567901234,
+        "rmseRgb": 0.015361722243552832,
+        "maxAbsDiff": 4
+      }
+    },
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.0,
+      "fieldFactor": 1,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 32130,
+      "minRoiFieldTexelsForActiveHeatBounds": 34496,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.0,
+      "fieldFactor": 2,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 129600,
+      "minRoiFieldTexelsForActiveHeatBounds": 8814,
+      "displacementErrorPx": {
+        "mean": 0.0023289579655797485,
+        "p95": 0.0071026271842700986,
+        "p99": 0.00990641659641119,
+        "max": 0.028464503774478442
+      },
+      "imageDifference": {
+        "changedPixels": 144,
+        "changedPixelPercent": 0.027777777777777776,
+        "maeRgb": 0.00011123971193415637,
+        "rmseRgb": 0.011311844187843163,
+        "maxAbsDiff": 3
+      }
+    },
+    {
+      "outputWidth": 960,
+      "outputHeight": 540,
+      "outputScaleVs960": 1.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.0,
+      "fieldFactor": 4,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 32130,
+      "fieldEvaluationsPerFrame": 32400,
+      "minRoiFieldTexelsForActiveHeatBounds": 2280,
+      "displacementErrorPx": {
+        "mean": 0.0040195385725400965,
+        "p95": 0.012342577638644707,
+        "p99": 0.020720241718725316,
+        "max": 0.08883374768353133
+      },
+      "imageDifference": {
+        "changedPixels": 275,
+        "changedPixelPercent": 0.05304783950617284,
+        "maeRgb": 0.00021026234567901234,
+        "rmseRgb": 0.015361722243552832,
+        "maxAbsDiff": 4
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 1,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 57128,
+      "minRoiFieldTexelsForActiveHeatBounds": 61295,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 2,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 230400,
+      "minRoiFieldTexelsForActiveHeatBounds": 15450,
+      "displacementErrorPx": {
+        "mean": 0.002041989729284527,
+        "p95": 0.006077028013617062,
+        "p99": 0.009199224114235198,
+        "max": 0.07648504410919912
+      },
+      "imageDifference": {
+        "changedPixels": 177,
+        "changedPixelPercent": 0.019205729166666664,
+        "maeRgb": 6.872106481481482e-05,
+        "rmseRgb": 0.008289816934939806,
+        "maxAbsDiff": 1
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 4,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 57600,
+      "minRoiFieldTexelsForActiveHeatBounds": 4028,
+      "displacementErrorPx": {
+        "mean": 0.003724554814969825,
+        "p95": 0.010593128086823297,
+        "p99": 0.018645664968276174,
+        "max": 0.18105818525787595
+      },
+      "imageDifference": {
+        "changedPixels": 273,
+        "changedPixelPercent": 0.029622395833333336,
+        "maeRgb": 0.00010850694444444444,
+        "rmseRgb": 0.010416666666666666,
+        "maxAbsDiff": 1
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.3333333333333333,
+      "fieldFactor": 1,
+      "strengthPx": 10.666666666666666,
+      "noiseScalePx": 37.33333333333333,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 57128,
+      "minRoiFieldTexelsForActiveHeatBounds": 61295,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.3333333333333333,
+      "fieldFactor": 2,
+      "strengthPx": 10.666666666666666,
+      "noiseScalePx": 37.33333333333333,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 230400,
+      "minRoiFieldTexelsForActiveHeatBounds": 15450,
+      "displacementErrorPx": {
+        "mean": 0.0029606157121600616,
+        "p95": 0.009589354381601642,
+        "p99": 0.014605516359200195,
+        "max": 0.028290884795616124
+      },
+      "imageDifference": {
+        "changedPixels": 295,
+        "changedPixelPercent": 0.03200954861111111,
+        "maeRgb": 0.00011863425925925926,
+        "rmseRgb": 0.01089193551483203,
+        "maxAbsDiff": 1
+      }
+    },
+    {
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "outputScaleVs960": 1.3333333333333333,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 1.3333333333333333,
+      "fieldFactor": 4,
+      "strengthPx": 10.666666666666666,
+      "noiseScalePx": 37.33333333333333,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 57128,
+      "fieldEvaluationsPerFrame": 57600,
+      "minRoiFieldTexelsForActiveHeatBounds": 4028,
+      "displacementErrorPx": {
+        "mean": 0.00472912590744292,
+        "p95": 0.014851777534623689,
+        "p99": 0.023557062641666213,
+        "max": 0.0839242884207276
+      },
+      "imageDifference": {
+        "changedPixels": 457,
+        "changedPixelPercent": 0.04958767361111111,
+        "maeRgb": 0.00018952546296296295,
+        "rmseRgb": 0.013766824723332644,
+        "maxAbsDiff": 1
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 1,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 128558,
+      "minRoiFieldTexelsForActiveHeatBounds": 137843,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 2,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 518400,
+      "minRoiFieldTexelsForActiveHeatBounds": 34875,
+      "displacementErrorPx": {
+        "mean": 0.001821116125114779,
+        "p95": 0.006465156147059536,
+        "p99": 0.010244088586753458,
+        "max": 0.03456000170411818
+      },
+      "imageDifference": {
+        "changedPixels": 227,
+        "changedPixelPercent": 0.010947145061728395,
+        "maeRgb": 3.9544753086419755e-05,
+        "rmseRgb": 0.006288461901484317,
+        "maxAbsDiff": 1
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "fixed-pixel",
+      "pixelScale": 1.0,
+      "fieldFactor": 4,
+      "strengthPx": 8.0,
+      "noiseScalePx": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 129600,
+      "minRoiFieldTexelsForActiveHeatBounds": 8814,
+      "displacementErrorPx": {
+        "mean": 0.003050326865341204,
+        "p95": 0.009983777788450813,
+        "p99": 0.016862927939954236,
+        "max": 0.08930274838767198
+      },
+      "imageDifference": {
+        "changedPixels": 362,
+        "changedPixelPercent": 0.017457561728395063,
+        "maeRgb": 6.526491769547325e-05,
+        "rmseRgb": 0.008157875086438008,
+        "maxAbsDiff": 2
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 2.0,
+      "fieldFactor": 1,
+      "strengthPx": 16.0,
+      "noiseScalePx": 56.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 128558,
+      "minRoiFieldTexelsForActiveHeatBounds": 137843,
+      "displacementErrorPx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "imageDifference": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "rmseRgb": 0.0,
+        "maxAbsDiff": 0
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 2.0,
+      "fieldFactor": 2,
+      "strengthPx": 16.0,
+      "noiseScalePx": 56.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 518400,
+      "minRoiFieldTexelsForActiveHeatBounds": 34875,
+      "displacementErrorPx": {
+        "mean": 0.004127635024029632,
+        "p95": 0.014281490632592595,
+        "p99": 0.02239082946196336,
+        "max": 0.03167116901719903
+      },
+      "imageDifference": {
+        "changedPixels": 598,
+        "changedPixelPercent": 0.028838734567901234,
+        "maeRgb": 0.00010850694444444444,
+        "rmseRgb": 0.010447485274441443,
+        "maxAbsDiff": 2
+      }
+    },
+    {
+      "outputWidth": 1920,
+      "outputHeight": 1080,
+      "outputScaleVs960": 2.0,
+      "pixelPolicy": "scale-with-frame",
+      "pixelScale": 2.0,
+      "fieldFactor": 4,
+      "strengthPx": 16.0,
+      "noiseScalePx": 56.0,
+      "fixedTimeSeconds": 1.2,
+      "heatActivePixels": 128558,
+      "fieldEvaluationsPerFrame": 129600,
+      "minRoiFieldTexelsForActiveHeatBounds": 8814,
+      "displacementErrorPx": {
+        "mean": 0.005601632798411837,
+        "p95": 0.017644418214583707,
+        "p99": 0.02779920308954314,
+        "max": 0.07447269458892154
+      },
+      "imageDifference": {
+        "changedPixels": 726,
+        "changedPixelPercent": 0.03501157407407408,
+        "maeRgb": 0.00013374485596707818,
+        "rmseRgb": 0.011620278146306603,
+        "maxAbsDiff": 2
+      }
+    }
+  ],
+  "limits": [
+    "CPU image model only; field counts omit bandwidth, dispatch and GPU timing.",
+    "Resampled inputs approximate a higher-resolution render; no native 1080p source capture.",
+    "One scene, one fixed time; temporal stability is evaluated separately."
+  ]
+}

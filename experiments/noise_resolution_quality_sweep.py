@@ -62,31 +62,32 @@ def image_sample_linear(background, dx, dy):
     return out
 
 
-def noise_field(x, y, heat, mask, scale, time):
-    scale_factor = max(0.45, scale / 28.0)
+def noise_field(x, y, heat, mask, scale, time, pixel_scale=1.0):
+    # pixel_scale maps output pixels back into the base 960x540 coordinate system.
+    scale_factor = max(0.45, scale / (28.0 * pixel_scale))
     phase = time * 1.25
     flow_y = time * 34.0 * heat
-    nx = x / scale_factor
-    ny = y - flow_y
+    nx = (x / pixel_scale) / scale_factor
+    ny = (y / pixel_scale) - flow_y
     smooth = (np.sin(nx * 0.017 + ny * 0.011 + phase)
               + 0.55 * np.sin(nx * 0.043 - ny * 0.019 - phase * 0.72)
               + 0.27 * np.sin(nx * 0.009 + ny * 0.038 + phase * 1.31))
     dx = np.clip(smooth * mask, -1.0, 1.0)
-    dy = np.clip(np.sin(x * 0.025 + time * 1.8) * 0.12 * mask, -1.0, 1.0)
+    dy = np.clip(np.sin((x / pixel_scale) * 0.025 + time * 1.8) * 0.12 * mask, -1.0, 1.0)
     return dx, dy
 
 
-def build_displacement(heat, depth_scale, gx, gy, background, scale, strength, factor, time=TIME):
+def build_displacement(heat, depth_scale, gx, gy, background, scale, strength, factor, time=TIME, pixel_scale=1.0):
     mask = heat * depth_scale
     active_heat_count = int((heat > 0.0).sum())
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     lens_xg, lens_yg = gx * depth_scale, gy * depth_scale
     lens_len = np.hypot(lens_xg, lens_yg)
-    lens_amp = np.clip(lens_len * LENS_GAIN, 0.0, 1.0)
+    lens_amp = np.clip(lens_len * LENS_GAIN * pixel_scale, 0.0, 1.0)
     lens_x = np.divide(lens_xg, lens_len, out=np.zeros_like(lens_xg), where=lens_len > 1e-8) * lens_amp
     lens_y = np.divide(lens_yg, lens_len, out=np.zeros_like(lens_yg), where=lens_len > 1e-8) * lens_amp
 
-    full_nx, full_ny = noise_field(xx, yy, heat, mask, scale, time)
+    full_nx, full_ny = noise_field(xx, yy, heat, mask, scale, time, pixel_scale)
     if factor == 1:
         approx_nx, approx_ny = full_nx, full_ny
         lattice_count = active_heat_count
@@ -99,7 +100,7 @@ def build_displacement(heat, depth_scale, gx, gy, background, scale, strength, f
         low_depth = sample_bilinear(depth_scale, low_x, low_y)
         low_mask = low_heat * low_depth
         low_yy, low_xx = np.meshgrid(low_y, low_x, indexing="ij")
-        low_nx, low_ny = noise_field(low_xx, low_yy, low_heat, low_mask, scale, time)
+        low_nx, low_ny = noise_field(low_xx, low_yy, low_heat, low_mask, scale, time, pixel_scale)
         out_x = (np.arange(W, dtype=np.float32) - offset) / factor
         out_y = (np.arange(H, dtype=np.float32) - offset) / factor
         approx_nx = sample_bilinear(low_nx, out_x, out_y)

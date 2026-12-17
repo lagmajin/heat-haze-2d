@@ -20,6 +20,8 @@
 
 ノイズfield解像度（1/2・1/3・1/4）、ノイズ尺度、変位強度を組み合わせた固定時刻比較も追加しました。[誤差ヒートマップ](assets/noise-resolution-quality-sweep.png)、[レンダー比較](assets/noise-resolution-render-comparison.png)、[全条件JSON](assets/noise-resolution-quality-sweep.json)。
 
+最終出力解像度960×540・1280×720・1920×1080で、内部field全解像度/1⁄2/1⁄4を比較しました。画素固定と画面比率固定の条件、誤差、計算点数は[本番レンダリング計画](docs/production-rendering.md)と[再生成スクリプト](experiments/output_resolution_study.py)を参照。[比較画像](assets/output-resolution-render-comparison.png)、[グラフ](assets/output-resolution-study.png)、[全条件JSON](assets/output-resolution-study.json)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

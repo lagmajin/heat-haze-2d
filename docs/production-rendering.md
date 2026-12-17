@@ -82,6 +82,23 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 これは内部field解像度を変えたCPU画像シミュレーションで、最終canvas解像度を変えた試験ではない。24条件の全データは [`assets/noise-resolution-quality-sweep.json`](../assets/noise-resolution-quality-sweep.json)、誤差ヒートマップは [`assets/noise-resolution-quality-sweep.png`](../assets/noise-resolution-quality-sweep.png)、画像比較は [`assets/noise-resolution-render-comparison.png`](../assets/noise-resolution-render-comparison.png)、再生成コードは [`experiments/noise_resolution_quality_sweep.py`](../experiments/noise_resolution_quality_sweep.py)。GPU速度と時間ちらつきは未検証。
 
+### 最終出力解像度とfield解像度の比較
+
+最終出力を960×540、1280×720、1920×1080へ広げ、内部ノイズfieldを全解像度・1/2・1/4で比較した。時刻1.2秒、深度影響65%、レンズ混合50%、基準の強度8px・ノイズ尺度28px。入力の背景・熱源・深度画像はPillow bilinearで各解像度へ拡大した。画素固定条件はpx単位の強度とノイズ尺度を維持し、画面比率固定条件はそれらに加えて流れ座標とレンズゲインを高さ比で拡大する。各解像度のfield全解像度を基準にした固定時刻の画像誤差を測る。960×540ではPython参照がCanvasデモのPNGと完全一致した（差分0）。
+
+| 出力 | 条件 | 1/2 field点数 / 変位p95 / 画像MAE | 1/4 field点数 / 変位p95 / 画像MAE |
+| --- | --- | ---: | ---: |
+| 960×540 | 画素固定 | 129,600 / 0.00710px / 0.000111 | 32,400 / 0.01234px / 0.000210 |
+| 1280×720 | 画素固定 | 230,400 / 0.00608px / 0.000069 | 57,600 / 0.01059px / 0.000109 |
+| 1920×1080 | 画素固定 | 518,400 / 0.00647px / 0.000040 | 129,600 / 0.00998px / 0.000065 |
+| 960×540 | 画面比率固定 | 129,600 / 0.00710px / 0.000111 | 32,400 / 0.01234px / 0.000210 |
+| 1280×720 | 画面比率固定 | 230,400 / 0.00959px / 0.000119 | 57,600 / 0.01485px / 0.000190 |
+| 1920×1080 | 画面比率固定 | 518,400 / 0.01428px / 0.000109 | 129,600 / 0.01764px / 0.000134 |
+
+画像MAEはRGB 0–255スケール。出力ごとの全解像度参照field評価数は熱源が有効な画素だけで960×540=32,130、1280×720=57,128、1920×1080=128,558。全画面の低解像度fieldは半解像度でも参照の約4倍の点を評価するため、この疎なマスクではfield低解像度化単独で計算点数が減るとは限らない。熱源範囲ROIに絞った理想field点数は半解像度で8,814 / 15,450 / 34,875、1/4で2,280 / 4,028 / 8,814だが、ROI境界処理、パス起動、書込/読込を含まず、GPU時間を示さない。高解像度側の画像誤差が小さくなる傾向は、拡大入力と8-bitマスクの補間を含むこの条件固有であり、一般化しない。ネイティブな高解像度入力、動きのある動画、GPU計測が次の検証課題。
+
+全条件JSONは [`assets/output-resolution-study.json`](../assets/output-resolution-study.json)、グラフは [`assets/output-resolution-study.png`](../assets/output-resolution-study.png)、画像比較は [`assets/output-resolution-render-comparison.png`](../assets/output-resolution-render-comparison.png)、再生成コードは [`experiments/output_resolution_study.py`](../experiments/output_resolution_study.py)。このCPUシミュレーションの数値からGPU性能を推定せず、HLSLで同じ条件を実行できる環境で画像差とGPU timestampを比較する。
+
 ## 輪郭レンズ正規化の平方根を省ける条件
 
 レンズ変位は $g/|g|\cdot\mathrm{saturate}(|g|k)$。$|g|k\le1$ ならこれは厳密に $gk$ なので、平方根と2成分の除算を避けられる。HLSLに `HEAT_HAZE_REFERENCE_LENS` で元式へ戻せる比較用コンパイル分岐を加えた。既定パスは二乗長を比較し、小勾配では `g * gain`、飽和する大勾配だけ `g * rsqrt(dot(g,g))` を使う。元の $|g|\le10^{-8}$ のゼロ扱いも二乗長で残している。
