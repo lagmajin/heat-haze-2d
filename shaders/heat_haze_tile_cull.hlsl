@@ -18,6 +18,9 @@
 #ifndef HEAT_HAZE_GRADIENT_UNORM_BIASED
 #define HEAT_HAZE_GRADIENT_UNORM_BIASED 0
 #endif
+#ifndef HEAT_HAZE_CULL_MIN_CODE
+#define HEAT_HAZE_CULL_MIN_CODE 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -53,6 +56,7 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
             uint3 groupThreadId : SV_GroupThreadID,
             uint groupIndex : SV_GroupIndex)
 {
+    const float supportThreshold = HEAT_HAZE_CULL_MIN_CODE / 255.0;
     if (groupIndex == 0)
         GroupHasEffect = 0;
     GroupMemoryBarrierWithGroupSync();
@@ -78,7 +82,12 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
         float right = SharedHeat[sharedCenter.y][sharedCenter.x + 1];
         float up = SharedHeat[sharedCenter.y - 1][sharedCenter.x];
         float down = SharedHeat[sharedCenter.y + 1][sharedCenter.x];
+#if HEAT_HAZE_CULL_MIN_CODE == 0
         bool hasGradient = (right != left) || (down != up);
+#else
+        bool hasGradient = (abs(right - left) * 0.5 > supportThreshold)
+                        || (abs(down - up) * 0.5 > supportThreshold);
+#endif
 #elif HEAT_HAZE_DERIVE_GRADIENT
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         uint2 leftCoord = uint2(dispatchId.x > 0 ? dispatchId.x - 1 : dispatchId.x, dispatchId.y);
@@ -89,17 +98,34 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
         float right = dispatchId.x + 1 < OutputSize.x ? HeatMask.Load(int3(rightCoord, 0)) : heat;
         float up = dispatchId.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
         float down = dispatchId.y + 1 < OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
+#if HEAT_HAZE_CULL_MIN_CODE == 0
         bool hasGradient = (right != left) || (down != up);
+#else
+        bool hasGradient = (abs(right - left) * 0.5 > supportThreshold)
+                        || (abs(down - up) * 0.5 > supportThreshold);
+#endif
 #elif HEAT_HAZE_GRADIENT_UNORM_BIASED
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0)) - (128.0 / 255.0);
+#if HEAT_HAZE_CULL_MIN_CODE == 0
         bool hasGradient = any(gradient != 0.0);
+#else
+        bool hasGradient = any(abs(gradient) > supportThreshold);
+#endif
 #else
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
+#if HEAT_HAZE_CULL_MIN_CODE == 0
         bool hasGradient = any(gradient != 0.0);
+#else
+        bool hasGradient = any(abs(gradient) > supportThreshold);
 #endif
+#endif
+#if HEAT_HAZE_CULL_MIN_CODE == 0
         if (heat > 0.0 || hasGradient)
+#else
+        if (heat > supportThreshold || hasGradient)
+#endif
             InterlockedOr(GroupHasEffect, 1);
     }
 

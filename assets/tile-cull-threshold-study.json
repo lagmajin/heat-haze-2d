@@ -1,0 +1,2056 @@
+{
+  "study": "heat-haze-tile-cull-threshold",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "tileEdgesPixels": [
+      8,
+      16,
+      32
+    ],
+    "thresholdCodes": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "strengthPixels": 18.0,
+    "noiseScalePixels": 28.0,
+    "timeSeconds": 1.2,
+    "maskCount": 6
+  },
+  "results": [
+    {
+      "mask": "road",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 554,
+      "activeTilePercent": 6.78921568627451,
+      "tileCoveragePixels": 34816,
+      "coveragePercent": 6.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "road",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 490,
+      "activeTilePercent": 6.004901960784314,
+      "tileCoveragePixels": 30784,
+      "coveragePercent": 5.938271604938271,
+      "missedSupportPixels": 2154,
+      "missedSupportPercent": 6.592599393995041,
+      "lostHeatCodeSum": 1697.000126838684,
+      "lostGradientMagnitudeCodeSum": 506.00006103515625,
+      "imageDifferenceVsFull": {
+        "changedPixels": 462,
+        "maeRgbCode": 0.0004989711934156379,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 471,
+      "activeTilePercent": 5.772058823529412,
+      "tileCoveragePixels": 29568,
+      "coveragePercent": 5.703703703703704,
+      "missedSupportPixels": 3300,
+      "missedSupportPercent": 10.100082637039758,
+      "lostHeatCodeSum": 3094.999952316284,
+      "lostGradientMagnitudeCodeSum": 712.5000715255737,
+      "imageDifferenceVsFull": {
+        "changedPixels": 608,
+        "maeRgbCode": 0.0006571502057613168,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 427,
+      "activeTilePercent": 5.2328431372549025,
+      "tileCoveragePixels": 26816,
+      "coveragePercent": 5.172839506172839,
+      "missedSupportPixels": 6001,
+      "missedSupportPercent": 18.36684724390169,
+      "lostHeatCodeSum": 8230.000877380371,
+      "lostGradientMagnitudeCodeSum": 1548.499960899353,
+      "imageDifferenceVsFull": {
+        "changedPixels": 1408,
+        "maeRgbCode": 0.0015792181069958849,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 381,
+      "activeTilePercent": 4.669117647058823,
+      "tileCoveragePixels": 23904,
+      "coveragePercent": 4.611111111111111,
+      "missedSupportPixels": 8769,
+      "missedSupportPercent": 26.838674134606556,
+      "lostHeatCodeSum": 19992.00038909912,
+      "lostGradientMagnitudeCodeSum": 3388.4998512268066,
+      "imageDifferenceVsFull": {
+        "changedPixels": 2644,
+        "maeRgbCode": 0.00303369341563786,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 146,
+      "activeTilePercent": 7.156862745098039,
+      "tileCoveragePixels": 36736,
+      "coveragePercent": 7.08641975308642,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 137,
+      "activeTilePercent": 6.715686274509804,
+      "tileCoveragePixels": 34432,
+      "coveragePercent": 6.6419753086419755,
+      "missedSupportPixels": 597,
+      "missedSupportPercent": 1.8271967679735563,
+      "lostHeatCodeSum": 485.00001668930054,
+      "lostGradientMagnitudeCodeSum": 132.00002253055573,
+      "imageDifferenceVsFull": {
+        "changedPixels": 82,
+        "maeRgbCode": 7.20164609053498e-05,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 129,
+      "activeTilePercent": 6.323529411764706,
+      "tileCoveragePixels": 32384,
+      "coveragePercent": 6.246913580246914,
+      "missedSupportPixels": 1711,
+      "missedSupportPercent": 5.236739815750008,
+      "lostHeatCodeSum": 1689.9999904632568,
+      "lostGradientMagnitudeCodeSum": 399.0000218153,
+      "imageDifferenceVsFull": {
+        "changedPixels": 303,
+        "maeRgbCode": 0.000314429012345679,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 114,
+      "activeTilePercent": 5.588235294117648,
+      "tileCoveragePixels": 28672,
+      "coveragePercent": 5.530864197530865,
+      "missedSupportPixels": 4709,
+      "missedSupportPercent": 14.412511859945521,
+      "lostHeatCodeSum": 5842.000350952148,
+      "lostGradientMagnitudeCodeSum": 1137.9999017715454,
+      "imageDifferenceVsFull": {
+        "changedPixels": 1233,
+        "maeRgbCode": 0.0014036779835390947,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 106,
+      "activeTilePercent": 5.196078431372549,
+      "tileCoveragePixels": 26624,
+      "coveragePercent": 5.135802469135802,
+      "missedSupportPixels": 6049,
+      "missedSupportPercent": 18.51375753680409,
+      "lostHeatCodeSum": 9057.99991607666,
+      "lostGradientMagnitudeCodeSum": 1849.4999885559082,
+      "imageDifferenceVsFull": {
+        "changedPixels": 1429,
+        "maeRgbCode": 0.0016737397119341564,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 46,
+      "activeTilePercent": 9.019607843137255,
+      "tileCoveragePixels": 46336,
+      "coveragePercent": 8.938271604938272,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "road",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 42,
+      "activeTilePercent": 8.235294117647058,
+      "tileCoveragePixels": 42240,
+      "coveragePercent": 8.148148148148149,
+      "missedSupportPixels": 457,
+      "missedSupportPercent": 1.3987084136748997,
+      "lostHeatCodeSum": 366.00000858306885,
+      "lostGradientMagnitudeCodeSum": 104.50000897049904,
+      "imageDifferenceVsFull": {
+        "changedPixels": 62,
+        "maeRgbCode": 4.886831275720165e-05,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 37,
+      "activeTilePercent": 7.254901960784315,
+      "tileCoveragePixels": 37120,
+      "coveragePercent": 7.160493827160494,
+      "missedSupportPixels": 1526,
+      "missedSupportPercent": 4.670523061855355,
+      "lostHeatCodeSum": 1468.0000948905945,
+      "lostGradientMagnitudeCodeSum": 360.0000089406967,
+      "imageDifferenceVsFull": {
+        "changedPixels": 265,
+        "maeRgbCode": 0.0002732767489711934,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 30,
+      "activeTilePercent": 5.88235294117647,
+      "tileCoveragePixels": 30208,
+      "coveragePercent": 5.827160493827161,
+      "missedSupportPixels": 4361,
+      "missedSupportPercent": 13.347412236403148,
+      "lostHeatCodeSum": 5459.000358581543,
+      "lostGradientMagnitudeCodeSum": 1039.9999380111694,
+      "imageDifferenceVsFull": {
+        "changedPixels": 1203,
+        "maeRgbCode": 0.0013728137860082304,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "road",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 28,
+      "activeTilePercent": 5.490196078431373,
+      "tileCoveragePixels": 28160,
+      "coveragePercent": 5.432098765432099,
+      "missedSupportPixels": 4678,
+      "missedSupportPercent": 14.31763229577939,
+      "lostHeatCodeSum": 6239.000129699707,
+      "lostGradientMagnitudeCodeSum": 1415.5000448226929,
+      "imageDifferenceVsFull": {
+        "changedPixels": 1306,
+        "maeRgbCode": 0.001547067901234568,
+        "maxRgbDifference": 1
+      },
+      "noThresholdCoverageContainsSupport": false
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 552,
+      "activeTilePercent": 6.764705882352941,
+      "tileCoveragePixels": 35328,
+      "coveragePercent": 6.814814814814815,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 552,
+      "activeTilePercent": 6.764705882352941,
+      "tileCoveragePixels": 35328,
+      "coveragePercent": 6.814814814814815,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 552,
+      "activeTilePercent": 6.764705882352941,
+      "tileCoveragePixels": 35328,
+      "coveragePercent": 6.814814814814815,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 552,
+      "activeTilePercent": 6.764705882352941,
+      "tileCoveragePixels": 35328,
+      "coveragePercent": 6.814814814814815,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 552,
+      "activeTilePercent": 6.764705882352941,
+      "tileCoveragePixels": 35328,
+      "coveragePercent": 6.814814814814815,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 152,
+      "activeTilePercent": 7.450980392156863,
+      "tileCoveragePixels": 38912,
+      "coveragePercent": 7.506172839506172,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 152,
+      "activeTilePercent": 7.450980392156863,
+      "tileCoveragePixels": 38912,
+      "coveragePercent": 7.506172839506172,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 152,
+      "activeTilePercent": 7.450980392156863,
+      "tileCoveragePixels": 38912,
+      "coveragePercent": 7.506172839506172,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 152,
+      "activeTilePercent": 7.450980392156863,
+      "tileCoveragePixels": 38912,
+      "coveragePercent": 7.506172839506172,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 152,
+      "activeTilePercent": 7.450980392156863,
+      "tileCoveragePixels": 38912,
+      "coveragePercent": 7.506172839506172,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 44,
+      "activeTilePercent": 8.627450980392156,
+      "tileCoveragePixels": 45056,
+      "coveragePercent": 8.691358024691358,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 44,
+      "activeTilePercent": 8.627450980392156,
+      "tileCoveragePixels": 45056,
+      "coveragePercent": 8.691358024691358,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 44,
+      "activeTilePercent": 8.627450980392156,
+      "tileCoveragePixels": 45056,
+      "coveragePercent": 8.691358024691358,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 44,
+      "activeTilePercent": 8.627450980392156,
+      "tileCoveragePixels": 45056,
+      "coveragePercent": 8.691358024691358,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 44,
+      "activeTilePercent": 8.627450980392156,
+      "tileCoveragePixels": 45056,
+      "coveragePercent": 8.691358024691358,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 598,
+      "activeTilePercent": 7.32843137254902,
+      "tileCoveragePixels": 38272,
+      "coveragePercent": 7.382716049382716,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 598,
+      "activeTilePercent": 7.32843137254902,
+      "tileCoveragePixels": 38272,
+      "coveragePercent": 7.382716049382716,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 598,
+      "activeTilePercent": 7.32843137254902,
+      "tileCoveragePixels": 38272,
+      "coveragePercent": 7.382716049382716,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 598,
+      "activeTilePercent": 7.32843137254902,
+      "tileCoveragePixels": 38272,
+      "coveragePercent": 7.382716049382716,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 598,
+      "activeTilePercent": 7.32843137254902,
+      "tileCoveragePixels": 38272,
+      "coveragePercent": 7.382716049382716,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 174,
+      "activeTilePercent": 8.529411764705882,
+      "tileCoveragePixels": 44544,
+      "coveragePercent": 8.592592592592592,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 174,
+      "activeTilePercent": 8.529411764705882,
+      "tileCoveragePixels": 44544,
+      "coveragePercent": 8.592592592592592,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 174,
+      "activeTilePercent": 8.529411764705882,
+      "tileCoveragePixels": 44544,
+      "coveragePercent": 8.592592592592592,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 174,
+      "activeTilePercent": 8.529411764705882,
+      "tileCoveragePixels": 44544,
+      "coveragePercent": 8.592592592592592,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 174,
+      "activeTilePercent": 8.529411764705882,
+      "tileCoveragePixels": 44544,
+      "coveragePercent": 8.592592592592592,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 60,
+      "activeTilePercent": 11.76470588235294,
+      "tileCoveragePixels": 61440,
+      "coveragePercent": 11.851851851851853,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 60,
+      "activeTilePercent": 11.76470588235294,
+      "tileCoveragePixels": 61440,
+      "coveragePercent": 11.851851851851853,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 60,
+      "activeTilePercent": 11.76470588235294,
+      "tileCoveragePixels": 61440,
+      "coveragePercent": 11.851851851851853,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 60,
+      "activeTilePercent": 11.76470588235294,
+      "tileCoveragePixels": 61440,
+      "coveragePercent": 11.851851851851853,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 60,
+      "activeTilePercent": 11.76470588235294,
+      "tileCoveragePixels": 61440,
+      "coveragePercent": 11.851851851851853,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 728,
+      "activeTilePercent": 8.92156862745098,
+      "tileCoveragePixels": 46592,
+      "coveragePercent": 8.987654320987655,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 728,
+      "activeTilePercent": 8.92156862745098,
+      "tileCoveragePixels": 46592,
+      "coveragePercent": 8.987654320987655,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 728,
+      "activeTilePercent": 8.92156862745098,
+      "tileCoveragePixels": 46592,
+      "coveragePercent": 8.987654320987655,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 728,
+      "activeTilePercent": 8.92156862745098,
+      "tileCoveragePixels": 46592,
+      "coveragePercent": 8.987654320987655,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 728,
+      "activeTilePercent": 8.92156862745098,
+      "tileCoveragePixels": 46592,
+      "coveragePercent": 8.987654320987655,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 217,
+      "activeTilePercent": 10.637254901960784,
+      "tileCoveragePixels": 55552,
+      "coveragePercent": 10.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 217,
+      "activeTilePercent": 10.637254901960784,
+      "tileCoveragePixels": 55552,
+      "coveragePercent": 10.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 217,
+      "activeTilePercent": 10.637254901960784,
+      "tileCoveragePixels": 55552,
+      "coveragePercent": 10.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 217,
+      "activeTilePercent": 10.637254901960784,
+      "tileCoveragePixels": 55552,
+      "coveragePercent": 10.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 217,
+      "activeTilePercent": 10.637254901960784,
+      "tileCoveragePixels": 55552,
+      "coveragePercent": 10.716049382716049,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 64,
+      "activeTilePercent": 12.549019607843137,
+      "tileCoveragePixels": 65536,
+      "coveragePercent": 12.641975308641976,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 64,
+      "activeTilePercent": 12.549019607843137,
+      "tileCoveragePixels": 65536,
+      "coveragePercent": 12.641975308641976,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 64,
+      "activeTilePercent": 12.549019607843137,
+      "tileCoveragePixels": 65536,
+      "coveragePercent": 12.641975308641976,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 64,
+      "activeTilePercent": 12.549019607843137,
+      "tileCoveragePixels": 65536,
+      "coveragePercent": 12.641975308641976,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 64,
+      "activeTilePercent": 12.549019607843137,
+      "tileCoveragePixels": 65536,
+      "coveragePercent": 12.641975308641976,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 1049,
+      "activeTilePercent": 12.855392156862743,
+      "tileCoveragePixels": 67136,
+      "coveragePercent": 12.950617283950617,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 1049,
+      "activeTilePercent": 12.855392156862743,
+      "tileCoveragePixels": 67136,
+      "coveragePercent": 12.950617283950617,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 1049,
+      "activeTilePercent": 12.855392156862743,
+      "tileCoveragePixels": 67136,
+      "coveragePercent": 12.950617283950617,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 1049,
+      "activeTilePercent": 12.855392156862743,
+      "tileCoveragePixels": 67136,
+      "coveragePercent": 12.950617283950617,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 1049,
+      "activeTilePercent": 12.855392156862743,
+      "tileCoveragePixels": 67136,
+      "coveragePercent": 12.950617283950617,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 401,
+      "activeTilePercent": 19.65686274509804,
+      "tileCoveragePixels": 102656,
+      "coveragePercent": 19.80246913580247,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 401,
+      "activeTilePercent": 19.65686274509804,
+      "tileCoveragePixels": 102656,
+      "coveragePercent": 19.80246913580247,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 401,
+      "activeTilePercent": 19.65686274509804,
+      "tileCoveragePixels": 102656,
+      "coveragePercent": 19.80246913580247,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 401,
+      "activeTilePercent": 19.65686274509804,
+      "tileCoveragePixels": 102656,
+      "coveragePercent": 19.80246913580247,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 401,
+      "activeTilePercent": 19.65686274509804,
+      "tileCoveragePixels": 102656,
+      "coveragePercent": 19.80246913580247,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 171,
+      "activeTilePercent": 33.52941176470588,
+      "tileCoveragePixels": 175104,
+      "coveragePercent": 33.77777777777778,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 171,
+      "activeTilePercent": 33.52941176470588,
+      "tileCoveragePixels": 175104,
+      "coveragePercent": 33.77777777777778,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 171,
+      "activeTilePercent": 33.52941176470588,
+      "tileCoveragePixels": 175104,
+      "coveragePercent": 33.77777777777778,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 171,
+      "activeTilePercent": 33.52941176470588,
+      "tileCoveragePixels": 175104,
+      "coveragePercent": 33.77777777777778,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 171,
+      "activeTilePercent": 33.52941176470588,
+      "tileCoveragePixels": 175104,
+      "coveragePercent": 33.77777777777778,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 8,
+      "thresholdCodes": 0,
+      "totalTiles": 8160,
+      "activeTiles": 1992,
+      "activeTilePercent": 24.41176470588235,
+      "tileCoveragePixels": 127488,
+      "coveragePercent": 24.592592592592595,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 8,
+      "thresholdCodes": 1,
+      "totalTiles": 8160,
+      "activeTiles": 1992,
+      "activeTilePercent": 24.41176470588235,
+      "tileCoveragePixels": 127488,
+      "coveragePercent": 24.592592592592595,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 8,
+      "thresholdCodes": 2,
+      "totalTiles": 8160,
+      "activeTiles": 1992,
+      "activeTilePercent": 24.41176470588235,
+      "tileCoveragePixels": 127488,
+      "coveragePercent": 24.592592592592595,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 8,
+      "thresholdCodes": 4,
+      "totalTiles": 8160,
+      "activeTiles": 1992,
+      "activeTilePercent": 24.41176470588235,
+      "tileCoveragePixels": 127488,
+      "coveragePercent": 24.592592592592595,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 8,
+      "thresholdCodes": 8,
+      "totalTiles": 8160,
+      "activeTiles": 1992,
+      "activeTilePercent": 24.41176470588235,
+      "tileCoveragePixels": 127488,
+      "coveragePercent": 24.592592592592595,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "totalTiles": 2040,
+      "activeTiles": 1141,
+      "activeTilePercent": 55.931372549019606,
+      "tileCoveragePixels": 289984,
+      "coveragePercent": 55.93827160493827,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 1,
+      "totalTiles": 2040,
+      "activeTiles": 1141,
+      "activeTilePercent": 55.931372549019606,
+      "tileCoveragePixels": 289984,
+      "coveragePercent": 55.93827160493827,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 2,
+      "totalTiles": 2040,
+      "activeTiles": 1141,
+      "activeTilePercent": 55.931372549019606,
+      "tileCoveragePixels": 289984,
+      "coveragePercent": 55.93827160493827,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 4,
+      "totalTiles": 2040,
+      "activeTiles": 1141,
+      "activeTilePercent": 55.931372549019606,
+      "tileCoveragePixels": 289984,
+      "coveragePercent": 55.93827160493827,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 8,
+      "totalTiles": 2040,
+      "activeTiles": 1141,
+      "activeTilePercent": 55.931372549019606,
+      "tileCoveragePixels": 289984,
+      "coveragePercent": 55.93827160493827,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 32,
+      "thresholdCodes": 0,
+      "totalTiles": 510,
+      "activeTiles": 459,
+      "activeTilePercent": 90.0,
+      "tileCoveragePixels": 466560,
+      "coveragePercent": 90.0,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 32,
+      "thresholdCodes": 1,
+      "totalTiles": 510,
+      "activeTiles": 459,
+      "activeTilePercent": 90.0,
+      "tileCoveragePixels": 466560,
+      "coveragePercent": 90.0,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 32,
+      "thresholdCodes": 2,
+      "totalTiles": 510,
+      "activeTiles": 459,
+      "activeTilePercent": 90.0,
+      "tileCoveragePixels": 466560,
+      "coveragePercent": 90.0,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 32,
+      "thresholdCodes": 4,
+      "totalTiles": 510,
+      "activeTiles": 459,
+      "activeTilePercent": 90.0,
+      "tileCoveragePixels": 466560,
+      "coveragePercent": 90.0,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 32,
+      "thresholdCodes": 8,
+      "totalTiles": 510,
+      "activeTiles": 459,
+      "activeTilePercent": 90.0,
+      "tileCoveragePixels": 466560,
+      "coveragePercent": 90.0,
+      "missedSupportPixels": 0,
+      "missedSupportPercent": 0.0,
+      "lostHeatCodeSum": 0.0,
+      "lostGradientMagnitudeCodeSum": 0.0,
+      "imageDifferenceVsFull": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "noThresholdCoverageContainsSupport": true
+    }
+  ],
+  "zeroThresholdParity": [
+    {
+      "mask": "road",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "tileEdge": 16,
+      "thresholdCodes": 0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "thresholdCodes": 0,
+        "tileEdge": 16,
+        "backend": "dxil",
+        "bytes": 5340,
+        "sha256": "e9cb07a590e5c7aec8c6afeef3d9e4608d191a352673885c5d7f1ce7d15e8c1a",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "AtomicBinOp": 1,
+          "Barrier": 3,
+          "BufferStore": 1,
+          "CBufferLoadLegacy": 2,
+          "CreateHandle": 4,
+          "FlattenedThreadIdInGroup": 1,
+          "GroupId": 2,
+          "IMax": 2,
+          "IMin": 2,
+          "TextureLoad": 1,
+          "ThreadId": 2,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e0.dxil"
+      },
+      {
+        "thresholdCodes": 0,
+        "tileEdge": 16,
+        "backend": "spirv",
+        "bytes": 3796,
+        "sha256": "4922137c44829743af17e9af4adb19e930860c5857b3eb58562611d2078acd00",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e0.spv"
+      },
+      {
+        "thresholdCodes": 1,
+        "tileEdge": 16,
+        "backend": "dxil",
+        "bytes": 5464,
+        "sha256": "bd6eb5a0ee13ebe328d971104dd470a9cd7c810480848bdcd5fab34b012b4c0c",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "AtomicBinOp": 1,
+          "Barrier": 3,
+          "BufferStore": 1,
+          "CBufferLoadLegacy": 2,
+          "CreateHandle": 4,
+          "FAbs": 2,
+          "FlattenedThreadIdInGroup": 1,
+          "GroupId": 2,
+          "IMax": 2,
+          "IMin": 2,
+          "TextureLoad": 1,
+          "ThreadId": 2,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e1.dxil"
+      },
+      {
+        "thresholdCodes": 1,
+        "tileEdge": 16,
+        "backend": "spirv",
+        "bytes": 3940,
+        "sha256": "06129ec16a5554b187cc21da5ea86b847439eb3a47c4a2457ad911f32c0a7670",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e1.spv"
+      },
+      {
+        "thresholdCodes": 2,
+        "tileEdge": 16,
+        "backend": "dxil",
+        "bytes": 5464,
+        "sha256": "746bd9fca481a63a9d7bfbc11aea7e0918e22e77e91806eb806f06a7c2abca55",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "AtomicBinOp": 1,
+          "Barrier": 3,
+          "BufferStore": 1,
+          "CBufferLoadLegacy": 2,
+          "CreateHandle": 4,
+          "FAbs": 2,
+          "FlattenedThreadIdInGroup": 1,
+          "GroupId": 2,
+          "IMax": 2,
+          "IMin": 2,
+          "TextureLoad": 1,
+          "ThreadId": 2,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e2.dxil"
+      },
+      {
+        "thresholdCodes": 2,
+        "tileEdge": 16,
+        "backend": "spirv",
+        "bytes": 3940,
+        "sha256": "462dcc9f489c646dd4d69ff4e7691e7b0bb200c01de4dc704a4dc9edb435d24e",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e2.spv"
+      },
+      {
+        "thresholdCodes": 4,
+        "tileEdge": 16,
+        "backend": "dxil",
+        "bytes": 5464,
+        "sha256": "6d0277e1022beeb763aaf19c34f5120dcbf3cf6a50b94d27eb18170fb759cee4",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "AtomicBinOp": 1,
+          "Barrier": 3,
+          "BufferStore": 1,
+          "CBufferLoadLegacy": 2,
+          "CreateHandle": 4,
+          "FAbs": 2,
+          "FlattenedThreadIdInGroup": 1,
+          "GroupId": 2,
+          "IMax": 2,
+          "IMin": 2,
+          "TextureLoad": 1,
+          "ThreadId": 2,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e4.dxil"
+      },
+      {
+        "thresholdCodes": 4,
+        "tileEdge": 16,
+        "backend": "spirv",
+        "bytes": 3940,
+        "sha256": "69b2f91c1ac100c8f9878bade5ebfba84b8dd2fe8bb4e8764c64fa73f345a094",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e4.spv"
+      },
+      {
+        "thresholdCodes": 8,
+        "tileEdge": 16,
+        "backend": "dxil",
+        "bytes": 5464,
+        "sha256": "feb602619235d48ca44ae03ee86e3c63b2d50f14d53e7eba2366acfdb0b9ec4b",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "AtomicBinOp": 1,
+          "Barrier": 3,
+          "BufferStore": 1,
+          "CBufferLoadLegacy": 2,
+          "CreateHandle": 4,
+          "FAbs": 2,
+          "FlattenedThreadIdInGroup": 1,
+          "GroupId": 2,
+          "IMax": 2,
+          "IMin": 2,
+          "TextureLoad": 1,
+          "ThreadId": 2,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e8.dxil"
+      },
+      {
+        "thresholdCodes": 8,
+        "tileEdge": 16,
+        "backend": "spirv",
+        "bytes": 3940,
+        "sha256": "c6356dee2973ad4a0c3483855a50599137f6b1a612c13b06dc20429f1721dd24",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/tile-cull-threshold-shader-variants/heat_haze_tile_cull-e8.spv"
+      }
+    ]
+  },
+  "limits": [
+    "CPU support and image model; does not execute group atomics or indirect dispatch.",
+    "Heat mask gradients are from 8-bit input; threshold epsilon applies per component and can suppress very small but nonzero optical contributions.",
+    "Static DXIL size and callsites do not measure GPU cull time or complete cull+composite pipeline."
+  ]
+}
