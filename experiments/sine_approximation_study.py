@@ -178,8 +178,13 @@ def main():
                'timeSeconds':TIME_FINAL,'sinDegree':degree,'imageDifferenceVsExact':m})
           if scale==28 and strength==18: image_panels[(degree,name)]=image
     # Per-argument approximation error over 1M values spanning actual phases and extra range.
-    argument_test=np.linspace(-64,64,1_000_001,dtype=np.float32)
-    argument_errors={str(d):summarize(np.abs(sin_variant(argument_test,d)-np.sin(argument_test).astype(np.float32))) for d in (7,9)}
+    # HeatHaze's composite phases are unbounded products of user parameters.
+    # Check the normal phase envelope and deliberately hostile large arguments.
+    argument_errors={}
+    for lo,hi,count,label in ((-64,64,1_000_001,'normal'),(-1e4,1e4,1_000_001,'wide'),(-1e6,1e6,1_000_001,'extreme')):
+      argument_test=np.linspace(lo,hi,count,dtype=np.float32)
+      argument_errors[label]={'radians':[lo,hi],'samples':count,
+        'variants':{str(d):summarize(np.abs(sin_variant(argument_test,d)-np.sin(argument_test).astype(np.float32))) for d in (7,9)}}
     shader_build,compiler=compile_variants()
     report={'study':'heat-haze-periodic-sine-approximation','resolution':{'width':W,'height':H},
       'parameters':{'fps':FPS,'durationSeconds':DURATION,'frames':int(DURATION*FPS)+1,
@@ -188,7 +193,7 @@ def main():
       'variants':[{'degree':0,'name':'exact_sin','callsPerActivePixel':4},
         {'degree':7,'name':'range-reduced Taylor polynomial degree 7','callsPerActivePixel':0},
         {'degree':9,'name':'range-reduced Taylor polynomial degree 9','callsPerActivePixel':0}],
-      'rangeTestRadians':[-64,64],'rangeTestSamples':len(argument_test),'rangeTestErrors':argument_errors,
+      'rangeTests':argument_errors,
       'temporalResults':temporal_rows,'imageResults':mask_rows,
       'shaderBuild':{'compiler':compiler,'variants':shader_build},
       'method':'HLSL formula range-reduces to [-pi,pi], folds to [-pi/2,pi/2], then evaluates Taylor polynomial. CPU float32 field and linear-light image model compared with NumPy sin reference.',
@@ -212,7 +217,7 @@ def main():
     axes[1].set_title('Frame-delta error p95 · 60 fps'); axes[1].set_ylabel('pixels')
     for ax in axes: ax.set_xlabel('Noise scale (px)'); ax.set_xscale('log',base=2); ax.set_xticks(SCALES,labels=[str(x) for x in SCALES]); ax.grid(True,alpha=.25); ax.legend(frameon=False)
     fig.savefig(ROOT/'assets/sine-approximation-temporal-study.png',dpi=160)
-    print(json.dumps({'rangeTestErrors':argument_errors,'temporalResults':temporal_rows,
+    print(json.dumps({'rangeTests':argument_errors,'temporalResults':temporal_rows,
       'worstImageDiff':{str(d):max(r['imageDifferenceVsExact']['maeRgbCode'] for r in mask_rows if r['sinDegree']==d) for d in (7,9)},
       'shaderBuild':shader_build},indent=2))
 
