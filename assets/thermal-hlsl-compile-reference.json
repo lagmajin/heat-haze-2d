@@ -1,0 +1,72 @@
+{
+  "study": "thermal-temperature-refraction-hlsl-compile-and-cpu-reference",
+  "resolution": [
+    960,
+    540
+  ],
+  "shader": "shaders/thermal_temperature_refraction.hlsl",
+  "dispatch": "8x8 threads per group",
+  "textureInputs": {
+    "t0": "sRGB SourceColor SRV, linear sampled RGB",
+    "t1": "TemperatureRise normalized deltaT/maxRise; bilinear LinearClamp"
+  },
+  "output": "RWTexture2D RGBA8_UNORM with explicit linear-to-sRGB conversion",
+  "modelParameters": {
+    "ambientK": 300.0,
+    "maxRiseK": 80.0,
+    "ambientRefractivity": 0.000277,
+    "pathLengthM": 5.0,
+    "focalPixels": 1200.0,
+    "worldMetersPerOutputPixel": 0.006666666666666667,
+    "projectiveFactor": 0.9,
+    "maximumDisplacementPixels": 18.0
+  },
+  "cpuReferenceMetrics": {
+    "maxDisplacementPx": 5.60066032409668,
+    "activeSupportPercent": 11.521604938271606
+  },
+  "compiles": [
+    {
+      "target": "dxil",
+      "command": [
+        "/workspace/.tools/dxc/bin/dxc",
+        "-T",
+        "cs_6_0",
+        "-E",
+        "CSMain",
+        "-Fo",
+        "/workspace/.thermal-hlsl-build/thermal_temperature_refraction.dxil",
+        "/workspace/shaders/thermal_temperature_refraction.hlsl"
+      ],
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "binaryBytes": 5268
+    },
+    {
+      "target": "spirv",
+      "command": [
+        "/workspace/.tools/dxc/bin/dxc",
+        "-spirv",
+        "-fspv-target-env=vulkan1.2",
+        "-T",
+        "cs_6_0",
+        "-E",
+        "CSMain",
+        "-Fo",
+        "/workspace/.thermal-hlsl-build/thermal_temperature_refraction.spirv",
+        "/workspace/shaders/thermal_temperature_refraction.hlsl"
+      ],
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "binaryBytes": 4624
+    }
+  ],
+  "limitations": [
+    "DXIL/SPIR-V compilation and validation are not GPU execution or timing.",
+    "CPU render is a matching formula-level reference, not a capture of shader output.",
+    "Single synthetic plume/background, thin-screen straight-ray model; no temporal or measured-camera validation.",
+    "Sampler behavior, resource formats, UAV synchronization, and binding compatibility require API/device integration."
+  ]
+}
