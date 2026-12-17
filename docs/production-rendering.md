@@ -545,3 +545,11 @@ DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic r
 2-plane shaderのheat-layer/plane depth比はframe内固定のため、`max(0,1-z_heat/z_plane)`をCPU/API側で一度計算してLayerDepths.xyへ入れるvariantを追加した。960×540のDXC compileではruntime depth ratio modeのDXIL 5,780B / SPIR-V 5,856Bから、host precomputed factor modeで5,704B / 5,588Bへ縮小。DXIL IRの`fdiv`は10から8で、削れる二つは背景・前景のprojection ratio。nominalには960×540で約1.04M pixel-lane divisionを2回/pxから2 host計算/frameへ移す。
 
 これはstatic shader compilation IRだけを比較し、最終machine ISAとGPU latencyは見ていない。exact屈折率逆温度式とmax-shiftのdivision等は残る。optimized variantでは`LayerDepths.xy` cbuffer semanticsが実depthから事前済みfactorへ変わるので、host側がfactorを同じ式・clamp条件で供給する必要がある。視覚出力は数式上同一だがGPU parityは未確認。[図・JSON・compile再生成script](../assets/thermal-layer-factor-precompute-study.png)、[JSON](../assets/thermal-layer-factor-precompute-study.json)、[script](../experiments/thermal_layer_factor_precompute_study.py)。
+
+### Reciprocal差の恒等式で温度index評価をまとめる
+
+左右上下4点の屈折率を別々に求めて差を取る代わりに、`1/T_R - 1/T_L = (T_L-T_R)/(T_LT_R)`を使って2軸のn差を直接計算するHLSL variantを追加した。DXC DXIL IRの`fdiv`は4-index formで10、pairwise exactで8、projection factor事前計算も合わせると6。binaryはDXIL 5,780→5,764→5,688B、SPIR-V 5,856→5,820→5,552B。差分数式は理想気体indexに対して厳密に等しいが、float32の演算順序が変わる。
+
+CPU float32比較（20〜240K最大rise）でpairwiseと4-index formの変位差はp95約0.046〜0.047px、max約0.064〜0.066px。道路画像MAEは最大rise条件でも0.0029/255以下、max差は11〜14 code。FP32 cancellationの影響を含むため、zero-error置換ではない。少数の高contrast edge差があるのでHLSLのdefaultはまだ4-index exact、pairwiseは候補macroとして残した。実GPU画像 parity・時間・ターゲット精度の許容確認後に選ぶ。
+
+DXIL IR数とbinary bytesからruntime速度は予測できない。温度は常に300K以上の想定でpositive denominatorを持つ。温度レンジ外/NaN、R16F入力の誤差は含めない。[誤差・compile JSON](../assets/thermal-pairwise-index-gradient-study.json)、[chart](../assets/thermal-pairwise-index-gradient-study.png)、[render/error](../assets/thermal-pairwise-index-gradient-render.png)、[script](../experiments/thermal_pairwise_index_gradient_study.py)。

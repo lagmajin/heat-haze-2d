@@ -3,6 +3,9 @@
 #ifndef HEAT_PRECOMPUTED_LAYER_FACTORS
 #define HEAT_PRECOMPUTED_LAYER_FACTORS 0
 #endif
+#ifndef HEAT_PAIRWISE_INDEX_DIFFERENCE
+#define HEAT_PAIRWISE_INDEX_DIFFERENCE 0
+#endif
 Texture2D<float4> BackgroundColor : register(t0); // sRGB SRV
 Texture2D<float4> ForegroundColor : register(t1); // sRGB SRV, straight RGB
 Texture2D<float> ForegroundMask : register(t2);   // linear mask
@@ -58,8 +61,21 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID)
     float riseR = TemperatureRise.SampleLevel(LinearClamp, uv + float2(duv.x, 0), 0);
     float riseU = TemperatureRise.SampleLevel(LinearClamp, uv - float2(0, duv.y), 0);
     float riseD = TemperatureRise.SampleLevel(LinearClamp, uv + float2(0, duv.y), 0);
+#if HEAT_PAIRWISE_INDEX_DIFFERENCE
+    // Exact reciprocal-difference identity, with two divisions rather than
+    // evaluating four refractive indices independently.
+    float tempL = Thermal.x + saturate(riseL) * Thermal.y;
+    float tempR = Thermal.x + saturate(riseR) * Thermal.y;
+    float tempU = Thermal.x + saturate(riseU) * Thermal.y;
+    float tempD = Thermal.x + saturate(riseD) * Thermal.y;
+    float refractivityScale = Thermal.z * Thermal.x;
+    float2 gradN = 0.5 * refractivityScale * float2(
+        (tempL - tempR) / max(tempL * tempR, 1.0),
+        (tempU - tempD) / max(tempU * tempD, 1.0));
+#else
     float2 gradN = 0.5 * float2(RefractiveIndex(riseR) - RefractiveIndex(riseL),
                                 RefractiveIndex(riseD) - RefractiveIndex(riseU));
+#endif
     gradN /= max(Thermal.w, 1e-8);
 
     float2 bgUv = saturate(uv + RefractionOffset(gradN, LayerDepths.x) * OutputSize.zw);

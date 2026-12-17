@@ -1,0 +1,172 @@
+{
+  "study": "thermal-exact-pairwise-refractive-index-gradient",
+  "resolution": [
+    960,
+    540
+  ],
+  "identity": "1/T_R - 1/T_L = (T_L - T_R)/(T_L*T_R), preserving exact ideal-gas index difference.",
+  "compileVariants": [
+    {
+      "name": "four_index_evaluations",
+      "HEAT_PRECOMPUTED_LAYER_FACTORS": 0,
+      "HEAT_PAIRWISE_INDEX_DIFFERENCE": 0
+    },
+    {
+      "name": "pairwise_exact",
+      "HEAT_PRECOMPUTED_LAYER_FACTORS": 0,
+      "HEAT_PAIRWISE_INDEX_DIFFERENCE": 1
+    },
+    {
+      "name": "precomputed_factors",
+      "HEAT_PRECOMPUTED_LAYER_FACTORS": 1,
+      "HEAT_PAIRWISE_INDEX_DIFFERENCE": 0
+    },
+    {
+      "name": "pairwise_plus_precomputed",
+      "HEAT_PRECOMPUTED_LAYER_FACTORS": 1,
+      "HEAT_PAIRWISE_INDEX_DIFFERENCE": 1
+    }
+  ],
+  "compileResults": [
+    {
+      "variant": "four_index_evaluations",
+      "target": "dxil",
+      "binaryBytes": 5780,
+      "returnCode": 0,
+      "dxilIrCounts": {
+        "fdivInstructions": 10,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "four_index_evaluations",
+      "target": "spirv",
+      "binaryBytes": 5856,
+      "returnCode": 0
+    },
+    {
+      "variant": "pairwise_exact",
+      "target": "dxil",
+      "binaryBytes": 5764,
+      "returnCode": 0,
+      "dxilIrCounts": {
+        "fdivInstructions": 8,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "pairwise_exact",
+      "target": "spirv",
+      "binaryBytes": 5820,
+      "returnCode": 0
+    },
+    {
+      "variant": "precomputed_factors",
+      "target": "dxil",
+      "binaryBytes": 5704,
+      "returnCode": 0,
+      "dxilIrCounts": {
+        "fdivInstructions": 8,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "precomputed_factors",
+      "target": "spirv",
+      "binaryBytes": 5588,
+      "returnCode": 0
+    },
+    {
+      "variant": "pairwise_plus_precomputed",
+      "target": "dxil",
+      "binaryBytes": 5688,
+      "returnCode": 0,
+      "dxilIrCounts": {
+        "fdivInstructions": 6,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "pairwise_plus_precomputed",
+      "target": "spirv",
+      "binaryBytes": 5552,
+      "returnCode": 0
+    }
+  ],
+  "cpuCases": [
+    {
+      "maximumRiseK": 20.0,
+      "displacementDifferencePx": {
+        "mean": 0.023666108027100563,
+        "p95": 0.047032956033945084,
+        "p99": 0.05731755122542381,
+        "max": 0.06553040444850922
+      },
+      "imageDifference": {
+        "changedPixels": 789,
+        "changedPercent": 0.15219907407407407,
+        "maeRgbCode": 0.0018852880658436213,
+        "rmseRgbCode": 0.07028198640596837,
+        "maxRgbDifference": 12
+      }
+    },
+    {
+      "maximumRiseK": 80.0,
+      "displacementDifferencePx": {
+        "mean": 0.025316182523965836,
+        "p95": 0.04570750892162323,
+        "p99": 0.05321444571018219,
+        "max": 0.06390910595655441
+      },
+      "imageDifference": {
+        "changedPixels": 1731,
+        "changedPercent": 0.33391203703703703,
+        "maeRgbCode": 0.0027031893004115224,
+        "rmseRgbCode": 0.07310711460426624,
+        "maxRgbDifference": 12
+      }
+    },
+    {
+      "maximumRiseK": 150.0,
+      "displacementDifferencePx": {
+        "mean": 0.025807790458202362,
+        "p95": 0.04604551941156387,
+        "p99": 0.053793590515851974,
+        "max": 0.06422285735607147
+      },
+      "imageDifference": {
+        "changedPixels": 1691,
+        "changedPercent": 0.326195987654321,
+        "maeRgbCode": 0.0027925668724279834,
+        "rmseRgbCode": 0.07418539089485357,
+        "maxRgbDifference": 11
+      }
+    },
+    {
+      "maximumRiseK": 240.0,
+      "displacementDifferencePx": {
+        "mean": 0.025548378005623817,
+        "p95": 0.04557562619447708,
+        "p99": 0.05283515155315399,
+        "max": 0.06393010169267654
+      },
+      "imageDifference": {
+        "changedPixels": 1965,
+        "changedPercent": 0.37905092592592593,
+        "maeRgbCode": 0.0028870884773662554,
+        "rmseRgbCode": 0.07596261534492578,
+        "maxRgbDifference": 14
+      }
+    }
+  ],
+  "limitations": [
+    "DXIL IR counts and binary sizes are not final ISA or GPU timing.",
+    "CPU float32 differences do not emulate shader execution precision exactly.",
+    "Pairwise identity can have different rounding and denominator conditioning; temperature is constrained positive here.",
+    "Synthetic plume and background only; no GPU dispatch."
+  ]
+}
