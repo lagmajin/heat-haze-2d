@@ -52,7 +52,7 @@ linear-light条件でON/OFFの出力画素差は0だった。これはヘッド�
 
 ## HLSL 第一候補
 
-フルスクリーン三角形のピクセルシェーダーで背景を1回サンプルする構成から始める。
+フルスクリーン三角形のピクセルシェーダーで背景を1回サンプルする構成から始める。参照実装を [`shaders/heat_haze.hlsl`](../shaders/heat_haze.hlsl) に追加し、同一ソースからDXILとVulkan SPIR-Vの頂点・ピクセルシェーダーをDXCでコンパイルした。コンパイラーは公式 `v1.10.2611` Linux x86_64 release。出力はworkspace内の無追跡 `.tools/` に置く。
 
 | リソース | 用途 | 推奨形式の初期案 |
 | --- | --- | --- |
@@ -61,6 +61,19 @@ linear-light条件でON/OFFの出力画素差は0だった。これはヘッド�
 | `t2` | 深度 | `R8_UNORM` |
 | `s0` | 背景補間 | linear + clamp sampler |
 | 定数 | 変位、時間、サイズ、強度 | `float4` / `uint4` 境界で16-byte整列 |
+
+実装では`t3`に熱源マスクの中央差分勾配（RG、mask value/pixel）を受け、`b0`に3つの`float4`レーンを配置する。`HEAT_HAZE_VULKAN`定義でVulkanのbindingとフルスクリーン三角形のY向きを切り替える。背景はsRGB SRVでサンプルし、出力をsRGB RTVにすることで補間時にlinearizeし、書き出し時にencodeする。熱源・深度は線形UNORM扱い。
+
+再現コマンド（repo rootから）：
+
+```sh
+dxc -T vs_6_0 -E VSMain -Fo vs.dxil shaders/heat_haze.hlsl
+dxc -T ps_6_0 -E PSMain -Fo ps.dxil shaders/heat_haze.hlsl
+dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -T vs_6_0 -E VSMain -Fo vs.spv shaders/heat_haze.hlsl
+dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -T ps_6_0 -E PSMain -Fo ps.spv shaders/heat_haze.hlsl
+```
+
+4コマンドはすべて成功した。これはDXIL/SPIR-V生成までの確認で、GPUでの描画、descriptor設定、sRGB RTVの見た目は未検証。Linux環境にはVulkan ICD/GPUがなく、D3D12も実行できない。CanvasとGPUの最終画像比較・timestamp計測はGPU実行環境を得てから行う。
 
 変位はUVではなくpixel単位で評価し、最後に出力サイズで割ってUVへ移す。境界サンプルはclampし、強度ゼロ時には元画像をそのまま返す。DXCで同じHLSLからDXILとSPIR-Vを作り、Vulkanのdescriptor binding、UVのY向き、最終スワップチェーン画像まで比較する。D3D12とVulkanの差は画像のMAEと最大差で記録する。
 
@@ -72,4 +85,4 @@ CUDA は、NVIDIA GPUのみでよいオフライン画像・動画生成、ま�
 
 ## 作業環境の制約
 
-現在のLinux Cloud環境には `dxc`、`glslangValidator`、Vulkan ICDが見つかっていないため、HLSLはまだコンパイル・GPU実行していない。CPU Canvasの比較結果をGPU性能へ外挿せず、コンパイラーとGPUが使える環境を用意してから実測する。
+現在のLinux Cloud環境ではDXCをworkspace内に展開してコンパイルできるが、Vulkan ICD/GPUは見つからない。HLSLの構文・DXIL/SPIR-V生成は確認済みで、実GPU描画は未実行。CPU Canvasの比較結果をGPU性能へ外挿せず、GPUが使える環境を用意してから実測する。
