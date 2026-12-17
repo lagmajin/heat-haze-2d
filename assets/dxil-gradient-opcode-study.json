@@ -1,0 +1,93 @@
+{
+  "study": "dxil-gradient-opcode-callsite-comparison",
+  "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+  "variants": [
+    {
+      "gradientMode": "precomputed_gradient_texture",
+      "shader": "heat_haze_tile_cull",
+      "dxilBytes": 5088,
+      "dxilSha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123",
+      "staticDxilCallsites": {
+        "atomicBinOp": 1,
+        "barrier": 2,
+        "bufferStore": 1,
+        "cbufferLoadLegacy": 1,
+        "createHandle": 5,
+        "flattenedThreadIdInGroup": 1,
+        "groupId": 2,
+        "textureLoad": 2,
+        "threadId": 2
+      },
+      "dxilValidator": "passed",
+      "compileCommand": "dxc -T cs_6_0 -E CSMain -O3 -D HEAT_HAZE_DERIVE_GRADIENT=0 -Fo <binary.dxil> -Fc <assembly.ll> shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "gradientMode": "precomputed_gradient_texture",
+      "shader": "heat_haze_tile_composite",
+      "dxilBytes": 6796,
+      "dxilSha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+      "staticDxilCallsites": {
+        "binary": 9,
+        "bufferLoad": 1,
+        "cbufferLoadLegacy": 3,
+        "createHandle": 8,
+        "dot2": 1,
+        "groupId": 1,
+        "sampleLevel": 1,
+        "textureLoad": 3,
+        "textureStore": 1,
+        "threadIdInGroup": 2,
+        "unary": 18
+      },
+      "dxilValidator": "passed",
+      "compileCommand": "dxc -T cs_6_0 -E CSMain -O3 -D HEAT_HAZE_DERIVE_GRADIENT=0 -Fo <binary.dxil> -Fc <assembly.ll> shaders/heat_haze_tile_composite.hlsl"
+    },
+    {
+      "gradientMode": "derived_from_R8",
+      "shader": "heat_haze_tile_cull",
+      "dxilBytes": 5040,
+      "dxilSha256": "d6f143a6972a690ad2eff1f8671ac254c82d426865c62435d97bcc791015ed13",
+      "staticDxilCallsites": {
+        "atomicBinOp": 1,
+        "barrier": 2,
+        "binary": 2,
+        "bufferStore": 1,
+        "cbufferLoadLegacy": 1,
+        "createHandle": 4,
+        "flattenedThreadIdInGroup": 1,
+        "groupId": 2,
+        "textureLoad": 5,
+        "threadId": 2
+      },
+      "dxilValidator": "passed",
+      "compileCommand": "dxc -T cs_6_0 -E CSMain -O3 -D HEAT_HAZE_DERIVE_GRADIENT=1 -Fo <binary.dxil> -Fc <assembly.ll> shaders/heat_haze_tile_cull.hlsl"
+    },
+    {
+      "gradientMode": "derived_from_R8",
+      "shader": "heat_haze_tile_composite",
+      "dxilBytes": 6736,
+      "dxilSha256": "3adfb4611996679fecdc418262d95ad623f22ff7abcb529f2543d0dd2b8ce7a0",
+      "staticDxilCallsites": {
+        "binary": 11,
+        "bufferLoad": 1,
+        "cbufferLoadLegacy": 3,
+        "createHandle": 7,
+        "dot2": 1,
+        "groupId": 1,
+        "sampleLevel": 1,
+        "textureLoad": 6,
+        "textureStore": 1,
+        "threadIdInGroup": 2,
+        "unary": 18
+      },
+      "dxilValidator": "passed",
+      "compileCommand": "dxc -T cs_6_0 -E CSMain -O3 -D HEAT_HAZE_DERIVE_GRADIENT=1 -Fo <binary.dxil> -Fc <assembly.ll> shaders/heat_haze_tile_composite.hlsl"
+    }
+  ],
+  "interpretation": "Counts are static DXIL callsites in optimized compiler assembly, not dynamic executions or timing.",
+  "limits": [
+    "Branches, thread masks, bounds conditions, and group divergence determine runtime execution and are not represented by static callsite counts.",
+    "Texture-cache hits, bandwidth, instruction latency, occupancy, and register allocation are not measured.",
+    "DXIL is compiler output; hardware lowering differs by GPU and driver."
+  ]
+}

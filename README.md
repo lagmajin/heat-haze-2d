@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+DXIL最適化後のdirect-gradient callsiteを数え、cull/compositeのtexture Loadが2→5/3→6になることを確認しました。[DXIL JSON](assets/dxil-gradient-opcode-study.json)、[再生成スクリプト](experiments/dxil_gradient_opcode_study.py)。静的命令列でありGPU時間ではありません。
+
 gradient fieldの生成、cull、compositeを通した再利用回数別payloadモデルを追加しました。[全条件JSON](assets/gradient-storage-amortization-study.json)、[比較図](assets/gradient-storage-amortization-study.png)、[再生成コード](experiments/gradient_storage_amortization_study.py)。論理payload式で、GPU実測ではありません。
 
 熱源gradientのRG32F/RG16F/RG8_SNORM/隣接maskからの直接計算を6 mask・2強度で比較しました。[誤差図](assets/gradient-storage-quality-study.png)、[レンダー比較](assets/gradient-storage-render-comparison.png)、[JSON](assets/gradient-storage-quality-study.json)、[HLSL compile validation](assets/gradient-storage-shader-validation.json)、[再生成コード](experiments/gradient_storage_quality_study.py)。
