@@ -1,5 +1,6 @@
 // Consumer pass for heat_haze_tile_cull.hlsl.
 // Each active tile dispatches one HEAT_TILE_EDGE × HEAT_TILE_EDGE group.
+// Use the same HEAT_TILE_EDGE and output dimensions as the cull shader.
 // Initialize OutputColor from the unmodified background before this pass.
 
 #ifndef HEAT_TILE_EDGE

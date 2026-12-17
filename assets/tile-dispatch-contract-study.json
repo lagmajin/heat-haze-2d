@@ -1,0 +1,329 @@
+{
+  "study": "tile-dispatch-contract-study",
+  "testedEdges": [
+    8,
+    16,
+    32
+  ],
+  "sameEdgeCases": 49923,
+  "dimensions": "Every integer width and height from 1 through 129 inclusive; five support points including all four corners and center.",
+  "sameEdgeResult": "All support points were covered when dispatch uses ceil-divided grid and list capacity is gridX*gridY.",
+  "maxListCapacityFormula": "ceil(width / edge) * ceil(height / edge); this is a safe upper bound for active entries.",
+  "mismatchedEdgeCasesTested": 18,
+  "mismatchedEdgeFailures": [
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 8,
+      "compositeEdge": 16,
+      "activeTile": [
+        2,
+        2
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "capacity": 9,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 8,
+      "compositeEdge": 16,
+      "activeTile": [
+        4,
+        6
+      ],
+      "grid": [
+        5,
+        7
+      ],
+      "capacity": 35,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 8,
+      "compositeEdge": 16,
+      "activeTile": [
+        7,
+        8
+      ],
+      "grid": [
+        8,
+        9
+      ],
+      "capacity": 72,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 8,
+      "compositeEdge": 32,
+      "activeTile": [
+        2,
+        2
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "capacity": 9,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 8,
+      "compositeEdge": 32,
+      "activeTile": [
+        4,
+        6
+      ],
+      "grid": [
+        5,
+        7
+      ],
+      "capacity": 35,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 8,
+      "compositeEdge": 32,
+      "activeTile": [
+        7,
+        8
+      ],
+      "grid": [
+        8,
+        9
+      ],
+      "capacity": 72,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 16,
+      "compositeEdge": 8,
+      "activeTile": [
+        1,
+        1
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "capacity": 4,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 16,
+      "compositeEdge": 8,
+      "activeTile": [
+        2,
+        3
+      ],
+      "grid": [
+        3,
+        4
+      ],
+      "capacity": 12,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 16,
+      "compositeEdge": 8,
+      "activeTile": [
+        3,
+        4
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "capacity": 20,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 16,
+      "compositeEdge": 32,
+      "activeTile": [
+        1,
+        1
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "capacity": 4,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 16,
+      "compositeEdge": 32,
+      "activeTile": [
+        2,
+        3
+      ],
+      "grid": [
+        3,
+        4
+      ],
+      "capacity": 12,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 16,
+      "compositeEdge": 32,
+      "activeTile": [
+        3,
+        4
+      ],
+      "grid": [
+        4,
+        5
+      ],
+      "capacity": 20,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 32,
+      "compositeEdge": 8,
+      "activeTile": [
+        0,
+        0
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "capacity": 1,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 32,
+      "compositeEdge": 8,
+      "activeTile": [
+        1,
+        1
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "capacity": 4,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 32,
+      "compositeEdge": 8,
+      "activeTile": [
+        1,
+        2
+      ],
+      "grid": [
+        2,
+        3
+      ],
+      "capacity": 6,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 17,
+      "height": 17,
+      "cullEdge": 32,
+      "compositeEdge": 16,
+      "activeTile": [
+        0,
+        0
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "capacity": 1,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 33,
+      "height": 49,
+      "cullEdge": 32,
+      "compositeEdge": 16,
+      "activeTile": [
+        1,
+        1
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "capacity": 4,
+      "overflow": false,
+      "supportMissed": true
+    },
+    {
+      "width": 63,
+      "height": 70,
+      "cullEdge": 32,
+      "compositeEdge": 16,
+      "activeTile": [
+        1,
+        2
+      ],
+      "grid": [
+        2,
+        3
+      ],
+      "capacity": 6,
+      "overflow": false,
+      "supportMissed": true
+    }
+  ],
+  "failureCount": 0,
+  "failures": [],
+  "limits": [
+    "CPU geometry contract model; does not execute HLSL, atomics, indirect dispatch, or resource barriers.",
+    "The API must initialize the indirect argument counter and provide a list buffer at least gridX*gridY uint2 entries, unless writes are explicitly bounds-checked.",
+    "Cull and composite must share HEAT_TILE_EDGE and identical output dimensions; changed dimensions require rebuilding the list.",
+    "Actual GPU validation is still required for UAV atomic ordering, barriers, descriptor/layout configuration, and shader bounds."
+  ]
+}

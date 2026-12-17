@@ -1,6 +1,8 @@
 // Optional active-tile compaction prepass for sparse heat-haze masks.
 // Dispatch one HEAT_TILE_EDGE × HEAT_TILE_EDGE group per output tile.
+// Dispatch ceil(OutputSize / HEAT_TILE_EDGE) groups in X/Y.
 // Initialize the 12-byte DispatchArguments buffer to {0, 1, 1}; x is atomically incremented here.
+// ActiveTileList must hold at least ceil(width/edge) * ceil(height/edge) uint2 entries.
 // The resulting list can drive an indirect tiled composite/field pass, but the
 // list-build and indirect-dispatch cost must be measured on target hardware.
 

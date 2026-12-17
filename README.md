@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+tile dispatchの端数寸法、list容量、異なるtile edgeによる取りこぼしをCPUで49,923条件検証しました。[契約JSON](assets/tile-dispatch-contract-study.json)、[再生成コード](experiments/tile_dispatch_contract_study.py)。
+
 8/16/32px tile edgeを6種類maskの名目payload式へ反映しました。[reuse回数×形状×寸法のJSON](assets/tile-edge-payload-sweep.json)、[比較図](assets/tile-edge-payload-sweep.png)、[再生成スクリプト](experiments/tile_edge_payload_sweep.py)。GPU時間の計測ではありません。
 
 HLSL cull/composite shaderを8/16/32px tile edgeでDXIL・SPIR-V生成し、12 variantのサイズと制約を記録しました。[全hash・サイズJSON](assets/tile-edge-shader-variants.json)と[再現条件](docs/production-rendering.md)。実機速度ではありません。
