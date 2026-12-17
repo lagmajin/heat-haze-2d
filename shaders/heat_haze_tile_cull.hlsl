@@ -12,6 +12,9 @@
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
+#ifndef HEAT_HAZE_GRADIENT_UNORM_BIASED
+#define HEAT_HAZE_GRADIENT_UNORM_BIASED 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -60,6 +63,8 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
         float up = dispatchId.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
         float down = dispatchId.y + 1 < OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
         float2 gradient = float2((right - left) * 0.5, (down - up) * 0.5);
+#elif HEAT_HAZE_GRADIENT_UNORM_BIASED
+        float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0)) - (128.0 / 255.0);
 #else
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
 #endif

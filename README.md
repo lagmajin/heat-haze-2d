@@ -44,6 +44,8 @@ DXIL最適化後のdirect-gradient callsiteを数え、cull/compositeのtexture 
 
 gradient fieldの生成、cull、compositeを通した再利用回数別payloadモデルを追加しました。[全条件JSON](assets/gradient-storage-amortization-study.json)、[比較図](assets/gradient-storage-amortization-study.png)、[再生成コード](experiments/gradient_storage_amortization_study.py)。論理payload式で、GPU実測ではありません。
 
+8bit勾配のゼロ中心RG8_UNORM符号化を追加比較し、SNORMおよびRG16Fと画質差を確認しました。HLSL decode variantもDXIL/SPIR-V検証済みです。結果は[gradient比較JSON](assets/gradient-storage-quality-study.json)と[compile記録](assets/gradient-storage-shader-validation.json)。
+
 熱源gradientのRG32F/RG16F/RG8_SNORM/隣接maskからの直接計算を6 mask・2強度で比較しました。[誤差図](assets/gradient-storage-quality-study.png)、[レンダー比較](assets/gradient-storage-render-comparison.png)、[JSON](assets/gradient-storage-quality-study.json)、[HLSL compile validation](assets/gradient-storage-shader-validation.json)、[再生成コード](experiments/gradient_storage_quality_study.py)。
 
 元画像・noise-only・contour-lens-only・50:50合成とdepth weight比較の注釈付き[レンダーシート](assets/heat-haze-component-render-sheet.png)を追加しました。[数値JSON](assets/heat-haze-component-render-sheet.json)、[再生成コード](experiments/heat_haze_component_render_sheet.py)。

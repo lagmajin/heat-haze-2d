@@ -307,3 +307,11 @@ gradient fieldを毎mask更新時に作る費用、cull full-screen scan、compo
 DXC 1.10.2611 `-O3` assembly callsite count for precomputed→direct gradient was cull `TextureLoad` 2→5 and composite 3→6. Composite includes the depth-map `TextureLoad`, so the relative increase is the four-neighbor mask method replacing one gradient read. `SampleLevel` and `TextureStore` remained 1 each; cull `AtomicBinOp` remained 1, with two group barriers in both paths. DXIL sizes were cull 5,088→5,040 B and composite 6,796→6,736 B; smaller binary size does not mean fewer runtime texture operations. Exact operation counts, hashes, and commands are in [`assets/dxil-gradient-opcode-study.json`](../assets/dxil-gradient-opcode-study.json); reproduce with [`experiments/dxil_gradient_opcode_study.py`](../experiments/dxil_gradient_opcode_study.py).
 
 These are static compiler callsites: they do not represent executed operations per pixel, because the branch structure, thread bounds, and masks gate execution. The count suggests direct mode trades an 8-byte gradient fetch for four neighboring 1-byte mask fetches, but may raise texture issue count and address arithmetic. Cache, dynamic branch behavior, GPU lowering, timing, and occupancy remain unknown; compare timestamps and counters on target hardware.
+
+### RG8_UNORM gradientをゼロ中心で量子化する
+
+前項のRG8_SNORMはgradient [-1,1]全域へ8bitを割り当てるため、実値域[-0.5,0.5]には粗い。UNORMに単純に0.5を足して保存しdecodeで0.5を引く案は、code 128が0.00196へ戻ってゼロバイアスを生じ、画像MAEを最大0.631 codeまで悪化させた。これを負の結果として含め、`q=clamp(round(g*255)+128,0,255)`、`gDecoded=(q-128)/255`とし、code 128を厳密なゼロにする方式を比較した。
+
+6 mask×2強度の36条件で、ゼロ中心RG8_UNORMはSNORMより改善したが、全条件で変位誤差最大0.797px、画像最大MAE 0.02744 code、画素変化率最大1.832%、最大差94/255。road/18pxでは平均変位誤差0.337px、p95=0.737px。RG16Fは最大変位誤差0.0024px、画像最大差1 codeなので、4 B/pixelのRG16Fが現在の精度候補として安全。結果JSON/比較PNGは既存 [`gradient-storage-quality-study.json`](../assets/gradient-storage-quality-study.json) と [`gradient-storage-quality-study.png`](../assets/gradient-storage-quality-study.png)。
+
+HLSLには`HEAT_HAZE_GRADIENT_UNORM_BIASED=1`でdecodeするcull/composite variantを追加し、DXIL/SPIR-V生成・DXIL validationを確認した。記録は [`assets/gradient-storage-shader-validation.json`](../assets/gradient-storage-shader-validation.json)。入力SRVはR8G8_UNORMで、decodeは`sample - 128/255`。端点表現はわずかに非対称。GPU format support、実画像出力、runtimeは未測定で、RG8_UNORMの実機採用は保留する。

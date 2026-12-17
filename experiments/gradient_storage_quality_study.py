@@ -14,7 +14,7 @@ import noise_resolution_quality_sweep as render
 ROOT=Path(__file__).resolve().parents[1]
 STRENGTHS=(8.0,18.0); SCALE,TIME=28.0,1.2
 DEPTH_WEIGHT,LENS_MIX=.65,.5
-VARIANTS=('rg32f_reference','rg16f','rg8_snorm','derive_from_r8_mask')
+VARIANTS=('rg32f_reference','rg16f','rg8_snorm','rg8_unorm_half_bias','rg8_unorm_zero_centered','derive_from_r8_mask')
 
 
 def gradient(mask):
@@ -44,6 +44,8 @@ def main():
         support=(heat>0)|(gx!=0)|(gy!=0)
         packed16=reference_grad.astype(np.float16).astype(np.float32)
         packed8=(np.rint(np.clip(reference_grad,-1,1)*127).astype(np.int8).astype(np.float32)/127)
+        packed8_half_bias=(np.rint(np.clip(reference_grad+0.5,0,1)*255).astype(np.uint8).astype(np.float32)/255-0.5)
+        packed8_bias=(np.clip(np.rint(reference_grad*255).astype(np.int16)+128,0,255).astype(np.uint8).astype(np.float32)-128)/255
         for strength in STRENGTHS:
             ref_dx,ref_dy=roi.displacements(heat,depth_scale,gx,gy,strength,SCALE,TIME)
             ref_image=render.image_sample_linear(bg,ref_dx,ref_dy)
@@ -51,6 +53,8 @@ def main():
                 if variant=='rg32f_reference': vx,vy=gx,gy
                 elif variant=='rg16f': vx,vy=packed16[...,0],packed16[...,1]
                 elif variant=='rg8_snorm': vx,vy=packed8[...,0],packed8[...,1]
+                elif variant=='rg8_unorm_half_bias': vx,vy=packed8_half_bias[...,0],packed8_half_bias[...,1]
+                elif variant=='rg8_unorm_zero_centered': vx,vy=packed8_bias[...,0],packed8_bias[...,1]
                 else:
                     # This is mathematically identical to precomputed central differences;
                     # it represents four neighboring R8 mask loads in the composite.
@@ -59,7 +63,7 @@ def main():
                 image=render.image_sample_linear(bg,dx,dy)
                 motion_error=np.hypot(dx-ref_dx,dy-ref_dy)[support]
                 rows.append({'maskName':name,'strengthPixels':strength,'variant':variant,
-                    'supportPixels':int(support.sum()),'gradientBytesPerPixel':{'rg32f_reference':8,'rg16f':4,'rg8_snorm':2,'derive_from_r8_mask':0}[variant],
+                    'supportPixels':int(support.sum()),'gradientBytesPerPixel':{'rg32f_reference':8,'rg16f':4,'rg8_snorm':2,'rg8_unorm_half_bias':2,'rg8_unorm_zero_centered':2,'derive_from_r8_mask':0}[variant],
                     'additionalR8NeighborLoadsPerCompositePixel':4 if variant=='derive_from_r8_mask' else 0,
                     'displacementErrorPx':{'mean':float(motion_error.mean()),'p95':float(np.percentile(motion_error,95)),
                         'p99':float(np.percentile(motion_error,99)),'max':float(motion_error.max())},
@@ -73,7 +77,9 @@ def main():
         'variants':[
             {'name':'rg32f_reference','gradientStorageBpp':8,'description':'Two float32 gradient channels.'},
             {'name':'rg16f','gradientStorageBpp':4,'description':'Two float16 gradient channels, cast back to float32 for CPU model.'},
-            {'name':'rg8_snorm','gradientStorageBpp':2,'description':'Two signed normalized 8-bit channels, quantized to [-127,127].'},
+            {'name':'rg8_snorm','gradientStorageBpp':2,'description':'Two signed normalized 8-bit channels, quantized to [-127,127] over [-1,1].'},
+            {'name':'rg8_unorm_half_bias','gradientStorageBpp':2,'description':'Naive UNORM8 encode g+0.5/decode q-0.5; code128 yields a nonzero residual and biases zero gradients.'},
+            {'name':'rg8_unorm_zero_centered','gradientStorageBpp':2,'description':'Two UNORM8 channels encode round(gradient*255)+128; decode subtracts exact neutral code 128 and divides by 255. This preserves zero exactly; the representable range is slightly asymmetric.'},
             {'name':'derive_from_r8_mask','gradientStorageBpp':0,'description':'Recompute exact central difference from four neighboring R8 mask texels; adds four neighbor reads where composite evaluates gradient.'}],
         'results':rows,
         'limits':['CPU float32 model; no GPU format support, sampler precision, memory bandwidth, or timing measured.',
@@ -90,10 +96,10 @@ def main():
         ax.set_title(f'Final image MAE vs RG32F · strength {strength:g}px'); ax.set_ylabel('RGB code value'); ax.tick_params(axis='x',rotation=35); ax.grid(True,alpha=.25); ax.legend(fontsize=7)
     selected=[r for r in rows if r['strengthPixels']==18 and r['maskName']=='road']
     axes[0,1].bar([r['variant'] for r in selected],[r['imageDifferenceVsRg32f']['changedPixelPercent'] for r in selected]); axes[0,1].set_title('Road · 18px changed pixels'); axes[0,1].tick_params(axis='x',rotation=30)
-    axes[1,1].bar(['RG32F','RG16F','RG8 SNORM','derive R8'],[8,4,2,0],color=['#476b8e','#5d9c78','#d4a64a','#a55a56']); axes[1,1].set_title('Gradient texture storage B/pixel'); axes[1,1].set_ylabel('bytes / pixel')
+    axes[1,1].bar(['RG32F','RG16F','RG8 SNORM','UNORM half','UNORM zero','derive R8'],[8,4,2,2,2,0],color=['#476b8e','#5d9c78','#d4a64a','#b57db5','#7b64aa','#a55a56']); axes[1,1].set_title('Gradient texture storage B/pixel'); axes[1,1].set_ylabel('bytes / pixel')
     fig.savefig(ROOT/'assets/gradient-storage-quality-study.png',dpi=150)
     # Render reference + compact variant comparison for road and thin-wave masks.
-    fig,axes=plt.subplots(2,5,figsize=(16,6),constrained_layout=True)
+    fig,axes=plt.subplots(2,6,figsize=(19,6),constrained_layout=True)
     for i,name in enumerate(('road','thin_waves')):
         for j,variant in enumerate(VARIANTS):
             ref,image=image_cases[(name,variant)]

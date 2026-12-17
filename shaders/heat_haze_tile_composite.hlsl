@@ -9,6 +9,9 @@
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
+#ifndef HEAT_HAZE_GRADIENT_UNORM_BIASED
+#define HEAT_HAZE_GRADIENT_UNORM_BIASED 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -75,6 +78,8 @@ float2 LoadHeatGradient(uint2 pixelIndex, float heat)
     float up = pixelIndex.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
     float down = pixelIndex.y + 1 < (uint)OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
     return float2((right - left) * 0.5, (down - up) * 0.5);
+#elif HEAT_HAZE_GRADIENT_UNORM_BIASED
+    return HeatGradient.Load(int3(pixelIndex, 0)) - (128.0 / 255.0);
 #else
     return HeatGradient.Load(int3(pixelIndex, 0));
 #endif

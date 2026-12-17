@@ -35,7 +35,17 @@
     {
       "name": "rg8_snorm",
       "gradientStorageBpp": 2,
-      "description": "Two signed normalized 8-bit channels, quantized to [-127,127]."
+      "description": "Two signed normalized 8-bit channels, quantized to [-127,127] over [-1,1]."
+    },
+    {
+      "name": "rg8_unorm_half_bias",
+      "gradientStorageBpp": 2,
+      "description": "Naive UNORM8 encode g+0.5/decode q-0.5; code128 yields a nonzero residual and biases zero gradients."
+    },
+    {
+      "name": "rg8_unorm_zero_centered",
+      "gradientStorageBpp": 2,
+      "description": "Two UNORM8 channels encode round(gradient*255)+128; decode subtracts exact neutral code 128 and divides by 255. This preserves zero exactly; the representable range is slightly asymmetric."
     },
     {
       "name": "derive_from_r8_mask",
@@ -105,6 +115,48 @@
         "maeRgbCode": 0.016639017489711933,
         "rmseRgbCode": 0.5228959159229386,
         "maxRgbDifference": 99
+      }
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32673,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.23730145394802094,
+        "p95": 0.38654589653015137,
+        "p99": 0.3959544897079468,
+        "max": 0.3986417055130005
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 31411,
+        "changedPixelPercent": 6.059220679012346,
+        "maeRgbCode": 0.2676684670781893,
+        "rmseRgbCode": 2.4850802228483024,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32673,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.1497277021408081,
+        "p95": 0.32742738723754883,
+        "p99": 0.34825223684310913,
+        "max": 0.35429826378822327
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 4030,
+        "changedPixelPercent": 0.7773919753086419,
+        "maeRgbCode": 0.011119470164609053,
+        "rmseRgbCode": 0.41249376476145455,
+        "maxRgbDifference": 48
       }
     },
     {
@@ -194,6 +246,48 @@
     {
       "maskName": "road",
       "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32673,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.5339282751083374,
+        "p95": 0.8697282671928406,
+        "p99": 0.8908976316452026,
+        "max": 0.8969440460205078
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 140775,
+        "changedPixelPercent": 27.155671296296298,
+        "maeRgbCode": 0.6252713477366255,
+        "rmseRgbCode": 4.708326368398651,
+        "maxRgbDifference": 135
+      }
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32673,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.33688730001449585,
+        "p95": 0.7367115616798401,
+        "p99": 0.7835675477981567,
+        "max": 0.7971711158752441
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 9496,
+        "changedPixelPercent": 1.8317901234567902,
+        "maeRgbCode": 0.02744405864197531,
+        "rmseRgbCode": 0.8204062936286596,
+        "maxRgbDifference": 94
+      }
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 18.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 32673,
       "gradientBytesPerPixel": 0,
@@ -273,6 +367,48 @@
         "maeRgbCode": 0.0,
         "rmseRgbCode": 0.0,
         "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32589,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.26506516337394714,
+        "p95": 0.32272979617118835,
+        "p99": 0.33079132437705994,
+        "max": 0.3348219692707062
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 32473,
+        "changedPixelPercent": 6.264081790123457,
+        "maeRgbCode": 0.27229552469135804,
+        "rmseRgbCode": 2.5026390391931925,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32589,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0001145594214904122,
+        "p95": 0.0,
+        "p99": 3.3717478231665154e-07,
+        "max": 0.015686582773923874
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 4,
+        "changedPixelPercent": 0.000771604938271605,
+        "maeRgbCode": 4.501028806584362e-06,
+        "rmseRgbCode": 0.0024056261216234406,
+        "maxRgbDifference": 2
       }
     },
     {
@@ -362,6 +498,48 @@
     {
       "maskName": "single_disk",
       "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32589,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.5963966846466064,
+        "p95": 0.7261420488357544,
+        "p99": 0.7442806363105774,
+        "max": 0.7533495426177979
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 144509,
+        "changedPixelPercent": 27.87596450617284,
+        "maeRgbCode": 0.631235853909465,
+        "rmseRgbCode": 4.709141195851865,
+        "maxRgbDifference": 127
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32589,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0002577577834017575,
+        "p95": 0.0,
+        "p99": 6.743495646333031e-07,
+        "max": 0.035295188426971436
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 9,
+        "changedPixelPercent": 0.001736111111111111,
+        "maeRgbCode": 9.645061728395062e-06,
+        "rmseRgbCode": 0.003105649968749708,
+        "maxRgbDifference": 1
+      }
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 18.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 32589,
       "gradientBytesPerPixel": 0,
@@ -441,6 +619,48 @@
         "maeRgbCode": 0.0,
         "rmseRgbCode": 0.0,
         "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32516,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.2455609142780304,
+        "p95": 0.31869903206825256,
+        "p99": 0.3254168629646301,
+        "max": 0.3281041383743286
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 31477,
+        "changedPixelPercent": 6.071952160493828,
+        "maeRgbCode": 0.26424961419753085,
+        "rmseRgbCode": 2.4213238703195867,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32516,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.00022770412033423781,
+        "p95": 0.0,
+        "p99": 0.015686245635151863,
+        "max": 0.015686582773923874
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 4,
+        "changedPixelPercent": 0.000771604938271605,
+        "maeRgbCode": 6.430041152263374e-06,
+        "rmseRgbCode": 0.003207501495497921,
+        "maxRgbDifference": 3
       }
     },
     {
@@ -530,6 +750,48 @@
     {
       "maskName": "four_islands",
       "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 32516,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.5525120496749878,
+        "p95": 0.7170726656913757,
+        "p99": 0.7321876287460327,
+        "max": 0.7382343411445618
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 145731,
+        "changedPixelPercent": 28.111689814814817,
+        "maeRgbCode": 0.6226311728395062,
+        "rmseRgbCode": 4.586970638658776,
+        "maxRgbDifference": 127
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 32516,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0005123324226588011,
+        "p95": 0.0,
+        "p99": 0.03529383987188339,
+        "max": 0.035294853150844574
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 11,
+        "changedPixelPercent": 0.0021219135802469135,
+        "maeRgbCode": 1.993312757201646e-05,
+        "rmseRgbCode": 0.009107553505975,
+        "maxRgbDifference": 9
+      }
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 18.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 32516,
       "gradientBytesPerPixel": 0,
@@ -609,6 +871,48 @@
         "maeRgbCode": 0.0,
         "rmseRgbCode": 0.0,
         "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 33680,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.23820552229881287,
+        "p95": 0.33280646800994873,
+        "p99": 0.3381808400154114,
+        "max": 0.34086811542510986
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 31108,
+        "changedPixelPercent": 6.000771604938271,
+        "maeRgbCode": 0.26963670267489714,
+        "rmseRgbCode": 2.5026306889404073,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 33680,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0004322158929426223,
+        "p95": 0.0,
+        "p99": 0.015686413273215294,
+        "max": 0.015686750411987305
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 23,
+        "changedPixelPercent": 0.004436728395061728,
+        "maeRgbCode": 3.022119341563786e-05,
+        "rmseRgbCode": 0.006054026310473157,
+        "maxRgbDifference": 2
       }
     },
     {
@@ -698,6 +1002,48 @@
     {
       "maskName": "clustered_islands",
       "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 33680,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.5359624624252319,
+        "p95": 0.7488144040107727,
+        "p99": 0.7609066963195801,
+        "max": 0.7669534683227539
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 143289,
+        "changedPixelPercent": 27.640625000000004,
+        "maeRgbCode": 0.6256886574074074,
+        "rmseRgbCode": 4.705922918997646,
+        "maxRgbDifference": 127
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 33680,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0009724819683469832,
+        "p95": 0.0,
+        "p99": 0.035294175148010254,
+        "max": 0.035295527428388596
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 34,
+        "changedPixelPercent": 0.006558641975308642,
+        "maeRgbCode": 3.986625514403292e-05,
+        "rmseRgbCode": 0.0072612903432213525,
+        "maxRgbDifference": 3
+      }
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 18.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 33680,
       "gradientBytesPerPixel": 0,
@@ -777,6 +1123,48 @@
         "maeRgbCode": 0.0,
         "rmseRgbCode": 0.0,
         "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 34556,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.14948782324790955,
+        "p95": 0.33280664682388306,
+        "p99": 0.34153982996940613,
+        "max": 0.3435552418231964
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 29732,
+        "changedPixelPercent": 5.735339506172839,
+        "maeRgbCode": 0.26538451646090533,
+        "rmseRgbCode": 2.491409107626402,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 34556,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0006645758985541761,
+        "p95": 3.3717478231665154e-07,
+        "p99": 0.015686413273215294,
+        "max": 0.015686750411987305
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 23,
+        "changedPixelPercent": 0.004436728395061728,
+        "maeRgbCode": 3.6651234567901234e-05,
+        "rmseRgbCode": 0.006851226197661455,
+        "maxRgbDifference": 2
       }
     },
     {
@@ -866,6 +1254,48 @@
     {
       "maskName": "thin_waves",
       "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 34556,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.3363476097583771,
+        "p95": 0.74881511926651,
+        "p99": 0.7684648036956787,
+        "max": 0.7729992866516113
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 142008,
+        "changedPixelPercent": 27.393518518518515,
+        "maeRgbCode": 0.6180214763374485,
+        "rmseRgbCode": 4.678925903241543,
+        "maxRgbDifference": 127
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 34556,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0014952898491173983,
+        "p95": 6.743495646333031e-07,
+        "p99": 0.03529417887330055,
+        "max": 0.035295527428388596
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 45,
+        "changedPixelPercent": 0.008680555555555556,
+        "maeRgbCode": 9.323559670781894e-05,
+        "rmseRgbCode": 0.013537214367790228,
+        "maxRgbDifference": 4
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 18.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 34556,
       "gradientBytesPerPixel": 0,
@@ -950,6 +1380,48 @@
     {
       "maskName": "dispersed_dots",
       "strengthPixels": 8.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 43412,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.1355322152376175,
+        "p95": 0.35900625586509705,
+        "p99": 0.38990840315818787,
+        "max": 0.3925955593585968
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 29280,
+        "changedPixelPercent": 5.648148148148148,
+        "maeRgbCode": 0.2578440072016461,
+        "rmseRgbCode": 2.404656325170204,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 8.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 43412,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.0016361490124836564,
+        "p95": 0.015686245635151863,
+        "p99": 0.015686413273215294,
+        "max": 0.015686750411987305
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 121,
+        "changedPixelPercent": 0.02334104938271605,
+        "maeRgbCode": 0.00019097222222222223,
+        "rmseRgbCode": 0.017586499919650535,
+        "maxRgbDifference": 4
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 8.0,
       "variant": "derive_from_r8_mask",
       "supportPixels": 43412,
       "gradientBytesPerPixel": 0,
@@ -1029,6 +1501,48 @@
         "maeRgbCode": 0.0,
         "rmseRgbCode": 0.0,
         "maxRgbDifference": 0
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_half_bias",
+      "supportPixels": 43412,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.30494749546051025,
+        "p95": 0.8077641725540161,
+        "p99": 0.8772938847541809,
+        "max": 0.883340060710907
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 139298,
+        "changedPixelPercent": 26.870756172839506,
+        "maeRgbCode": 0.6043614969135802,
+        "rmseRgbCode": 4.539041389273631,
+        "maxRgbDifference": 127
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "variant": "rg8_unorm_zero_centered",
+      "supportPixels": 43412,
+      "gradientBytesPerPixel": 2,
+      "additionalR8NeighborLoadsPerCompositePixel": 0,
+      "displacementErrorPx": {
+        "mean": 0.003681322792544961,
+        "p95": 0.03529400750994682,
+        "p99": 0.035294514149427414,
+        "max": 0.035295527428388596
+      },
+      "imageDifferenceVsRg32f": {
+        "changedPixels": 151,
+        "changedPixelPercent": 0.029128086419753084,
+        "maeRgbCode": 0.0002436985596707819,
+        "rmseRgbCode": 0.021798624753691764,
+        "maxRgbDifference": 5
       }
     },
     {
