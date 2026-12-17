@@ -1,0 +1,242 @@
+{
+  "study": "depth-weight-heat-haze-render-sweep",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "weights": [
+    0.0,
+    0.35,
+    0.65,
+    1.0
+  ],
+  "inputs": {
+    "background": "assets/sample-road-background.png",
+    "heatMask": "assets/sample-road-heat-mask.png",
+    "depthMap": "assets/sample-road-depth.png"
+  },
+  "method": "Keep same heat, noise, lens mix and strength; vary only depth attenuation source and weight. CPU float32 displacement model and linear-light image resampling.",
+  "results": [
+    {
+      "depthSource": "depth_map",
+      "depthWeight": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.385226249694824,
+        "p95OnSupport": 9.638394355773926,
+        "p99OnSupport": 11.377673149108887,
+        "maxOnSupport": 13.304730415344238
+      },
+      "maskDepthScaleRange": {
+        "min": 1.0,
+        "max": 1.0
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "depthSource": "depth_map",
+      "depthWeight": 0.35,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.153306722640991,
+        "p95OnSupport": 9.315054893493652,
+        "p99OnSupport": 11.205076217651367,
+        "maxOnSupport": 13.292678833007812
+      },
+      "maskDepthScaleRange": {
+        "min": 0.8142940998077393,
+        "max": 0.9990941286087036
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 7913,
+        "changedPixelPercent": 1.5264274691358024,
+        "maeRgb": 0.025515046296296296,
+        "maxRgbDifference": 78
+      }
+    },
+    {
+      "depthSource": "depth_map",
+      "depthWeight": 0.65,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 2.953103542327881,
+        "p95OnSupport": 9.000816345214844,
+        "p99OnSupport": 11.065561294555664,
+        "maxOnSupport": 13.2823486328125
+      },
+      "maskDepthScaleRange": {
+        "min": 0.6551176905632019,
+        "max": 0.9983177185058594
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 11589,
+        "changedPixelPercent": 2.2355324074074074,
+        "maeRgb": 0.04537937242798354,
+        "maxRgbDifference": 136
+      }
+    },
+    {
+      "depthSource": "depth_map",
+      "depthWeight": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 2.718745708465576,
+        "p95OnSupport": 8.67970085144043,
+        "p99OnSupport": 10.857503890991211,
+        "maxOnSupport": 13.270297050476074
+      },
+      "maskDepthScaleRange": {
+        "min": 0.46941179037094116,
+        "max": 0.997411847114563
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 13712,
+        "changedPixelPercent": 2.6450617283950617,
+        "maeRgb": 0.06452096193415638,
+        "maxRgbDifference": 176
+      }
+    },
+    {
+      "depthSource": "screen_y_fallback",
+      "depthWeight": 0.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.385226249694824,
+        "p95OnSupport": 9.638394355773926,
+        "p99OnSupport": 11.377673149108887,
+        "maxOnSupport": 13.304730415344238
+      },
+      "maskDepthScaleRange": {
+        "min": 1.0,
+        "max": 1.0
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 0,
+        "changedPixelPercent": 0.0,
+        "maeRgb": 0.0,
+        "maxRgbDifference": 0
+      }
+    },
+    {
+      "depthSource": "screen_y_fallback",
+      "depthWeight": 0.35,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.1533079147338867,
+        "p95OnSupport": 9.314437866210938,
+        "p99OnSupport": 11.20521354675293,
+        "maxOnSupport": 13.293754577636719
+      },
+      "maskDepthScaleRange": {
+        "min": 0.8143750429153442,
+        "max": 0.9991750121116638
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 7912,
+        "changedPixelPercent": 1.5262345679012346,
+        "maeRgb": 0.02550925925925926,
+        "maxRgbDifference": 78
+      }
+    },
+    {
+      "depthSource": "screen_y_fallback",
+      "depthWeight": 0.65,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 2.9531052112579346,
+        "p95OnSupport": 9.001657485961914,
+        "p99OnSupport": 11.065288543701172,
+        "maxOnSupport": 13.284346580505371
+      },
+      "maskDepthScaleRange": {
+        "min": 0.6552678942680359,
+        "max": 0.9984678626060486
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 11586,
+        "changedPixelPercent": 2.2349537037037037,
+        "maeRgb": 0.045383230452674894,
+        "maxRgbDifference": 136
+      }
+    },
+    {
+      "depthSource": "screen_y_fallback",
+      "depthWeight": 1.0,
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "lensMix": 0.5,
+      "heatSupportPixels": 32673,
+      "displacedSupportPixels": 32673,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 2.71874737739563,
+        "p95OnSupport": 8.677705764770508,
+        "p99OnSupport": 10.855868339538574,
+        "maxOnSupport": 13.273370742797852
+      },
+      "maskDepthScaleRange": {
+        "min": 0.46964287757873535,
+        "max": 0.9976428747177124
+      },
+      "nominalActivePixelCostVsWeight0": 1.0,
+      "vsNoDepthAttenuation": {
+        "changedPixels": 13704,
+        "changedPixelPercent": 2.6435185185185186,
+        "maeRgb": 0.0645338220164609,
+        "maxRgbDifference": 176
+      }
+    }
+  ],
+  "limits": [
+    "CPU image simulation only; no HLSL runtime or GPU timing.",
+    "Depth map is synthetic grayscale scene guidance, not measured geometry.",
+    "Active-pixel count is an algorithmic proxy; depth weight changes values but does not by itself remove shader invocations."
+  ]
+}
