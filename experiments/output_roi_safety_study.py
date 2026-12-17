@@ -48,10 +48,10 @@ def tile_coverage(active, tile_size):
     return full
 
 
-def displacements(heat, depth_scale, gx, gy, strength, noise_scale=NOISE_SCALE):
+def displacements(heat, depth_scale, gx, gy, strength, noise_scale=NOISE_SCALE, time=TIME):
     yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH].astype(np.float32)
     mask = heat * depth_scale
-    nx, ny = study.noise_field(xx, yy, heat, mask, noise_scale, TIME)
+    nx, ny = study.noise_field(xx, yy, heat, mask, noise_scale, time)
     grad_x, grad_y = gx * depth_scale, gy * depth_scale
     length = np.hypot(grad_x, grad_y)
     amp = np.clip(length * 36.0, 0.0, 1.0)

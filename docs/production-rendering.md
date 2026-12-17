@@ -99,6 +99,18 @@ CPU画像試験1フレームの結果でGPU時間や別maskでの支持域サイ
 
 観測余白による節約量は固定時刻・このnoise実現に限る。アニメーション全体の変位範囲が別時刻で広がる可能性があるため、production cropはshaderが保証するstrength boundを使うか、時間domain全体を解析する。noise scale変更で出力support bboxは変わらず、必要な安全余白を直接変えるのは最大変位成分である。9条件のJSONとグラフは [`assets/source-crop-scale-sweep.json`](../assets/source-crop-scale-sweep.json) / [`assets/source-crop-scale-sweep.png`](../assets/source-crop-scale-sweep.png)、再生成コードは [`experiments/source_crop_scale_sweep.py`](../experiments/source_crop_scale_sweep.py)。GPU runtime未計測。
 
+### 時間domainでのsource crop余白
+
+0〜2秒を60fps相当でサンプリングした121フレームについて、同じnoise scale/strength条件の最大変位成分を追跡した。noise scale 12pxの最大時刻はt=0、28pxは0.883秒、50pxは0.4秒。各スケールの8/18/32px強度で必要になった余白（ceil(max component)+1 filter texel）はそれぞれ12px scaleで9/18/31px、28px scaleで8/17/29px、50px scaleで8/15/26px。各組のピークsample時刻でstrength+1の保守cropと時間サンプルから得たcropを描画し、両方とも全画面出力との差分0を確認した。
+
+| noise scale | sampled peak time | sampled margin, strength 8/18/32px | conservative margin |
+| ---: | ---: | ---: | ---: |
+| 12px | 0.000s | 9 / 18 / 31px | 9 / 19 / 33px |
+| 28px | 0.883s | 8 / 17 / 29px | 9 / 19 / 33px |
+| 50px | 0.400s | 8 / 15 / 26px | 9 / 19 / 33px |
+
+この走査は連続時間極値を証明しない。特にphase間のピークを見逃す可能性があるので、任意アニメーションを保証するcropは宣言strength上限を使う。時間domain走査は映像duration/fps内で実効的に余白を削れるかを見る予備検査。全9条件の数値と比較グラフは [`assets/source-crop-temporal-sweep.json`](../assets/source-crop-temporal-sweep.json) と [`assets/source-crop-temporal-sweep.png`](../assets/source-crop-temporal-sweep.png)、再生成コードは [`experiments/source_crop_temporal_sweep.py`](../experiments/source_crop_temporal_sweep.py)。GPU未計測。
+
 ### 熱源マスクのタイル活性率
 
 8-bitマスクで1画素でも非ゼロならタイルを処理対象にし、4/8/16/32/64pxタイルを集計した。各タイルを個別にdispatch/scissorできた場合のカバー面積はそれぞれ画面の6.35/6.64/7.04/8.94/10.52%。非ゼロ熱源は6.20%なので、処理対象画素の上乗せは約2.4/7.2/13.5/44.2/69.7%。タイルをひとつの外接矩形へまとめる場合の面積は6.74/7.16/7.41/9.48/11.85%で、空洞を跨ぐ余分処理が増える。タイル判定数を減らす粗い粒度は対象面積を増やすため、粒度の選定はGPU上で判断する。

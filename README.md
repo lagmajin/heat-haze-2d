@@ -32,6 +32,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 ノイズ尺度12/28/50pxと強度8/18/32pxで、固定フレームの最大変位成分とsource crop余白を比較しました。[余白グラフ](assets/source-crop-scale-sweep.png)、[全条件JSON](assets/source-crop-scale-sweep.json)、[再生成スクリプト](experiments/source_crop_scale_sweep.py)。
 
+さらに0〜2秒を60fpsで走査し、時間方向に必要なsource crop余白とピーク時画像差を確認しました。[時間余白グラフ](assets/source-crop-temporal-sweep.png)、[全条件JSON](assets/source-crop-temporal-sweep.json)、[再生成スクリプト](experiments/source_crop_temporal_sweep.py)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

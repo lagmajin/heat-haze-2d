@@ -1,0 +1,296 @@
+{
+  "study": "source-crop-temporal-margin-sweep",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "timeRangeSeconds": [
+    0.0,
+    2.0
+  ],
+  "fps": 60,
+  "frames": 121,
+  "noiseScalesPixels": [
+    12.0,
+    28.0,
+    50.0
+  ],
+  "strengthsPixels": [
+    8.0,
+    18.0,
+    32.0
+  ],
+  "tileSizePixels": 16,
+  "outputSupportBoundsXYXY": [
+    403,
+    315,
+    558,
+    540
+  ],
+  "outputTileBoundsXYXY": [
+    400,
+    304,
+    560,
+    540
+  ],
+  "cropMarginRule": "ceil(max over support and sampled frames of max(abs(dx),abs(dy))) + 1 texel for bilinear footprint",
+  "variants": [
+    {
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "worstSampledTimeSeconds": 0.0,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.9213917851448059,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 7.371134281158447,
+      "sampledTemporalCropMarginPixels": 9,
+      "declaredStrengthCropMarginPixels": 9,
+      "sampledCropBoundsXYXY": [
+        391,
+        295,
+        569,
+        540
+      ],
+      "sampledCropPercent": 8.412422839506172,
+      "declaredCropBoundsXYXY": [
+        391,
+        295,
+        569,
+        540
+      ],
+      "declaredCropPercent": 8.412422839506172,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "worstSampledTimeSeconds": 0.0,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.9213917851448059,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 16.585052132606506,
+      "sampledTemporalCropMarginPixels": 18,
+      "declaredStrengthCropMarginPixels": 19,
+      "sampledCropBoundsXYXY": [
+        382,
+        286,
+        578,
+        540
+      ],
+      "sampledCropPercent": 9.603395061728396,
+      "declaredCropBoundsXYXY": [
+        381,
+        285,
+        579,
+        540
+      ],
+      "declaredCropPercent": 9.739583333333334,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 32.0,
+      "worstSampledTimeSeconds": 0.0,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.9213917851448059,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 29.48453712463379,
+      "sampledTemporalCropMarginPixels": 31,
+      "declaredStrengthCropMarginPixels": 33,
+      "sampledCropBoundsXYXY": [
+        369,
+        273,
+        591,
+        540
+      ],
+      "sampledCropPercent": 11.434027777777779,
+      "declaredCropBoundsXYXY": [
+        367,
+        271,
+        593,
+        540
+      ],
+      "declaredCropPercent": 11.727237654320987,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "worstSampledTimeSeconds": 0.8833333333333333,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.8536909445600231,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 6.829527556480185,
+      "sampledTemporalCropMarginPixels": 8,
+      "declaredStrengthCropMarginPixels": 9,
+      "sampledCropBoundsXYXY": [
+        392,
+        296,
+        568,
+        540
+      ],
+      "sampledCropPercent": 8.28395061728395,
+      "declaredCropBoundsXYXY": [
+        391,
+        295,
+        569,
+        540
+      ],
+      "declaredCropPercent": 8.412422839506172,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "worstSampledTimeSeconds": 0.8833333333333333,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.8536909445600231,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 15.366437002080417,
+      "sampledTemporalCropMarginPixels": 17,
+      "declaredStrengthCropMarginPixels": 19,
+      "sampledCropBoundsXYXY": [
+        383,
+        287,
+        577,
+        540
+      ],
+      "sampledCropPercent": 9.467978395061728,
+      "declaredCropBoundsXYXY": [
+        381,
+        285,
+        579,
+        540
+      ],
+      "declaredCropPercent": 9.739583333333334,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 32.0,
+      "worstSampledTimeSeconds": 0.8833333333333333,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.8536909445600231,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 27.31811022592074,
+      "sampledTemporalCropMarginPixels": 29,
+      "declaredStrengthCropMarginPixels": 33,
+      "sampledCropBoundsXYXY": [
+        371,
+        275,
+        589,
+        540
+      ],
+      "sampledCropPercent": 11.143904320987655,
+      "declaredCropBoundsXYXY": [
+        367,
+        271,
+        593,
+        540
+      ],
+      "declaredCropPercent": 11.727237654320987,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "worstSampledTimeSeconds": 0.4,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.7519202140598269,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 6.015361712478615,
+      "sampledTemporalCropMarginPixels": 8,
+      "declaredStrengthCropMarginPixels": 9,
+      "sampledCropBoundsXYXY": [
+        392,
+        296,
+        568,
+        540
+      ],
+      "sampledCropPercent": 8.28395061728395,
+      "declaredCropBoundsXYXY": [
+        391,
+        295,
+        569,
+        540
+      ],
+      "declaredCropPercent": 8.412422839506172,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "worstSampledTimeSeconds": 0.4,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.7519202140598269,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 13.534563853076884,
+      "sampledTemporalCropMarginPixels": 15,
+      "declaredStrengthCropMarginPixels": 19,
+      "sampledCropBoundsXYXY": [
+        385,
+        289,
+        575,
+        540
+      ],
+      "sampledCropPercent": 9.19945987654321,
+      "declaredCropBoundsXYXY": [
+        381,
+        285,
+        579,
+        540
+      ],
+      "declaredCropPercent": 9.739583333333334,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    },
+    {
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 32.0,
+      "worstSampledTimeSeconds": 0.4,
+      "framesSearched": 121,
+      "maxUnitDisplacementComponent": 0.7519202140598269,
+      "sampledTemporalMaxAbsDisplacementComponentPixels": 24.06144684991446,
+      "sampledTemporalCropMarginPixels": 26,
+      "declaredStrengthCropMarginPixels": 33,
+      "sampledCropBoundsXYXY": [
+        374,
+        278,
+        586,
+        540
+      ],
+      "sampledCropPercent": 10.714506172839506,
+      "declaredCropBoundsXYXY": [
+        367,
+        271,
+        593,
+        540
+      ],
+      "declaredCropPercent": 11.727237654320987,
+      "sampledMarginChangedPixelsVsFull": 0,
+      "sampledMarginMaxRgbDifference": 0,
+      "declaredMarginChangedPixelsVsFull": 0,
+      "declaredMarginMaxRgbDifference": 0
+    }
+  ],
+  "limits": [
+    "Temporal extrema are sampled at 60fps over 0-2 seconds, not continuous-time analytic bounds.",
+    "Single road mask and background scene; source images are 960x540.",
+    "CPU image model only; no GPU rendering or timing."
+  ]
+}
