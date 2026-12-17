@@ -315,3 +315,11 @@ These are static compiler callsites: they do not represent executed operations p
 6 mask×2強度の36条件で、ゼロ中心RG8_UNORMはSNORMより改善したが、全条件で変位誤差最大0.797px、画像最大MAE 0.02744 code、画素変化率最大1.832%、最大差94/255。road/18pxでは平均変位誤差0.337px、p95=0.737px。RG16Fは最大変位誤差0.0024px、画像最大差1 codeなので、4 B/pixelのRG16Fが現在の精度候補として安全。結果JSON/比較PNGは既存 [`gradient-storage-quality-study.json`](../assets/gradient-storage-quality-study.json) と [`gradient-storage-quality-study.png`](../assets/gradient-storage-quality-study.png)。
 
 HLSLには`HEAT_HAZE_GRADIENT_UNORM_BIASED=1`でdecodeするcull/composite variantを追加し、DXIL/SPIR-V生成・DXIL validationを確認した。記録は [`assets/gradient-storage-shader-validation.json`](../assets/gradient-storage-shader-validation.json)。入力SRVはR8G8_UNORMで、decodeは`sample - 128/255`。端点表現はわずかに非対称。GPU format support、実画像出力、runtimeは未測定で、RG8_UNORMの実機採用は保留する。
+
+### shared-memory haloからgradientを計算する
+
+direct R8 pathの隣接texture loadをgroup内で再利用する案をcull/composite HLSLに`HEAT_HAZE_SHARED_GRADIENT=1`として実装した。各groupが1px halo付き`(edge+2)²`個のheat値をR8 textureからgroupshared floatへロードし、barrier後に各threadが4近傍から中央差分を計算する。CPU geometry checkはedge 8/16/32px、幅と高さ1〜129から端点・tile境界を含む17値ずつを選んだ867条件すべてでreferenceとbit-exact一致。960×540の6 maskも3 edge全てで一致した。結果は [`assets/shared-gradient-tile-study.json`](../assets/shared-gradient-tile-study.json)、計算図 [`assets/shared-gradient-tile-model.png`](../assets/shared-gradient-tile-model.png)、再生成・DXC build script [`experiments/shared_gradient_tile_study.py`](../experiments/shared_gradient_tile_study.py)。
+
+shared pathの論理R8 global loadsはcull全画面でdirect 5-load pathの31.5%/25.5%/22.7%（edge 8/16/32）。compositeはactive tileのhalo重複と端数pad込みで形状依存し、この6 maskではおよそ22.5〜31.8%。その代わりgroupshared floatはgroupあたり400/1,296/4,624 bytes（8/16/32 edge）。cullのgroup barrierは2→3、compositeは0→1となる。DXC 1.10.2611で3 edge×2 shaderのDXIL/SPIR-V計12本を生成しDXIL validator通過。sizes/hashesはJSON内に記録。32pxは1,024 thread/group上限条件も同時に持つ。
+
+load数削減だけで速いとは判断できない。共有memory read、barrier latency、loop predicates、address arithmetic、occupancy、cacheのdirect R8再利用を含めない論理モデルだからである。GPUで同じ入力/画像を比較し、cull+composite全体timestamp、必要ならtexture/global load counterとoccupancyを取る。

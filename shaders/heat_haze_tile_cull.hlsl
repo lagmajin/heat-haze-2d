@@ -12,6 +12,9 @@
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
+#ifndef HEAT_HAZE_SHARED_GRADIENT
+#define HEAT_HAZE_SHARED_GRADIENT 0
+#endif
 #ifndef HEAT_HAZE_GRADIENT_UNORM_BIASED
 #define HEAT_HAZE_GRADIENT_UNORM_BIASED 0
 #endif
@@ -39,21 +42,43 @@ cbuffer TileCullParams : register(b0)
     uint2 Padding;
 };
 
+#if HEAT_HAZE_SHARED_GRADIENT
+groupshared float SharedHeat[HEAT_TILE_EDGE + 2][HEAT_TILE_EDGE + 2];
+#endif
 groupshared uint GroupHasEffect;
 
 [numthreads(HEAT_TILE_EDGE, HEAT_TILE_EDGE, 1)]
 void CSMain(uint3 dispatchId : SV_DispatchThreadID,
             uint3 groupId : SV_GroupID,
+            uint3 groupThreadId : SV_GroupThreadID,
             uint groupIndex : SV_GroupIndex)
 {
     if (groupIndex == 0)
         GroupHasEffect = 0;
     GroupMemoryBarrierWithGroupSync();
+#if HEAT_HAZE_SHARED_GRADIENT
+    const uint SharedSide = HEAT_TILE_EDGE + 2;
+    for (uint sharedIndex = groupIndex; sharedIndex < SharedSide * SharedSide;
+         sharedIndex += HEAT_TILE_EDGE * HEAT_TILE_EDGE)
+    {
+        uint2 local = uint2(sharedIndex % SharedSide, sharedIndex / SharedSide);
+        int2 global = int2(groupId.xy * HEAT_TILE_EDGE) + int2(local) - 1;
+        global = clamp(global, int2(0, 0), int2(OutputSize) - 1);
+        SharedHeat[local.y][local.x] = HeatMask.Load(int3(global, 0));
+    }
+    GroupMemoryBarrierWithGroupSync();
+#endif
 
     if (dispatchId.x < OutputSize.x && dispatchId.y < OutputSize.y)
     {
+#if HEAT_HAZE_SHARED_GRADIENT
+        uint2 sharedCenter = groupThreadId.xy + 1;
+        float heat = SharedHeat[sharedCenter.y][sharedCenter.x];
+        float2 gradient = float2(
+            (SharedHeat[sharedCenter.y][sharedCenter.x + 1] - SharedHeat[sharedCenter.y][sharedCenter.x - 1]) * 0.5,
+            (SharedHeat[sharedCenter.y + 1][sharedCenter.x] - SharedHeat[sharedCenter.y - 1][sharedCenter.x]) * 0.5);
+#elif HEAT_HAZE_DERIVE_GRADIENT
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
-#if HEAT_HAZE_DERIVE_GRADIENT
         uint2 leftCoord = uint2(dispatchId.x > 0 ? dispatchId.x - 1 : dispatchId.x, dispatchId.y);
         uint2 rightCoord = uint2(min(dispatchId.x + 1, OutputSize.x - 1), dispatchId.y);
         uint2 upCoord = uint2(dispatchId.x, dispatchId.y > 0 ? dispatchId.y - 1 : dispatchId.y);
@@ -64,8 +89,10 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
         float down = dispatchId.y + 1 < OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
         float2 gradient = float2((right - left) * 0.5, (down - up) * 0.5);
 #elif HEAT_HAZE_GRADIENT_UNORM_BIASED
+        float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0)) - (128.0 / 255.0);
 #else
+        float heat = HeatMask.Load(int3(dispatchId.xy, 0));
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
 #endif
         if (heat > 0.0 || any(gradient != 0.0))

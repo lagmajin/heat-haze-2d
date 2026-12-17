@@ -9,6 +9,9 @@
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
+#ifndef HEAT_HAZE_SHARED_GRADIENT
+#define HEAT_HAZE_SHARED_GRADIENT 0
+#endif
 #ifndef HEAT_HAZE_GRADIENT_UNORM_BIASED
 #define HEAT_HAZE_GRADIENT_UNORM_BIASED 0
 #endif
@@ -41,6 +44,9 @@ SamplerState LinearClamp : register(s0);
 [[vk::binding(6, 0)]]
 #endif
 RWTexture2D<float4> OutputColor : register(u0); // UNORM UAV; RGB is encoded below
+#if HEAT_HAZE_SHARED_GRADIENT
+groupshared float SharedHeat[HEAT_TILE_EDGE + 2][HEAT_TILE_EDGE + 2];
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(7, 0)]]
@@ -66,9 +72,14 @@ float3 LinearToSRGB(float3 value)
     return lerp(hi, lo, value <= 0.0031308);
 }
 
-float2 LoadHeatGradient(uint2 pixelIndex, float heat)
+float2 LoadHeatGradient(uint2 pixelIndex, uint2 groupThreadId, float heat)
 {
-#if HEAT_HAZE_DERIVE_GRADIENT
+#if HEAT_HAZE_SHARED_GRADIENT
+    uint2 local = groupThreadId + 1;
+    return float2(
+        (SharedHeat[local.y][local.x + 1] - SharedHeat[local.y][local.x - 1]) * 0.5,
+        (SharedHeat[local.y + 1][local.x] - SharedHeat[local.y - 1][local.x]) * 0.5);
+#elif HEAT_HAZE_DERIVE_GRADIENT
     uint2 leftCoord = uint2(pixelIndex.x > 0 ? pixelIndex.x - 1 : pixelIndex.x, pixelIndex.y);
     uint2 rightCoord = uint2(min(pixelIndex.x + 1, (uint)OutputSize.x - 1), pixelIndex.y);
     uint2 upCoord = uint2(pixelIndex.x, pixelIndex.y > 0 ? pixelIndex.y - 1 : pixelIndex.y);
@@ -86,16 +97,33 @@ float2 LoadHeatGradient(uint2 pixelIndex, float heat)
 }
 
 [numthreads(HEAT_TILE_EDGE, HEAT_TILE_EDGE, 1)]
-void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID)
+void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
+            uint groupIndex : SV_GroupIndex)
 {
     uint2 tile = ActiveTileList[groupId.x];
+#if HEAT_HAZE_SHARED_GRADIENT
+    const uint SharedSide = HEAT_TILE_EDGE + 2;
+    for (uint sharedIndex = groupIndex; sharedIndex < SharedSide * SharedSide;
+         sharedIndex += HEAT_TILE_EDGE * HEAT_TILE_EDGE)
+    {
+        uint2 local = uint2(sharedIndex % SharedSide, sharedIndex / SharedSide);
+        int2 global = int2(tile * HEAT_TILE_EDGE) + int2(local) - 1;
+        global = clamp(global, int2(0, 0), int2((uint)OutputSize.x, (uint)OutputSize.y) - 1);
+        SharedHeat[local.y][local.x] = HeatMask.Load(int3(global, 0));
+    }
+    GroupMemoryBarrierWithGroupSync();
+#endif
     uint2 pixelIndex = tile * HEAT_TILE_EDGE + groupThreadId.xy;
     if (pixelIndex.x >= (uint)OutputSize.x || pixelIndex.y >= (uint)OutputSize.y)
         return;
 
     int3 pixelCoord = int3(pixelIndex, 0);
+#if HEAT_HAZE_SHARED_GRADIENT
+    float heat = SharedHeat[groupThreadId.y + 1][groupThreadId.x + 1];
+#else
     float heat = HeatMask.Load(pixelCoord);
-    float2 gradient = LoadHeatGradient(pixelIndex, heat);
+#endif
+    float2 gradient = LoadHeatGradient(pixelIndex, groupThreadId.xy, heat);
     if (Motion.y == 0.0 || (heat <= 0.0 && all(gradient == 0.0)))
         return; // Keep the background copied into the output UAV.
 
