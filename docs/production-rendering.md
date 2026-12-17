@@ -355,3 +355,11 @@ HLSL `HEAT_HAZE_PERIODIC_TIME=1` variantは`frac(time/T)`で端点位相を揃�
 現行shaderは変位後UVを`saturate`しLinearClamp sampleする。6 heat morphologyで強度18/32/64pxを比較したところ、source UVが画面外へ出るactive pixelは各maskごとで最大0.66%/1.12%/5.25%。road maskではそれぞれ140/168/257 pixelで、18px強度時のactive範囲の0.43%だけだった。従って通常条件では大半のsupportが画面端へ届かず、全画面fade overheadを足す利点は小さい。最終画像・境界16px band指標は [`assets/uv-boundary-study.json`](../assets/uv-boundary-study.json)、強度64pxの端部cropは [`assets/uv-boundary-render-comparison.png`](../assets/uv-boundary-render-comparison.png)、再生成とDXIL/SPIR-V compileは [`experiments/uv_boundary_study.py`](../experiments/uv_boundary_study.py)。
 
 候補は画面端で変位を0へfadeするmodeと、範囲外sampleだけ変位を0へ戻すmode。edge bandのinputからの最大MAEはclamp 0.978、fade 0.913、fallback 0.816 RGB codeで、改善は小さい。fallbackはthresholdで効果が切れるため動きによるpopの可能性がある。DXIL/SPIR-Vサイズはclamp 6,796/6,416B、fade 6,960/6,772B、fallback 6,860/6,648B。全variantのDXIL validationは通過したが、GPU性能は未測定。境界保護が必要な実写素材に限ってfadeを画質比較し、通常screen-space用途は現行clampを基準とする。
+
+### noise-field解像度とprocedural周波数上限
+
+既存noise式の`max(0.45, Motion.z/28)` floorは、3px noise scaleでもcarrierの最短波長をおよそ64.5pxに制限する。960×540、road mask、60fps/0.5sで1/2〜1/16解像度の変位fieldをfull-resolution referenceと比較すると、scale3のactive mask内frame-wise displacement error p95は1/4で0.062px、1/8で0.254px、1/16で0.840px。core mask (heat>0.8) の誤差は1/16でもp95 1.81pxで、残差は主にheat mask境界の低解像度化・bilinear reconstruction由来。analytic carrier周波数はfactor16でもNyquist内（約4 samples/cycle）。
+
+floorを0.1へ下げた場合、scale3で最短波長は約15.6pxまで縮み、factor8/16でcarrier Nyquistを超える。factor8/16のactive error p95は2.54/4.81px、core error p95は4.40/8.13px、frame-delta error p95は0.0242/0.0700pxへ増えた。scale12以上は入力scale自体が0.1より上なので両floorがほぼ同条件。出力は [`assets/noise-frequency-alias-render-comparison.png`](../assets/noise-frequency-alias-render-comparison.png)、時間誤差plot [`assets/noise-frequency-alias-temporal-study.png`](../assets/noise-frequency-alias-temporal-study.png)、Nyquist/全数値 [`assets/noise-frequency-alias-study.json`](../assets/noise-frequency-alias-study.json)、再現script [`experiments/noise_frequency_alias_study.py`](../experiments/noise_frequency_alias_study.py)。
+
+この結果は周波数を守ればfield解像度を1/16まで下げてよいという意味ではない。mask境界・深度・upscale filterも誤差を出し、16px cellはroad edgeをかなりぼかす。低noise scale入力を許す場合は0.45 floorを保ち、周波数を落とすならmask boundaryを別に保持またはfull-resで合成する候補を検討する。DXIL validatorは両floor compileで通過したがbinary/callsiteは同値、GPU時間は未測定。

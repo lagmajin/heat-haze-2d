@@ -21,6 +21,9 @@
 #ifndef HEAT_HAZE_UV_BOUNDARY_MODE
 #define HEAT_HAZE_UV_BOUNDARY_MODE 0
 #endif
+#ifndef HEAT_HAZE_MIN_NOISE_SCALE
+#define HEAT_HAZE_MIN_NOISE_SCALE 0.45
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -196,7 +199,7 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
         float loopPhase = frac(time / HEAT_HAZE_LOOP_SECONDS) * TWO_PI;
         time = sin(loopPhase) * (HEAT_HAZE_LOOP_SECONDS / TWO_PI);
 #endif
-        float noiseScale = max(0.45, Motion.z / 28.0);
+        float noiseScale = max(HEAT_HAZE_MIN_NOISE_SCALE, Motion.z / 28.0);
 #if HEAT_HAZE_UNIFORM_UPDRAFT
         float flowY = time * 34.0;
 #else
