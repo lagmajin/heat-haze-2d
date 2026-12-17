@@ -1,0 +1,63 @@
+{
+  "study": "thermal-pairwise-index-gradient-temporal-rounding",
+  "resolution": [
+    960,
+    540
+  ],
+  "motion": {
+    "fps": 60,
+    "frames": 31,
+    "speedPixelsPerSecond": 18.0,
+    "pixelsPerFrame": 0.3
+  },
+  "highPrecisionReference": "Float64 exact n(T) and central difference, evaluated on the same FP32 temperature samples for each frame.",
+  "result": {
+    "displacementDifferencePx": {
+      "p95": 0.046021901071071625,
+      "p99": 0.053617510944604874,
+      "max": 0.06616203486919403
+    },
+    "fourIndexVsFloat64ReferencePx": {
+      "p95": 0.04602190201615968,
+      "p99": 0.05361749132812135,
+      "max": 0.06616205899944518
+    },
+    "pairwiseVsFloat64ReferencePx": {
+      "p95": 6.575886578439265e-08,
+      "p99": 1.5797499705800016e-07,
+      "max": 1.442673844382004e-06
+    },
+    "temporalIncrementResidualPx": {
+      "p95": 0.06903023272752762,
+      "p99": 0.07102343440055847,
+      "max": 0.10359903424978256
+    },
+    "fourIndexTemporalResidualVsFloat64Px": {
+      "p95": 0.06903023119091053,
+      "p99": 0.07102344953624813,
+      "max": 0.1035990084867043
+    },
+    "pairwiseTemporalResidualVsFloat64Px": {
+      "p95": 6.463169639909245e-08,
+      "p99": 1.5811142451241659e-07,
+      "max": 1.626653314205429e-06
+    },
+    "fourIndexFrameImageMaeVsFloat64P95": 0.002829861111111111,
+    "pairwiseFrameImageMaeVsFloat64P95": 2.57201646090535e-06,
+    "frameImageMaeCodeP95": 0.002829861111111111,
+    "frameImageMaxDifferenceP95": 13.5,
+    "midFrameImageDifference": {
+      "changedPixels": 1754,
+      "changedPercent": 0.3383487654320988,
+      "maeRgbCode": 0.0028073559670781893,
+      "rmseRgbCode": 0.0742243845327077,
+      "maxRgbDifference": 9
+    }
+  },
+  "limitations": [
+    "Pairwise reciprocal identity is algebraically exact; FP32 pairwise form is compared to a higher-precision evaluator on the same sampled temperatures.",
+    "One smooth translating plume/background only; no turbulent evolution or subjective flicker judgment.",
+    "CPU float32 arithmetic is not GPU ISA execution or timing.",
+    "Active support is deltaT > 1% max rise; temporal error uses union across adjacent frame supports."
+  ]
+}

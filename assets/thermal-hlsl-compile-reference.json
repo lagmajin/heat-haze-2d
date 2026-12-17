@@ -41,7 +41,7 @@
       "returnCode": 0,
       "stdout": "",
       "stderr": "",
-      "binaryBytes": 5268
+      "binaryBytes": 5304
     },
     {
       "target": "spirv",
@@ -60,7 +60,7 @@
       "returnCode": 0,
       "stdout": "",
       "stderr": "",
-      "binaryBytes": 4624
+      "binaryBytes": 4676
     }
   ],
   "limitations": [

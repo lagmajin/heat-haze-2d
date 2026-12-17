@@ -4,7 +4,7 @@
 #define HEAT_PRECOMPUTED_LAYER_FACTORS 0
 #endif
 #ifndef HEAT_PAIRWISE_INDEX_DIFFERENCE
-#define HEAT_PAIRWISE_INDEX_DIFFERENCE 0
+#define HEAT_PAIRWISE_INDEX_DIFFERENCE 1
 #endif
 Texture2D<float4> BackgroundColor : register(t0); // sRGB SRV
 Texture2D<float4> ForegroundColor : register(t1); // sRGB SRV, straight RGB

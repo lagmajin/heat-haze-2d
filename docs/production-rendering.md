@@ -491,10 +491,10 @@ nominal field計算比0.25/0.0625は低解像度場の画素数だけであり�
 ### 温度上昇textureから屈折画像へのHLSL経路
 
 低解像度field sampler比較に基づき、`deltaT/maxRise` の単一textureから屈折画像までを直接生成するcompute shader prototypeを追加した。各output pixelはbilinear `LinearClamp`で温度上昇を左右上下4 tapし、300Kへ戻して `n(T)-1 = refractivity*T_ambient/T` を評価、central gradientを光路長と薄層projectionでpixel displacementへ変換し、sRGB sourceをlinearでサンプルしてRGBA8 UNORM UAVへ明示encodeする。threadgroupは8×8。gradient textureの事前生成passを省く代わり、温度field textureを4回sampleするため、実効bandwidthとcacheはdevice timingで比較する必要がある。
-+
-+DXCでDXIL cs_6_0（5,268 bytes）とVulkan 1.2向けSPIR-V（4,624 bytes）がcompileした。CPU formula referenceは960×540、300K/+80K、5m path、1200 focal-pixelで最大変位5.60px・support 11.52%を出力した。図の3 panelはnormalized temperature、displacement magnitude、CPU参照render。
-+
-+これはHLSL compile確認で、shader dispatch、descriptor/resource binding、CPU/GPU画像parity、GPU timestampは未実施。binary byte数は実行速度を予測しない。設定側は`TemperatureRise`をlinear textureとしてbindし、ambient/maxRise/air refractivity/world-per-pixel、projection factor/path/focal/max shiftを16-byte aligned float4 lanesで渡す。sourceはsRGB SRV、outputはlinear UNORM UAVへのshader側sRGB encodeを想定する。API側format/transition/UAV barrierは未実装。shader・compile report・CPU referenceは [`shaders/thermal_temperature_refraction.hlsl`](../shaders/thermal_temperature_refraction.hlsl)、[`assets/thermal-hlsl-compile-reference.json`](../assets/thermal-hlsl-compile-reference.json)、[`assets/thermal-hlsl-cpu-reference.png`](../assets/thermal-hlsl-cpu-reference.png)、[`experiments/thermal_hlsl_compile_reference_study.py`](../experiments/thermal_hlsl_compile_reference_study.py)。
+
+DXCでDXIL cs_6_0（5,304 bytes）とVulkan 1.2向けSPIR-V（4,676 bytes）がcompileした。CPU formula referenceは960×540、300K/+80K、5m path、1200 focal-pixelで最大変位5.60px・support 11.52%を出力した。後続のconstant-buffer lane追加後のbinaryサイズ。図の3 panelはnormalized temperature、displacement magnitude、CPU参照render。
+
+これはHLSL compile確認で、shader dispatch、descriptor/resource binding、CPU/GPU画像parity、GPU timestampは未実施。binary byte数は実行速度を予測しない。設定側は`TemperatureRise`をlinear textureとしてbindし、ambient/maxRise/air refractivity/world-per-pixel、projection factor/path/focal/max shiftを16-byte aligned float4 lanesで渡す。sourceはsRGB SRV、outputはlinear UNORM UAVへのshader側sRGB encodeを想定する。API側format/transition/UAV barrierは未実装。shader・compile report・CPU referenceは [`shaders/thermal_temperature_refraction.hlsl`](../shaders/thermal_temperature_refraction.hlsl)、[`assets/thermal-hlsl-compile-reference.json`](../assets/thermal-hlsl-compile-reference.json)、[`assets/thermal-hlsl-cpu-reference.png`](../assets/thermal-hlsl-cpu-reference.png)、[`experiments/thermal_hlsl_compile_reference_study.py`](../experiments/thermal_hlsl_compile_reference_study.py)。
 
 ### 直接温度sampleと勾配precomputeのpayload損益
 
@@ -528,7 +528,7 @@ HLSL exact式 `n-1=Nref*T0/(T0+deltaT)` のdivision/reciprocalを減らす案と
 
 前景/背景で深度の異なる画像を別々に屈折samplingし、foreground maskを屈折したforeground UVで読み直してlinear RGB合成する `thermal_layered_refraction.hlsl` prototypeを追加した。normalized 温度上昇fieldから4近傍で屈折勾配を作り、heat layerから各planeまでの距離によるprojection factorを変える。8×8 compute group、t0 background/t1 foreground/t2 mask/t3 temperature、u0 RGBA8 UNORM。constant bufferはOutputSize/Thermal/Optical/LayerDepthsの64 bytes。
 
-DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic road/signで背景最大変位5.60px、前景3.73pxを与え、単一composited warpとの差は平均0.0128/255、最大43 code。foreground displacementを小さくした2-plane parallaxを出力できることを確認した。samplerは温度4、background/foreground/mask各1で計7 logical sampling operations/pixelとなるため、単一passより負荷が増える。深度別source imageがなくmask/depthだけの場合、隠れた背景を復元することはできない。
+DXCで当時のfour-index版はDXIL 5,780B / Vulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic road/signで背景最大変位5.60px、前景3.73pxを与え、単一composited warpとの差は平均0.0128/255、最大43 code。後続のpairwise reciprocal identityをdefaultにし、binaryは5,764/5,820Bへ変わった。foreground displacementを小さくした2-plane parallaxを出力できることを確認した。samplerは温度4、background/foreground/mask各1で計7 logical sampling operations/pixelとなるため、単一passより負荷が増える。深度別source imageがなくmask/depthだけの場合、隠れた背景を復元することはできない。
 
 これはcompileと式上CPU renderで、GPU dispatch/parity/timestamp未測定。depth projection mappingは例示係数であり、3D camera calibrationや透過層は含まない。sRGB source SRV、linear mask/temperature texture、RGBA8_UNORM UAVへ明示sRGB encodeする想定で、hostのresource state・barrier・bindingは未実装。[shader](../shaders/thermal_layered_refraction.hlsl)、[compile JSON](../assets/thermal-layered-hlsl-reference.json)、[CPU image](../assets/thermal-layered-hlsl-reference.png)、[reproducer](../experiments/thermal_layered_hlsl_reference.py)。
 
@@ -550,6 +550,6 @@ DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic r
 
 左右上下4点の屈折率を別々に求めて差を取る代わりに、`1/T_R - 1/T_L = (T_L-T_R)/(T_LT_R)`を使って2軸のn差を直接計算するHLSL variantを追加した。DXC DXIL IRの`fdiv`は4-index formで10、pairwise exactで8、projection factor事前計算も合わせると6。binaryはDXIL 5,780→5,764→5,688B、SPIR-V 5,856→5,820→5,552B。差分数式は理想気体indexに対して厳密に等しいが、float32の演算順序が変わる。
 
-CPU float32比較（20〜240K最大rise）でpairwiseと4-index formの変位差はp95約0.046〜0.047px、max約0.064〜0.066px。道路画像MAEは最大rise条件でも0.0029/255以下、max差は11〜14 code。FP32 cancellationの影響を含むため、zero-error置換ではない。少数の高contrast edge差があるのでHLSLのdefaultはまだ4-index exact、pairwiseは候補macroとして残した。実GPU画像 parity・時間・ターゲット精度の許容確認後に選ぶ。
+float32 pairwiseと従来4-indexの差自体はp95約0.046pxだが、同じFP32温度sample上のfloat64 exact referenceと比べると、pairwiseの変位誤差p95は6.6e-8px、4-indexは0.046pxだった。時間移動31 frameでもpairwise temporal increment p95 residualはfloat64 referenceに対し6.5e-8px、4-indexは0.069px。従来の4-index式は屈折率値が約1の近接値を引くためcancellationし、差分を直接計算するpairwise式がこのconditionでは高精度となった。道路画像MAEのframe p95はpairwise対float64で2.6e-6/255、4-indexで0.00283/255。これを受けて`HEAT_PAIRWISE_INDEX_DIFFERENCE`を既定ONにし、4-index版は明示macro=0の比較variantへ変更した。
 
-DXIL IR数とbinary bytesからruntime速度は予測できない。温度は常に300K以上の想定でpositive denominatorを持つ。温度レンジ外/NaN、R16F入力の誤差は含めない。[誤差・compile JSON](../assets/thermal-pairwise-index-gradient-study.json)、[chart](../assets/thermal-pairwise-index-gradient-study.png)、[render/error](../assets/thermal-pairwise-index-gradient-render.png)、[script](../experiments/thermal_pairwise_index_gradient_study.py)。
+DXIL IR数とbinary bytesからruntime速度は予測できない。温度は常に300K以上の想定でpositive denominatorを持つ。温度レンジ外/NaN、R16F入力の誤差は含めない。[誤差・compile JSON](../assets/thermal-pairwise-index-gradient-study.json)、[chart](../assets/thermal-pairwise-index-gradient-study.png)、[render/error](../assets/thermal-pairwise-index-gradient-render.png)、[script](../experiments/thermal_pairwise_index_gradient_study.py)。時間精度の詳細は[temporal rounding study](../assets/thermal-pairwise-gradient-temporal-study.json)と[chart](../assets/thermal-pairwise-gradient-temporal-study.png)。

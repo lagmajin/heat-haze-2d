@@ -35,13 +35,13 @@
     {
       "target": "dxil",
       "returnCode": 0,
-      "binaryBytes": 5780,
+      "binaryBytes": 5764,
       "stderr": ""
     },
     {
       "target": "spirv",
       "returnCode": 0,
-      "binaryBytes": 5856,
+      "binaryBytes": 5820,
       "stderr": ""
     }
   ],

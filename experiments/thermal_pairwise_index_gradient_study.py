@@ -24,8 +24,8 @@ def main():
       for target,args in [('dxil',['-T','cs_6_0']),('spirv',['-spirv','-fspv-target-env=vulkan1.2','-T','cs_6_0'])]:
         out=build/f'{name}.{target}';asm=build/f'{name}.asm' if target=='dxil' else None
         cmd=[str(DXC),*args,'-E','CSMain']
-        if precomputed:cmd+=['-DHEAT_PRECOMPUTED_LAYER_FACTORS=1']
-        if pairwise:cmd+=['-DHEAT_PAIRWISE_INDEX_DIFFERENCE=1']
+        cmd+=['-DHEAT_PRECOMPUTED_LAYER_FACTORS='+str(precomputed),
+              '-DHEAT_PAIRWISE_INDEX_DIFFERENCE='+str(pairwise)]
         if asm:cmd+=['-Fc',str(asm)]
         cmd+=['-Fo',str(out),str(SHADER)]
         p=subprocess.run(cmd,text=True,capture_output=True)
