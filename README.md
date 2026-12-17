@@ -60,6 +60,8 @@ tile dispatchの端数寸法、list容量、異なるtile edgeによる取りこ
 
 8/16/32px tile edgeを6種類maskの名目payload式へ反映し、support bounding ROIとも比較しました。連結maskではROI、疎な散在maskでは再利用後の小tileが有望というモデル結果です。[reuse回数×形状×寸法のJSON](assets/tile-edge-payload-sweep.json)、[比較図](assets/tile-edge-payload-sweep.png)、[再生成スクリプト](experiments/tile_edge_payload_sweep.py)。GPU時間の計測ではありません。
 
+tile listのuint2 append、線形index append、dense bitsetを最大容量と常駐metadata bytesで比較しました。[比較図](assets/tile-metadata-encoding-study.png)、[JSON](assets/tile-metadata-encoding-study.json)、[再生成コード](experiments/tile_metadata_encoding_study.py)。bitsetは最小ですが、active tile indirect dispatchには別のcompact段が必要です。GPU時間は未計測。
+
 HLSL cull/composite shaderを8/16/32px tile edgeでDXIL・SPIR-V生成し、12 variantのサイズと制約を記録しました。[全hash・サイズJSON](assets/tile-edge-shader-variants.json)と[再現条件](docs/production-rendering.md)。実機速度ではありません。
 
 compute compositeのsRGB SRV＋analytic encodeと参照LUT encodeを比較しました。[画像差分](assets/tile-color-encode-image-comparison.png)、[条件別グラフ](assets/tile-color-encode-parity-study.png)、[全数値JSON](assets/tile-color-encode-parity-study.json)。copyのUNORM code value往復は256値すべて差0でした。
