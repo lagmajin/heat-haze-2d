@@ -293,3 +293,11 @@ R8 heat maskから中央差分したRG32Fを参照とし、RG16F、RG8_SNORM、c
 RG16Fは2 channelで8→4 B/pixelとなり、全条件で変位誤差最大0.0024px、最終画像最大差1/255、最大RGB MAE 0.0000135 code。RG8_SNORMは2 B/pixelだが、road/18pxで変位誤差平均0.643px・p95=1.232px・最大1.591px、画像MAE 0.0405 code、最大差158/255となり、8-bit mask由来の小さなgradientが量子化でゼロ化され得る。直接計算はCPUでRG32Fと36条件すべて画素一致し、gradient textureをなくせる一方、各pixelで隣接R8を最大4回loadする。HLSL cull/compositeに`HEAT_HAZE_DERIVE_GRADIENT=1` variantを実装し、DXIL/SPIR-Vを生成、DXIL validatorも通した。byte/hashは [`assets/gradient-storage-shader-validation.json`](../assets/gradient-storage-shader-validation.json)。
 
 名目loadだけなら直接計算は4 B/pixelのneighbor R8 load（cacheなし仮定）対RG32F gradient 8 B/pixelを置換し得るが、load instruction数、cache reuse、cull+composite両段での再参照、gradient precompute costは除外している。RG16Fが安全な圧縮候補、直接計算はGPU A/B候補、RG8_SNORMは現mask/gradient scaleでは画質リスクが高い。実GPUではimage parityとcull/composite全体 timestampを比較するまで速度を選べない。
+
+### Gradient storageの再利用損益モデル
+
+gradient fieldを毎mask更新時に作る費用、cull full-screen scan、composite active-tile coverage上のmask/gradient判定を足し、6 mask×8/16/32px tile×1/2/4/8/16/60 frame reuseを比較した。中央差分buildはR8 maskを5 logical byte load/pixel、field writeを形式サイズ（RG32F=8、RG16F=4、RG8_SNORM=2 B/pixel）と仮定。cullはstored形式でheat 1B+gradient形式、directはcenter heat 1B+4隣接R8 load。compositeにも同じpixel当たり読込みをactive tile coverage分だけ計上する。全variant JSONは [`assets/gradient-storage-amortization-study.json`](../assets/gradient-storage-amortization-study.json)、図は [`assets/gradient-storage-amortization-study.png`](../assets/gradient-storage-amortization-study.png)、再生成は [`experiments/gradient_storage_amortization_study.py`](../experiments/gradient_storage_amortization_study.py)。
+
+例として16px tile road・K=4のnominal payloadはRG32F/RG16F/RG8_SNORM/direct R8で3.18/2.00/1.41/0.83 MB/frame。薄波・16px・K=16では1.64/0.97/0.63/0.68 MB/frame。散在点・16px・K=16では3.32/1.90/1.19/1.61 MB/frame。直接算出はfield buildを省き、stored gradient fetchより4近傍byte loadが少ないという式の結果で、多くの条件で最小となる。一方、mask reuse 60回のroad/8pxではRG8_SNORM 0.19 vs direct 0.22 MB/frameで逆転し、sparse coverageと高再利用なら圧縮field fetchがnominal payloadを下げ得る。しかしRG8_SNORMは前項の画像差が大きく、採用の根拠にはできない。RG16F/directはpixel load payloadだけで比べず、実行ALU、texture issue、cache、register occupancyをGPUで測る。
+
+これはlogical format/load byte modelで、DRAM transferやGPU速度を示さない。maskが固定ならgradient fieldを他passと共有するなどbuild費の割当が変わる。CPU studyの画像一致とshader compile validationはあるが、各formatのdevice support、actual HLSL output parity、end-to-end timestampは未検証。

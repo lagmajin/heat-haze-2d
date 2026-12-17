@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+gradient fieldの生成、cull、compositeを通した再利用回数別payloadモデルを追加しました。[全条件JSON](assets/gradient-storage-amortization-study.json)、[比較図](assets/gradient-storage-amortization-study.png)、[再生成コード](experiments/gradient_storage_amortization_study.py)。論理payload式で、GPU実測ではありません。
+
 熱源gradientのRG32F/RG16F/RG8_SNORM/隣接maskからの直接計算を6 mask・2強度で比較しました。[誤差図](assets/gradient-storage-quality-study.png)、[レンダー比較](assets/gradient-storage-render-comparison.png)、[JSON](assets/gradient-storage-quality-study.json)、[HLSL compile validation](assets/gradient-storage-shader-validation.json)、[再生成コード](experiments/gradient_storage_quality_study.py)。
 
 元画像・noise-only・contour-lens-only・50:50合成とdepth weight比較の注釈付き[レンダーシート](assets/heat-haze-component-render-sheet.png)を追加しました。[数値JSON](assets/heat-haze-component-render-sheet.json)、[再生成コード](experiments/heat_haze_component_render_sheet.py)。
