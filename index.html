@@ -22,6 +22,11 @@
     canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; }
     .legend { position:absolute; left:18px; bottom:15px; display:flex; align-items:center; gap:8px; color:#d4d9d5; font-size:11px; text-shadow:0 1px 7px #000; }
     .legend i { width:7px; height:7px; border-radius:50%; background:#f0a354; box-shadow:0 0 12px #ffb56b; }
+    .sources { display:flex; gap:22px; padding:13px 20px; border-top:1px solid #30383a; background:#141819; }
+    .sources label { margin:0; min-width:0; color:#bdc7c1; }
+    .sources input[type=file] { display:block; max-width:310px; margin-top:6px; color:#87928c; font:11px inherit; }
+    .sources input[type=file]::file-selector-button { border:1px solid #45534c; border-radius:6px; background:#202a25; color:#dce7df; padding:6px 9px; margin-right:8px; cursor:pointer; }
+    .sources small { display:block; color:#7e8b84; font-size:10px; margin-top:5px; }
     .controls { padding:20px; display:grid; grid-template-columns:repeat(6,1fr) auto; gap:17px; align-items:end; border-top:1px solid #30383a; }
     label { display:block; color:#aeb8b3; font-size:11px; margin-bottom:10px; }
     .value { float:right; color:#e6ebe7; font-variant-numeric:tabular-nums; }
@@ -33,7 +38,7 @@
     .note h2 { margin:0 0 7px; font-size:12px; color:#cdd8d0; font-weight:600; }
     .note p { margin:0; color:#919b96; font-size:12px; line-height:1.65; }
     @media(max-width:900px) { .controls{grid-template-columns:repeat(3,1fr)}.controls button{grid-column:span 3} }
-    @media(max-width:760px) { main{width:calc(100% - 22px);padding-top:23px} header{align-items:flex-start}.badge{display:none}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.notes{grid-template-columns:1fr}.canvas-wrap{overflow:hidden} }
+    @media(max-width:760px) { main{width:calc(100% - 22px);padding-top:23px} header{align-items:flex-start}.badge{display:none}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.sources{flex-direction:column;gap:12px}.notes{grid-template-columns:1fr}.canvas-wrap{overflow:hidden} }
   </style>
 </head>
 <body>
@@ -45,6 +50,10 @@
   <section class="stage" aria-label="熱揺らぎの画像エフェクト">
     <div class="stagebar"><span class="dot"></span> HEAT REFRACTION FIELD <span style="margin-left:auto">CANVAS · 960 × 540</span></div>
     <div class="canvas-wrap"><canvas id="view" width="960" height="540" aria-label="熱源の上の道路が揺らいで見えるシミュレーション"></canvas><div class="legend"><i></i>上昇する熱流</div></div>
+    <div class="sources">
+      <label>背景画像を読み込む<input id="backgroundFile" type="file" accept="image/*"><small>画像は中央を基準に16:9へ切り抜きます</small></label>
+      <label>深度マップを読み込む<input id="depthFile" type="file" accept="image/*"><small>白が手前、黒が奥。背景と同じ構図・比率に合わせてください</small></label>
+    </div>
     <div class="controls">
       <div><label for="strength">屈折強度 <span class="value" id="strengthOut"></span></label><input id="strength" type="range" min="0" max="18" value="8" step="1"></div>
       <div><label for="scale">揺らぎスケール <span class="value" id="scaleOut"></span></label><input id="scale" type="range" min="12" max="50" value="28" step="1"></div>
@@ -56,8 +65,8 @@
     </div>
   </section>
   <div class="notes">
-    <article class="note"><h2>見ている現象</h2><p>熱源から上昇する空気の密度差を、背景の局所的なスクリーン変位として近似。熱流の中で道路の水平線が屈折します。</p></article>
-    <article class="note"><h2>この試作の仮説</h2><p>ノイズ搬送は熱気の細かな動き、マスク勾配は熱源境界のレンズ効果を担当します。輪郭レンズ成分を動かし、各項の見え方を比較します。</p></article>
+    <article class="note"><h2>見ている現象</h2><p>熱源から上昇する空気の密度差を、背景の局所的なスクリーン変位として近似。熱流の中で背景の輪郭が屈折します。</p></article>
+    <article class="note"><h2>深度入力</h2><p>グレースケール深度マップを使うと、奥行きに応じて変位を減衰します。マップを指定しない場合は画面位置から深度を近似します。</p></article>
   </div>
 </main>
 <script>
@@ -67,8 +76,20 @@
   const bg=off.getContext('2d',{willReadFrequently:true});
   const controls=['strength','scale','speed','heat','depth','lens'].map(id=>document.getElementById(id));
   const fmt=[v=>`${v} px`,v=>`${v} px`,v=>`${(v/100).toFixed(2)}×`,v=>`${v}%`,v=>`${v}%`,v=>`${v}%`];
-  let imageData, pixels, raf, t=0;
+  let imageData, pixels, depthPixels=null, raf, t=0;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function drawCover(target,image){
+    const factor=Math.max(W/image.naturalWidth,H/image.naturalHeight);
+    const width=image.naturalWidth*factor,height=image.naturalHeight*factor;
+    target.clearRect(0,0,W,H);target.drawImage(image,(W-width)/2,(H-height)/2,width,height);
+  }
+  function loadLocalImage(file,ready){
+    if(!file)return;
+    const url=URL.createObjectURL(file), image=new Image();
+    image.onload=()=>{ready(image);URL.revokeObjectURL(url)};
+    image.onerror=()=>URL.revokeObjectURL(url);
+    image.src=url;
+  }
   function landscape(){
     const sky=bg.createLinearGradient(0,0,0,H*.68);sky.addColorStop(0,'#718580');sky.addColorStop(.57,'#c4b99b');sky.addColorStop(1,'#d7ad77');bg.fillStyle=sky;bg.fillRect(0,0,W,H);
     // Distant ridges
@@ -95,7 +116,7 @@
       const i=(y*W+x)*4, heatStart=315+(x-W/2)*(x-W/2)*.00019;
       const rawVertical=(y-heatStart)/150, vertical=clamp(rawVertical,0,1), sigma=scale*spread*2.2+12;
       const lateral=Math.exp(-Math.pow((x-W/2)/sigma,2));
-      const perspectiveDepth=clamp((y-260)/280,0,1);
+      const perspectiveDepth=depthPixels?depthPixels[i]/255:clamp((y-260)/280,0,1);
       const depthScale=1-depthWeight*(1-(.34+.66*perspectiveDepth));
       const heatMask=vertical*lateral, mask=heatMask*depthScale, flowY=t*34*vertical;
       const n=smoothNoise(x/Math.max(.45,scale/28),y-flowY,t*1.25);
@@ -121,6 +142,8 @@
   }
   function update(){controls.forEach((el,i)=>document.getElementById(el.id+'Out').textContent=fmt[i](el.value));}
   controls.forEach(c=>c.addEventListener('input',update));update();landscape();raf=requestAnimationFrame(draw);
+  document.getElementById('backgroundFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{drawCover(bg,img);pixels=bg.getImageData(0,0,W,H).data}));
+  document.getElementById('depthFile').addEventListener('change',e=>loadLocalImage(e.target.files[0],img=>{const depthCanvas=document.createElement('canvas');depthCanvas.width=W;depthCanvas.height=H;const depthContext=depthCanvas.getContext('2d',{willReadFrequently:true});drawCover(depthContext,img);depthPixels=depthContext.getImageData(0,0,W,H).data}));
   document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a');a.download='heat-haze-study.png';a.href=canvas.toDataURL('image/png');a.click();});
 })();
 </script>
