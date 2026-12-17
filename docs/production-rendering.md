@@ -66,11 +66,13 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 この数値はマスクファイルから直接集計した矩形面積で、実行時間や見た目の改善を計測したものではない。Canvas出力のROI対全画面画像差、および時間計測はこの環境のブラウザー起動制約で未実施。GPUでは1画素ごとの早期returnに加え、マスク由来のタイル活性判定で波面の分岐発散を避けられるかを候補にする。タイル粒度ごとに余分に処理する画素数、追加マスク帯域、GPU timestampを比較する。
 
-## ノイズ場を半解像度で評価する案
+## 半解像度ノイズ場の空間・時間誤差
 
-CPUでノイズ変位場を同じ時刻1.2秒、960×540、スケール28px、熱源幅30%、深度影響65%、強度8px、レンズ混合50%で計算し、2×2ごとの中心（奇数x/y）だけ評価してバイリニア拡大した。ノイズ成分による変位の差（全変位への寄与は半分）は、熱源マスク内で平均0.00195px、p95=0.00914px、p99=0.01115px、最大0.02138pxだった。熱源外も含めた平均差は0.000122px。比較はfloat32の理想サンプルで、画像のMAE/RMSEや時間方向ちらつきは測っていない。
+2×2低解像度レンダーターゲットの画素中心（元画像の画素インデックス座標で0.5, 2.5, …）にノイズ場を計算し、背景合成時に線形補間する案を調べた。960×540、procedural background、sample-road heat mask/depth、強度8px、スケール28px、深度影響65%、レンズ混合50%、60fps相当で効果時刻0〜2秒（121フレーム）。画像マスクを使うため、熱源幅スライダーは不適用。熱源のある画素・全時刻で、ノイズ由来の変位誤差は平均0.00226px、p95=0.00678px、p99=0.00955px、最大0.04473px。熱源かつ勾配非ゼロの境界ではp95=0.00700px、最大0.04473px。60fpsの隣接フレーム間に生じる追加変位誤差は熱源領域p95=0.000106px、最大0.000348px。
 
-ノイズ式は4回のsinを含むが、参照Canvasは非ゼロ熱源画素32,130箇所だけでノイズを評価する。したがって全画面のノイズを半解像度化すると余計な空画素が増え、75%削減とはならない。活性外接矩形（155×225）の中だけ半解像度で評価すれば、矩形面積の約1/4（約8,719評価点、端数込み）で、32,130個の有効画素より計算点が約72.9%少ない。ただし熱源境界でノイズを低解像度補間したときの画質、別時刻・マスク・レンズ混合率での品質、GPU上の追加パス/テクスチャ帯域とtimestampは未検証。単一時刻の低変位差だけを本番採用根拠にしない。
+時刻1.2秒の最終画像では、全解像度場に対して144画素（0.0278%）が変わり、RGB MAE=0.000111/255、RMSE=0.01131/255、最大差3/255。Pythonの全解像度参照は同じ条件のChromiumレンダーと完全一致（差分0）した。視覚比較は [`assets/half-res-noise-render-comparison.png`](../assets/half-res-noise-render-comparison.png)、60fps時間誤差は [`assets/half-res-noise-temporal-study.png`](../assets/half-res-noise-temporal-study.png)、全数値は [`assets/half-res-noise-temporal-study.json`](../assets/half-res-noise-temporal-study.json)。再生成コードは [`experiments/noise_temporal_study.py`](../experiments/noise_temporal_study.py)（NumPy、Pillow、Matplotlibが必要）。入力画像は [`assets/sample-road-background.png`](../assets/sample-road-background.png)、深度とマスクは既存のsample-road画像。
+
+この品質条件でも、全画面の半解像度パスは毎フレーム129,600点を計算し、参照Canvasがノイズを評価する非ゼロ熱源32,130画素の4.03倍となる。疎なマスクでは全画面半解像度化はむしろ計算点を増やす。熱源・勾配のROIとバイリニア補間の隣接点を含む最小半解像度格子は8,927点で、理想計数ならノイズ評価点を72.2%減らせる。ただしROI限定の追加パス、field書込/読込、GPU timestampは未実装・未計測。この手法は品質候補として残し、GPU実測までは本番採用を決めない。
 
 ## 輪郭レンズ正規化の平方根を省ける条件
 
@@ -99,7 +101,7 @@ DXILとVulkan 1.2 SPIR-Vの双方で頂点・既定ピクセル・参照ピク�
 | `s0` | 背景補間 | linear + clamp sampler |
 | 定数 | 変位、時間、サイズ、強度 | `float4` / `uint4` 境界で16-byte整列 |
 
-実装では`t3`に熱源マスクの中央差分勾配（RG、mask value/pixel）を受け、`b0`に3つの`float4`レーンを配置する。`HEAT_HAZE_VULKAN`定義でVulkanのbindingとフルスクリーン三角形のY向きを切り替える。背景はsRGB SRVでサンプルし、出力をsRGB RTVにすることで補間時にlinearizeし、書き出し時にencodeする。熱源・深度は線形UNORM扱い。
+実装では`t3`に熱源マスクの中央差分勾配（RG、mask value/pixel）を受け、`b0`に3つの`float4`レーンを配置する。`HEAT_HAZE_VULKAN`定義でVulkanのbindingとフルスクリーン三角形のY向きを切り替える。ラスタライズ後のUVはテクセル中心で`(x+0.5)/W`なので、Canvasの整数画素indexでノイズと画面Y深度近似を評価するため`pixel=uv*OutputSize.xy-0.5`とする。色・マスクのTexture samplingには中心UVをそのまま使う。半解像度RTのサンプル中心を元画像座標で表すと0.5, 2.5, …となる。背景はsRGB SRVでサンプルし、出力をsRGB RTVにすることで補間時にlinearizeし、書き出し時にencodeする。熱源・深度は線形UNORM扱い。
 
 再現コマンド（repo rootから）：
 

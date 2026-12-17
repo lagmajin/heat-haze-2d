@@ -16,6 +16,8 @@
 
 デモの「固定条件でCPU比較」ボタンで、固定時刻のフレームを5回暖機した後に30回測り、マスク外スキップON/OFFの中央値・p95と画像差をJSONへ書き出せます。ブラウザー/CPU上のCanvas計測で、GPU計測ではありません。今回の記録は [ベンチマークJSON](assets/canvas-skip-benchmark.json) です。手続き背景にサンプル深度・熱源マスクを使った固定時刻1.2秒のレンダーは [PNG](assets/heat-haze-fixed-frame.png)。
 
+低解像度ノイズ場の空間・60fps時間誤差も比較しました。計測条件・結果JSON・再生成スクリプトは[本番レンダリング計画](docs/production-rendering.md)と[`experiments/noise_temporal_study.py`](experiments/noise_temporal_study.py)、[比較図](assets/half-res-noise-render-comparison.png)、[時間誤差グラフ](assets/half-res-noise-temporal-study.png)を参照してください。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

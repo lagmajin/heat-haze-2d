@@ -73,7 +73,9 @@ float SmoothNoise(float x, float y, float phase)
 float4 PSMain(FullscreenVertex input) : SV_Target0
 {
     float2 uv = input.uv;
-    float2 pixel = uv * OutputSize.xy;
+    // UV addresses texel centers at index + 0.5; Canvas evaluates the same
+    // field using integer texel indices, so subtract the half-pixel offset.
+    float2 pixel = uv * OutputSize.xy - 0.5;
     float heat = HeatMask.SampleLevel(LinearClamp, uv, 0.0);
     float2 gradient = HeatGradient.SampleLevel(LinearClamp, uv, 0.0).rg;
 
