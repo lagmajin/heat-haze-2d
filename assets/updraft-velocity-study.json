@@ -1,0 +1,584 @@
+{
+  "study": "heat-haze-updraft-velocity",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "fps": 60,
+    "durationSeconds": 2.0,
+    "scalesPixels": [
+      12.0,
+      28.0,
+      50.0
+    ],
+    "strengthsPixels": [
+      8.0,
+      18.0
+    ],
+    "depthWeight": 0.65,
+    "lensMix": 0.5,
+    "finalTimeSeconds": 1.2
+  },
+  "variants": {
+    "heatWeighted": "flowY = time * 34 * heat",
+    "uniform": "flowY = time * 34"
+  },
+  "temporalResults": [
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.09797305366086378,
+        "p95": 0.3850609183311462,
+        "p99": 0.630093297958374,
+        "max": 1.201916217803955
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.002346405783106365,
+        "p95": 0.008235931396484375,
+        "p99": 0.011604785919189453,
+        "max": 0.058171749114990234
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.220439370634966,
+        "p95": 0.8663870453834532,
+        "p99": 1.4177097511291503,
+        "max": 2.7043113708496094
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.00527941299945478,
+        "p95": 0.018530845642089844,
+        "p99": 0.026110710501670797,
+        "max": 0.13088655471801758
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.12381231186323853,
+        "p95": 0.5216718196868895,
+        "p99": 1.0118491268157959,
+        "max": 1.6466152667999268
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.002796692252057477,
+        "p95": 0.011537313461303711,
+        "p99": 0.01746535420417783,
+        "max": 0.022282898426055908
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.2785777017025625,
+        "p95": 1.1737614631652828,
+        "p99": 2.2766603660583495,
+        "max": 3.7048842906951904
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.006292557566611754,
+        "p95": 0.02595914006233213,
+        "p99": 0.03929722428321836,
+        "max": 0.050136446952819824
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.10845544909377082,
+        "p95": 0.46794404983520455,
+        "p99": 0.7185671281814572,
+        "max": 1.0925118923187256
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.0026158063817817464,
+        "p95": 0.009630084037780762,
+        "p99": 0.013820648193359375,
+        "max": 0.018577218055725098
+      }
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "frames": 121,
+      "advectionDifferencePx": {
+        "mean": 0.24402476044639268,
+        "p95": 1.0528738975524892,
+        "p99": 1.6167759037017815,
+        "max": 2.4581522941589355
+      },
+      "frameDeltaDifferencePx": {
+        "mean": 0.00588556432631448,
+        "p95": 0.02166748046875,
+        "p99": 0.031096458435058594,
+        "max": 0.04179859161376953
+      }
+    }
+  ],
+  "imageResults": [
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 4353,
+      "changedPixelPercent": 0.8396990740740742,
+      "maeRgbCode": 0.005153034979423868,
+      "maxRgbDifference": 58
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 7242,
+      "changedPixelPercent": 1.3969907407407407,
+      "maeRgbCode": 0.010475180041152263,
+      "maxRgbDifference": 147
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 4848,
+      "changedPixelPercent": 0.9351851851851852,
+      "maeRgbCode": 0.006518132716049382,
+      "maxRgbDifference": 105
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 7567,
+      "changedPixelPercent": 1.4596836419753088,
+      "maeRgbCode": 0.012381044238683128,
+      "maxRgbDifference": 165
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 4344,
+      "changedPixelPercent": 0.8379629629629629,
+      "maeRgbCode": 0.005972865226337449,
+      "maxRgbDifference": 55
+    },
+    {
+      "mask": "road",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 7256,
+      "changedPixelPercent": 1.3996913580246912,
+      "maeRgbCode": 0.011956018518518519,
+      "maxRgbDifference": 97
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "single_disk",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "four_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 12.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 28.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 8.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "dispersed_dots",
+      "noiseScalePixels": 50.0,
+      "strengthPixels": 18.0,
+      "timeSeconds": 1.2,
+      "changedPixels": 0,
+      "changedPixelPercent": 0.0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "uniformUpdraft": false,
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "path": "assets/updraft-shader-variants/heat_haze_tile_composite-updraft0.dxil",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        }
+      },
+      {
+        "uniformUpdraft": false,
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "path": "assets/updraft-shader-variants/heat_haze_tile_composite-updraft0.spv",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null
+      },
+      {
+        "uniformUpdraft": true,
+        "backend": "dxil",
+        "bytes": 6792,
+        "sha256": "4422ffbf0d71c95b16eb618c3b75c7e107985125bd5c9456384e08ce7443ed82",
+        "path": "assets/updraft-shader-variants/heat_haze_tile_composite-updraft1.dxil",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        }
+      },
+      {
+        "uniformUpdraft": true,
+        "backend": "spirv",
+        "bytes": 6396,
+        "sha256": "1b7715c63eed3d6a792f178d22c9ce70523c3ef9bd6015e2044df9d389efbde5",
+        "path": "assets/updraft-shader-variants/heat_haze_tile_composite-updraft1.spv",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null
+      }
+    ]
+  },
+  "computeModel": {
+    "heatWeightedPerPixelFlowMultiply": 1,
+    "uniformPerPixelFlowMultiply": 0,
+    "note": "One float multiply removed in flowY per active composite pixel; no GPU timing available."
+  },
+  "limits": [
+    "Synthetic masks and road image; metrics describe pixel field differences, not subjective quality.",
+    "Uniform flow changes the phase motion throughout the mask and may look less tied to local heat strength.",
+    "Static DXIL operation counts and binary size do not predict GPU runtime; hardware timestamps remain required."
+  ]
+}

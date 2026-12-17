@@ -9,6 +9,9 @@
 #ifndef HEAT_HAZE_FAST_SIN_DEGREE
 #define HEAT_HAZE_FAST_SIN_DEGREE 0
 #endif
+#ifndef HEAT_HAZE_UNIFORM_UPDRAFT
+#define HEAT_HAZE_UNIFORM_UPDRAFT 0
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -180,7 +183,11 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
     {
         float time = Motion.x;
         float noiseScale = max(0.45, Motion.z / 28.0);
+#if HEAT_HAZE_UNIFORM_UPDRAFT
+        float flowY = time * 34.0;
+#else
         float flowY = time * 34.0 * heat;
+#endif
         float noiseX = clamp(SmoothNoise(pixel.x / noiseScale,
                                          pixel.y - flowY,
                                          time * 1.25) * mask, -1.0, 1.0);

@@ -337,3 +337,9 @@ noise位相に使う4つの`sin`を、range reductionと縮約区間[-π/2,π/2]
 HLSL macro `HEAT_HAZE_FAST_SIN_DEGREE=0/7/9` を追加し、各variantのDXIL/SPIR-Vを生成してDXIL validationした。静的IRでは4 sin callsiteをなくせたが、現係数のDXIL sizeはexact 6,796B、7次7,256B、9次7,288B、SPIR-Vもexact 6,416Bに対し7次8,400B、9次8,560Bへ増加。従ってsin命令削減はruntime高速化を示さず、range reductionのfloor/absと多項式ALUが増える。動的精度・全adapterのshader loweringとGPU時間は未測定。実機timestamp/counter比較まで採用判断を保留する。
 
 位相引数だけの追加ストレス検査では[-10,000,10,000] radiansの100万点でも最大誤差0.000756だったが、[-1,000,000,1,000,000]では7次・9次とも最大0.0588まで増えた。浮動小数の`x - 2π floor(x/2π)`で先に大きな商を作るため、float32のrange reduction精度が失われる。現在のeffect設定位相の通常範囲を想定外に超える場合はこの近似を使わず、bounded phaseを行うか正確な`sin`へ戻す。再現scriptはnormal/wide/extreme各100万点をJSONへ出す。
+
+### 熱重み付き上昇流と一様上昇流
+
+現在のnoise座標は`flowY=time*34*heat`で、熱マスク強度に応じて位相速度も変わる。これをマスク内一様な`flowY=time*34`と比較した。roadの2秒/60fps、3 noise scale×2強度では両者の変位差p95は0.385〜1.174px、フレーム間差分のp95は0.0082〜0.0260px。6形状×3 scale×2強度のt=1.2s最終画像では、最大7,567画素が変わり、最大RGB MAEは0.0124 code/255。差は小さいが、数値だけで自然さを決めずレンダーシートを確認する。図は [`assets/updraft-velocity-render-comparison.png`](../assets/updraft-velocity-render-comparison.png)、全条件とshader build情報は [`assets/updraft-velocity-study.json`](../assets/updraft-velocity-study.json)、再現scriptは [`experiments/updraft_velocity_study.py`](../experiments/updraft_velocity_study.py)。
+
+一様版はHLSLのflow座標式から熱mask乗算1つを外し、DXIL size 6,796→6,792B、SPIR-V 6,416→6,396Bとなった。ただしDXIL静的intrinsic callsite数は同じで、binary sizeもGPU速度の代理値ではない。uniform pathは熱量が弱い場所でもmask内の位相速度を保つため、熱勾配と流れの結び付きが弱くなる。性能採用はGPU timestamp/counter、見た目採用は連続動画と対象sceneで判断する。
