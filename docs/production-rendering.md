@@ -123,6 +123,12 @@ HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR centr
 
 この結果から、単一の疎なroad supportなら16px tileまたはbboxが詰まるが、分離した/細長い/点在するmaskはbboxを大きく処理してしまう。tile listは分散dotでも改善する一方、16px tileでもsupportの6.68倍を処理し、4px tileへ細分するとtile数とGPU管理コストが増えるため、自動的な速度優位とは言えない。形状adaptiveなtile粒度か、mask近傍に密なregionを合併する方法が候補。数値・可視化・再現コードは [`assets/mask-morphology-tile-study.json`](../assets/mask-morphology-tile-study.json)、[`assets/mask-morphology-tile-coverage.png`](../assets/mask-morphology-tile-coverage.png)、[`assets/mask-morphology-tile-cost.png`](../assets/mask-morphology-tile-cost.png)、[`experiments/mask_morphology_tile_study.py`](../experiments/mask_morphology_tile_study.py)。これはCPU上の面積計数と合成maskであり、GPU timestamp/分岐効率の測定ではない。
 
+### 異なるmask形状での16px tile画像一致
+
+同じ6種maskを手続き道路背景へ適用し、960×540・time 1.2s・noise scale28px・depth65%・lens mix50%で全画面参照と16px active-tile coverageのみを描く経路を比較した。強度8pxと18pxの両方、計12ケースで差分画素0・最大RGB差0。active tile判定は`heat != 0 OR gradient != 0`を使うため、mask境界で熱値0でも勾配のみ残る画素を落とさない。
+
+これはCPU画像シミュレーションで、GPUのdispatchや実時間を評価しない。画面では全画面とtile限定画像が一致しても、形状別の処理面積差は残る（前節）。レンダー画像一覧は [`assets/mask-morphology-roi-render-study.png`](../assets/mask-morphology-roi-render-study.png)、全差分値は [`assets/mask-morphology-roi-render-study.json`](../assets/mask-morphology-roi-render-study.json)、再生成コードは [`experiments/mask_morphology_roi_render_study.py`](../experiments/mask_morphology_roi_render_study.py)。
+
 ### HLSL active tile compactionの試作
 
 [`shaders/heat_haze_tile_cull.hlsl`](../shaders/heat_haze_tile_cull.hlsl)は16×16スレッド群ごとに熱源maskまたは勾配が有効な画素を検査し、groupshared flagでタイルを1回だけactive listへatomic appendするcompute prepass。DXC 1.10.2611でDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通した。DXIL 5,088 bytes、SPIR-V 2,796 bytes。再現コマンド・hashは [`assets/tile-cull-shader-validation.json`](../assets/tile-cull-shader-validation.json)。

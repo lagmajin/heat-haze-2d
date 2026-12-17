@@ -1,0 +1,276 @@
+{
+  "study": "mask-morphology-tiled-render-parity",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "tileSizePixels": 16,
+  "strengthsPixels": [
+    8.0,
+    18.0
+  ],
+  "noiseScalePixels": 28.0,
+  "fixedTimeSeconds": 1.2,
+  "depthWeight": 0.65,
+  "lensMix": 0.5,
+  "supportRule": "heat mask nonzero OR central-difference gradient nonzero",
+  "results": [
+    {
+      "maskName": "road",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 146,
+      "supportPixels": 32673,
+      "tileCoveragePixels": 36736,
+      "tileCoveragePercent": 7.08641975308642,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 146,
+      "supportPixels": 32673,
+      "tileCoveragePixels": 36736,
+      "tileCoveragePercent": 7.08641975308642,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 152,
+      "supportPixels": 32589,
+      "tileCoveragePixels": 38912,
+      "tileCoveragePercent": 7.506172839506172,
+      "outputBoundsXYXY": [
+        368,
+        224,
+        592,
+        448
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 152,
+      "supportPixels": 32589,
+      "tileCoveragePixels": 38912,
+      "tileCoveragePercent": 7.506172839506172,
+      "outputBoundsXYXY": [
+        368,
+        224,
+        592,
+        448
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 174,
+      "supportPixels": 32516,
+      "tileCoveragePixels": 44544,
+      "tileCoveragePercent": 8.592592592592592,
+      "outputBoundsXYXY": [
+        208,
+        112,
+        752,
+        432
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 174,
+      "supportPixels": 32516,
+      "tileCoveragePixels": 44544,
+      "tileCoveragePercent": 8.592592592592592,
+      "outputBoundsXYXY": [
+        208,
+        112,
+        752,
+        432
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 217,
+      "supportPixels": 33680,
+      "tileCoveragePixels": 55552,
+      "tileCoveragePercent": 10.716049382716049,
+      "outputBoundsXYXY": [
+        384,
+        208,
+        624,
+        448
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 217,
+      "supportPixels": 33680,
+      "tileCoveragePixels": 55552,
+      "tileCoveragePercent": 10.716049382716049,
+      "outputBoundsXYXY": [
+        384,
+        208,
+        624,
+        448
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 401,
+      "supportPixels": 34556,
+      "tileCoveragePixels": 102656,
+      "tileCoveragePercent": 19.80246913580247,
+      "outputBoundsXYXY": [
+        0,
+        32,
+        960,
+        464
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 401,
+      "supportPixels": 34556,
+      "tileCoveragePixels": 102656,
+      "tileCoveragePercent": 19.80246913580247,
+      "outputBoundsXYXY": [
+        0,
+        32,
+        960,
+        464
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 1141,
+      "supportPixels": 43412,
+      "tileCoveragePixels": 289984,
+      "tileCoveragePercent": 55.93827160493827,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "tileSizePixels": 16,
+      "activeTiles": 1141,
+      "supportPixels": 43412,
+      "tileCoveragePixels": 289984,
+      "tileCoveragePercent": 55.93827160493827,
+      "outputBoundsXYXY": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "changedPixelsVsFull": 0,
+      "maeRgbVsFull": 0.0,
+      "maxRgbDifferenceVsFull": 0,
+      "supportFullyCovered": true
+    }
+  ],
+  "limits": [
+    "CPU image simulation; no GPU timing or wavefront divergence measured.",
+    "Six masks share one procedural road background and one fixed time.",
+    "Tiled render is limited to conservative active tile coverage, then samples the full source image."
+  ]
+}

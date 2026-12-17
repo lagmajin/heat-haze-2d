@@ -36,6 +36,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 道路・単一円・分離島・密集島・細波・分散点の6種マスクで、heatまたはgradient supportに対するタイル処理率と外接矩形ROIを比較しました。[被覆画像](assets/mask-morphology-tile-coverage.png)、[計算量グラフ](assets/mask-morphology-tile-cost.png)、[全数値JSON](assets/mask-morphology-tile-study.json)、[再生成スクリプト](experiments/mask_morphology_tile_study.py)。
 
+同じ6種マスクを背景画像へ適用し、全画面レンダーと16px active-tile ROIレンダーを強度8px/18pxで比較しました。[画像比較](assets/mask-morphology-roi-render-study.png)、[差分JSON](assets/mask-morphology-roi-render-study.json)、[再生成コード](experiments/mask_morphology_roi_render_study.py)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)
