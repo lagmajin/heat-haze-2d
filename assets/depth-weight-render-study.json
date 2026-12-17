@@ -27,10 +27,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 3.385226249694824,
-        "p95OnSupport": 9.638394355773926,
-        "p99OnSupport": 11.377673149108887,
-        "maxOnSupport": 13.304730415344238
+        "meanOnSupport": 3.6244332790374756,
+        "p95OnSupport": 10.414361953735352,
+        "p99OnSupport": 12.88923454284668,
+        "maxOnSupport": 15.012003898620605
       },
       "maskDepthScaleRange": {
         "min": 1.0,
@@ -54,10 +54,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 3.153306722640991,
-        "p95OnSupport": 9.315054893493652,
-        "p99OnSupport": 11.205076217651367,
-        "maxOnSupport": 13.292678833007812
+        "meanOnSupport": 3.3790407180786133,
+        "p95OnSupport": 10.140684127807617,
+        "p99OnSupport": 12.65761947631836,
+        "maxOnSupport": 14.998404502868652
       },
       "maskDepthScaleRange": {
         "min": 0.8142940998077393,
@@ -65,10 +65,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 7913,
-        "changedPixelPercent": 1.5264274691358024,
-        "maeRgb": 0.025515046296296296,
-        "maxRgbDifference": 78
+        "changedPixels": 7972,
+        "changedPixelPercent": 1.5378086419753085,
+        "maeRgb": 0.025666152263374487,
+        "maxRgbDifference": 101
       }
     },
     {
@@ -81,10 +81,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 2.953103542327881,
-        "p95OnSupport": 9.000816345214844,
-        "p99OnSupport": 11.065561294555664,
-        "maxOnSupport": 13.2823486328125
+        "meanOnSupport": 3.167290687561035,
+        "p95OnSupport": 9.822081565856934,
+        "p99OnSupport": 12.474246978759766,
+        "maxOnSupport": 14.986748695373535
       },
       "maskDepthScaleRange": {
         "min": 0.6551176905632019,
@@ -92,10 +92,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 11589,
-        "changedPixelPercent": 2.2355324074074074,
-        "maeRgb": 0.04537937242798354,
-        "maxRgbDifference": 136
+        "changedPixels": 11668,
+        "changedPixelPercent": 2.2507716049382718,
+        "maeRgb": 0.04680041152263374,
+        "maxRgbDifference": 130
       }
     },
     {
@@ -108,10 +108,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 2.718745708465576,
-        "p95OnSupport": 8.67970085144043,
-        "p99OnSupport": 10.857503890991211,
-        "maxOnSupport": 13.270297050476074
+        "meanOnSupport": 2.919462203979492,
+        "p95OnSupport": 9.413867950439453,
+        "p99OnSupport": 12.231761932373047,
+        "maxOnSupport": 14.973148345947266
       },
       "maskDepthScaleRange": {
         "min": 0.46941179037094116,
@@ -119,10 +119,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 13712,
-        "changedPixelPercent": 2.6450617283950617,
-        "maeRgb": 0.06452096193415638,
-        "maxRgbDifference": 176
+        "changedPixels": 13882,
+        "changedPixelPercent": 2.677854938271605,
+        "maeRgb": 0.06691550925925926,
+        "maxRgbDifference": 174
       }
     },
     {
@@ -135,10 +135,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 3.385226249694824,
-        "p95OnSupport": 9.638394355773926,
-        "p99OnSupport": 11.377673149108887,
-        "maxOnSupport": 13.304730415344238
+        "meanOnSupport": 3.6244332790374756,
+        "p95OnSupport": 10.414361953735352,
+        "p99OnSupport": 12.88923454284668,
+        "maxOnSupport": 15.012003898620605
       },
       "maskDepthScaleRange": {
         "min": 1.0,
@@ -162,10 +162,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 3.1533079147338867,
-        "p95OnSupport": 9.314437866210938,
-        "p99OnSupport": 11.20521354675293,
-        "maxOnSupport": 13.293754577636719
+        "meanOnSupport": 3.3790416717529297,
+        "p95OnSupport": 10.138657569885254,
+        "p99OnSupport": 12.653349876403809,
+        "maxOnSupport": 14.999618530273438
       },
       "maskDepthScaleRange": {
         "min": 0.8143750429153442,
@@ -173,10 +173,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 7912,
-        "changedPixelPercent": 1.5262345679012346,
-        "maeRgb": 0.02550925925925926,
-        "maxRgbDifference": 78
+        "changedPixels": 7980,
+        "changedPixelPercent": 1.5393518518518519,
+        "maeRgb": 0.025664866255144032,
+        "maxRgbDifference": 102
       }
     },
     {
@@ -189,10 +189,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 2.9531052112579346,
-        "p95OnSupport": 9.001657485961914,
-        "p99OnSupport": 11.065288543701172,
-        "maxOnSupport": 13.284346580505371
+        "meanOnSupport": 3.1672911643981934,
+        "p95OnSupport": 9.823431015014648,
+        "p99OnSupport": 12.472216606140137,
+        "maxOnSupport": 14.98900318145752
       },
       "maskDepthScaleRange": {
         "min": 0.6552678942680359,
@@ -200,10 +200,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 11586,
-        "changedPixelPercent": 2.2349537037037037,
-        "maeRgb": 0.045383230452674894,
-        "maxRgbDifference": 136
+        "changedPixels": 11679,
+        "changedPixelPercent": 2.2528935185185186,
+        "maeRgb": 0.04682227366255144,
+        "maxRgbDifference": 130
       }
     },
     {
@@ -216,10 +216,10 @@
       "heatSupportPixels": 32673,
       "displacedSupportPixels": 32673,
       "displacementMagnitudePx": {
-        "meanOnSupport": 2.71874737739563,
-        "p95OnSupport": 8.677705764770508,
-        "p99OnSupport": 10.855868339538574,
-        "maxOnSupport": 13.273370742797852
+        "meanOnSupport": 2.919462203979492,
+        "p95OnSupport": 9.414578437805176,
+        "p99OnSupport": 12.232386589050293,
+        "maxOnSupport": 14.976617813110352
       },
       "maskDepthScaleRange": {
         "min": 0.46964287757873535,
@@ -227,10 +227,10 @@
       },
       "nominalActivePixelCostVsWeight0": 1.0,
       "vsNoDepthAttenuation": {
-        "changedPixels": 13704,
-        "changedPixelPercent": 2.6435185185185186,
-        "maeRgb": 0.0645338220164609,
-        "maxRgbDifference": 176
+        "changedPixels": 13894,
+        "changedPixelPercent": 2.68016975308642,
+        "maeRgb": 0.0669412294238683,
+        "maxRgbDifference": 174
       }
     }
   ],

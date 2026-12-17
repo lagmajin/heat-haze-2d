@@ -275,6 +275,13 @@ The required list upper bound is `ceil(width / edge) * ceil(height / edge)` `uin
 
 ### 深度weightと2.5Dレンダーの見た目
 
-960×540、同じroad背景/heat mask、strength 18px、noise scale 28px、time 1.2s、lens mix 50%で、深度weight 0/35/65/100%を比較した。入力はsample-road-depth画像とscreen-Y fallbackの2通り。weight 65%時、mask support上の変位平均はweight 0の3.385pxから2.953pxへ、p95は9.638pxから9.001pxへ低下。depth imageのweight 65%レンダーはweight 0に対して11,589画素（2.236%）が変わり、RGB MAE=0.0454 code/255、最大差136 codeだった。最大変位は13.305pxから13.282pxとほぼ同じで、100%でも13.270px。輪郭勾配を正規化するlens項がdepth scaleの影響を相殺する場所があるため、最大値だけで減衰を評価できない。全8レンダーは [`assets/depth-weight-render-study.png`](../assets/depth-weight-render-study.png)、数値JSONは [`assets/depth-weight-render-study.json`](../assets/depth-weight-render-study.json)、再生成コードは [`experiments/depth_weight_render_study.py`](../experiments/depth_weight_render_study.py)。
+960×540、同じroad背景/heat mask、strength 18px、noise scale 28px、time 1.2s、lens mix 50%で、深度weight 0/35/65/100%を比較した。入力はsample-road-depth画像とscreen-Y fallbackの2通り。weight 65%時、mask support上の変位平均はweight 0の3.624pxから3.167pxへ、p95は10.414pxから9.822pxへ低下。depth imageのweight 65%レンダーはweight 0に対して11,668画素（2.251%）が変わり、RGB MAE=0.0468 code/255、最大差130 codeだった。最大変位は15.012pxから14.987pxとほぼ同じで、100%でも14.973px。輪郭勾配を正規化するlens項がdepth scaleの影響を相殺する場所があるため、最大値だけで減衰を評価できない。全8レンダーは [`assets/depth-weight-render-study.png`](../assets/depth-weight-render-study.png)、数値JSONは [`assets/depth-weight-render-study.json`](../assets/depth-weight-render-study.json)、再生成コードは [`experiments/depth_weight_render_study.py`](../experiments/depth_weight_render_study.py)。
 
 深度weightはmask値と勾配を減衰させて見た目を制御するが、support検査を早期return/タイルcull前に行う現在の構成では、正の値が残る画素集合を減らさず、shader pixel数削減にはならない。深度画像は実測geometryでなく手続きscene用のgrayscale map。画像difference maxはedge/道路標示など高コントラスト箇所のsRGB code差で、GPU実測や知覚品質スコアではない。実時間、depth format精度、実写向け調整は未評価。
+
+
+### 熱揺らぎの成分別レンダーシート
+
+同じ道路scene・960×540・t=1.2s・strength 18px・scale 28px・depth 65%・lens gain 36で、元画像、noise-only、contour-lens-only、50:50合成を並べた。さらに同じ入力でdepth weight 0%と65%を横並びにした6枚シートを出力した。注釈付き [`assets/heat-haze-component-render-sheet.png`](../assets/heat-haze-component-render-sheet.png)、変位/画素変化JSON [`assets/heat-haze-component-render-sheet.json`](../assets/heat-haze-component-render-sheet.json)、再生成 [`experiments/heat_haze_component_render_sheet.py`](../experiments/heat_haze_component_render_sheet.py)。
+
+support上の平均変位はnoise-only 2.070px、lens-only 5.484px、50:50合成3.167px。これは同一フレームの見た目と値を整理するもので、知覚評価やGPU速度の根拠ではない。

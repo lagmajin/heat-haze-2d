@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+元画像・noise-only・contour-lens-only・50:50合成とdepth weight比較の注釈付き[レンダーシート](assets/heat-haze-component-render-sheet.png)を追加しました。[数値JSON](assets/heat-haze-component-render-sheet.json)、[再生成コード](experiments/heat_haze_component_render_sheet.py)。
+
 深度weight 0/35/65/100%とdepth map/screen-Y fallbackを比較し、2.5Dレンダー画像と変位・画素差を保存しました。[比較PNG](assets/depth-weight-render-study.png)、[全数値JSON](assets/depth-weight-render-study.json)、[再生成コード](experiments/depth_weight_render_study.py)。
 
 tile dispatchの端数寸法、list容量、異なるtile edgeによる取りこぼしをCPUで49,923条件検証しました。[契約JSON](assets/tile-dispatch-contract-study.json)、[再生成コード](experiments/tile_dispatch_contract_study.py)。

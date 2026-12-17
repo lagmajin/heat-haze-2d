@@ -24,7 +24,8 @@ def main():
     gx[:,1:-1]=(heat[:,2:]-heat[:,:-2])*.5; gx[:,0]=(heat[:,1]-heat[:,0])*.5; gx[:,-1]=(heat[:,-1]-heat[:,-2])*.5
     gy[1:-1]=(heat[2:]-heat[:-2])*.5; gy[0]=heat[1]-heat[0]; gy[-1]=heat[-1]-heat[-2]
     support=(heat>0)|(gx!=0)|(gy!=0)
-    base_nx,base_ny=render.noise_field(xx,yy,heat,heat,SCALE,TIME)
+    # Request unmasked noise so each candidate applies its depth-weighted heat mask exactly once.
+    base_nx,base_ny=render.noise_field(xx,yy,heat,np.ones_like(heat),SCALE,TIME)
     cases={}; rows=[]
     ref_dx=STRENGTH*((1-LENS_MIX)*np.clip(base_nx*heat,-1,1)+LENS_MIX*gx)
     ref_dy=STRENGTH*((1-LENS_MIX)*np.clip(base_ny*heat,-1,1)+LENS_MIX*gy)

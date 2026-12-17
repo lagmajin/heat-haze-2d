@@ -1,0 +1,89 @@
+{
+  "study": "heat-haze-component-render-sheet",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "parameters": {
+    "timeSeconds": 1.2,
+    "noiseScalePixels": 28.0,
+    "strengthPixels": 18.0,
+    "depthWeight": 0.65,
+    "lensGain": 36.0,
+    "lensMix": 0.5
+  },
+  "variants": [
+    {
+      "variant": "Original background",
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 0.0,
+        "p95OnSupport": 0.0,
+        "maxOnSupport": 0.0
+      }
+    },
+    {
+      "variant": "Noise only",
+      "changedPixels": 13072,
+      "maeRgbCode": 0.09860468106995884,
+      "maxRgbDifference": 184,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 2.0696427822113037,
+        "p95OnSupport": 7.657199382781982,
+        "maxOnSupport": 12.25713062286377
+      }
+    },
+    {
+      "variant": "Contour lens only",
+      "changedPixels": 18900,
+      "maeRgbCode": 0.20181841563786007,
+      "maxRgbDifference": 184,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 5.483864784240723,
+        "p95OnSupport": 15.906298637390137,
+        "maxOnSupport": 18.0
+      }
+    },
+    {
+      "variant": "50:50 combined",
+      "changedPixels": 18313,
+      "maeRgbCode": 0.1513085133744856,
+      "maxRgbDifference": 184,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.167290687561035,
+        "p95OnSupport": 9.822081565856934,
+        "maxOnSupport": 14.986747741699219
+      }
+    },
+    {
+      "variant": "Depth weight 0%",
+      "changedPixels": 19790,
+      "maeRgbCode": 0.17700552983539095,
+      "maxRgbDifference": 184,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.6244332790374756,
+        "p95OnSupport": 10.414361953735352,
+        "maxOnSupport": 15.012003898620605
+      }
+    },
+    {
+      "variant": "Depth weight 65%",
+      "changedPixels": 18313,
+      "maeRgbCode": 0.1513085133744856,
+      "maxRgbDifference": 184,
+      "displacementMagnitudePx": {
+        "meanOnSupport": 3.167290687561035,
+        "p95OnSupport": 9.822081565856934,
+        "maxOnSupport": 14.986747741699219
+      }
+    }
+  ],
+  "renderSheet": "assets/heat-haze-component-render-sheet.png",
+  "limits": [
+    "CPU float32 displacement and linear-light image model; not GPU execution or timing.",
+    "Sample road/depth/mask are procedural study assets rather than captured footage or measured depth.",
+    "Changed-pixel and RGB code differences measure output change, not perceptual quality."
+  ]
+}
