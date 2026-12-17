@@ -96,7 +96,7 @@ compute compositeのsRGB SRV＋analytic encodeと参照LUT encodeを比較しま
 詳細は [`docs/research-plan.md`](docs/research-plan.md) を参照してください。
 本番品質、画質と計算量の比較、および HLSL / CUDA の移行方針は [`docs/production-rendering.md`](docs/production-rendering.md) にまとめています。
 
-周期sinの7次/9次近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
+周期sinの7次/9次最小最大誤差近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
 
 ## ライセンスと素材
 

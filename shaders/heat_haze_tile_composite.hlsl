@@ -75,12 +75,12 @@ float HeatSin(float x)
     float folded = absolute > HALF_PI ? PI - absolute : absolute;
     float z = folded * folded;
 #if HEAT_HAZE_FAST_SIN_DEGREE == 7
-    float polynomial = 1.0 + z * (-0.166666666666667
-        + z * (0.008333333333333 - z * 0.000198412698413));
+    float polynomial = 0.999996615891125 + z * (-0.166648283779685
+        + z * (0.0083063252003073 - z * 0.000183636534159));
 #else
-    float polynomial = 1.0 + z * (-0.166666666666667
-        + z * (0.008333333333333 + z * (-0.000198412698413
-        + z * 0.000002755731922)));
+    float polynomial = 0.999999976466414 + z * (-0.16666647577746
+        + z * (0.00833289904134553 + z * (-0.000198008569357463
+        + z * 0.00000259041671721725)));
 #endif
     return (wrapped < 0.0 ? -1.0 : 1.0) * folded * polynomial;
 #endif

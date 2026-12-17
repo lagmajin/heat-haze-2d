@@ -11,6 +11,7 @@ from PIL import Image
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from scipy.optimize import linprog
 import mask_morphology_tile_study as morph
 import noise_resolution_quality_sweep as render
 
@@ -34,9 +35,9 @@ def sin_variant(x,degree):
     folded=np.where(absolute>halfpi,pi-absolute,absolute).astype(np.float32)
     z=folded*folded
     if degree==7:
-        p=np.float32(1)+z*(np.float32(-.166666666666667)+z*(np.float32(.008333333333333)-z*np.float32(.000198412698413)))
+        p=np.float32(.999996615891125)+z*(np.float32(-.166648283779685)+z*(np.float32(.0083063252003073)-z*np.float32(.000183636534159)))
     else:
-        p=np.float32(1)+z*(np.float32(-.166666666666667)+z*(np.float32(.008333333333333)+z*(np.float32(-.000198412698413)+z*np.float32(.000002755731922))))
+        p=np.float32(.999999976466414)+z*(np.float32(-.16666647577746)+z*(np.float32(.00833289904134553)+z*(np.float32(-.000198008569357463)+z*np.float32(.00000259041671721725))))
     sign=np.where(wrapped<0,np.float32(-1),np.float32(1))
     return sign*folded*p
 
@@ -178,6 +179,17 @@ def main():
                'timeSeconds':TIME_FINAL,'sinDegree':degree,'imageDifferenceVsExact':m})
           if scale==28 and strength==18: image_panels[(degree,name)]=image
     # Per-argument approximation error over 1M values spanning actual phases and extra range.
+    # Fit odd polynomials against worst-case absolute error on the folded domain.
+    fit_x=np.linspace(0,np.pi/2,100001)
+    fitted_coefficients={}
+    for degree in (7,9):
+      terms=(degree+1)//2
+      design=np.stack([fit_x**(2*i+1) for i in range(terms)],axis=1)
+      constraints=np.concatenate([np.c_[design,-np.ones(len(fit_x))],np.c_[-design,-np.ones(len(fit_x))]])
+      bounds=np.r_[np.sin(fit_x),-np.sin(fit_x)]
+      fit=linprog([0]*terms+[1],A_ub=constraints,b_ub=bounds,bounds=[(None,None)]*terms+[(0,None)],
+        method='highs',options={'dual_feasibility_tolerance':1e-10,'primal_feasibility_tolerance':1e-10})
+      fitted_coefficients[str(degree)]={'coefficients':fit.x[:-1].tolist(),'sampledMaximumError':float(fit.fun)}
     # HeatHaze's composite phases are unbounded products of user parameters.
     # Check the normal phase envelope and deliberately hostile large arguments.
     argument_errors={}
@@ -193,10 +205,10 @@ def main():
       'variants':[{'degree':0,'name':'exact_sin','callsPerActivePixel':4},
         {'degree':7,'name':'range-reduced Taylor polynomial degree 7','callsPerActivePixel':0},
         {'degree':9,'name':'range-reduced Taylor polynomial degree 9','callsPerActivePixel':0}],
-      'rangeTests':argument_errors,
+      'rangeTests':argument_errors,'minimaxFitsOnFoldedInterval':fitted_coefficients,
       'temporalResults':temporal_rows,'imageResults':mask_rows,
       'shaderBuild':{'compiler':compiler,'variants':shader_build},
-      'method':'HLSL formula range-reduces to [-pi,pi], folds to [-pi/2,pi/2], then evaluates Taylor polynomial. CPU float32 field and linear-light image model compared with NumPy sin reference.',
+      'method':'HLSL formula range-reduces to [-pi,pi], folds to [-pi/2,pi/2], then evaluates odd polynomial coefficients fit by linear-program minimax approximation. CPU float32 field and linear-light image model compared with NumPy sin reference.',
       'limits':['Polynomial removes explicit sin callsites but adds range reduction, floor, abs, selection, and multiply-add operations; instruction count does not establish speed.',
         'No GPU output, SFU utilization, occupancy, compiler lowering, or timestamp measurement.',
         'Synthetic masks and procedural road texture; motion/temporal metrics are not perceptual judgments.',
