@@ -18,6 +18,8 @@
 
 低解像度ノイズ場の空間・60fps時間誤差も比較しました。計測条件・結果JSON・再生成スクリプトは[本番レンダリング計画](docs/production-rendering.md)と[`experiments/noise_temporal_study.py`](experiments/noise_temporal_study.py)、[比較図](assets/half-res-noise-render-comparison.png)、[時間誤差グラフ](assets/half-res-noise-temporal-study.png)を参照してください。
 
+ノイズfield解像度（1/2・1/3・1/4）、ノイズ尺度、変位強度を組み合わせた固定時刻比較も追加しました。[誤差ヒートマップ](assets/noise-resolution-quality-sweep.png)、[レンダー比較](assets/noise-resolution-render-comparison.png)、[全条件JSON](assets/noise-resolution-quality-sweep.json)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

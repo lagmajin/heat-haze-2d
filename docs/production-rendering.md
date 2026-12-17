@@ -74,6 +74,14 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 この品質条件でも、全画面の半解像度パスは毎フレーム129,600点を計算し、参照Canvasがノイズを評価する非ゼロ熱源32,130画素の4.03倍となる。疎なマスクでは全画面半解像度化はむしろ計算点を増やす。熱源・勾配のROIとバイリニア補間の隣接点を含む最小半解像度格子は8,927点で、理想計数ならノイズ評価点を72.2%減らせる。ただしROI限定の追加パス、field書込/読込、GPU timestampは未実装・未計測。この手法は品質候補として残し、GPU実測までは本番採用を決めない。
 
+### field解像度・ノイズ尺度・変位強度の固定時刻比較
+
+最終画面を960×540に固定し、内部ノイズfieldを全解像度・1/2・1/3・1/4、ノイズ尺度12/28/50px、変位強度8/18pxに振った24条件を時刻1.2秒で比較した（背景・熱源マスク・深度は同じサンプル、深度影響65%、レンズ混合50%、linear-light）。場の解像度を下げるほど差は増え、尺度12px・強度18px・1/4解像度の厳しい条件でも、熱源画素内の変位誤差p95=0.0687px、最終画像MAE=0.000952/255、最大RGB差11/255だった。尺度28px・強度8pxでは、1/2場のp95=0.00710px・画像MAE=0.000111/255・最大3/255、1/4場は0.01234px・0.000210/255・最大4/255。
+
+全画面field評価点は1/2解像度で129,600、1/3で57,600、1/4で32,400。比較元の解析ノイズは非ゼロ熱源32,130画素だけなので、全画面1/2と1/3では評価点が元より多く、1/4でようやく同程度になる。熱源ROIに限定した理想field点数は1/2=8,814、1/3=3,975、1/4=2,280だが、パス起動とfieldの書込・読込を含まない。
+
+これは内部field解像度を変えたCPU画像シミュレーションで、最終canvas解像度を変えた試験ではない。24条件の全データは [`assets/noise-resolution-quality-sweep.json`](../assets/noise-resolution-quality-sweep.json)、誤差ヒートマップは [`assets/noise-resolution-quality-sweep.png`](../assets/noise-resolution-quality-sweep.png)、画像比較は [`assets/noise-resolution-render-comparison.png`](../assets/noise-resolution-render-comparison.png)、再生成コードは [`experiments/noise_resolution_quality_sweep.py`](../experiments/noise_resolution_quality_sweep.py)。GPU速度と時間ちらつきは未検証。
+
 ## 輪郭レンズ正規化の平方根を省ける条件
 
 レンズ変位は $g/|g|\cdot\mathrm{saturate}(|g|k)$。$|g|k\le1$ ならこれは厳密に $gk$ なので、平方根と2成分の除算を避けられる。HLSLに `HEAT_HAZE_REFERENCE_LENS` で元式へ戻せる比較用コンパイル分岐を加えた。既定パスは二乗長を比較し、小勾配では `g * gain`、飽和する大勾配だけ `g * rsqrt(dot(g,g))` を使う。元の $|g|\le10^{-8}$ のゼロ扱いも二乗長で残している。
