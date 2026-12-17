@@ -1,0 +1,195 @@
+{
+  "study": "thermal-low-resolution-thermal-field-sampler-temporal",
+  "resolution": [
+    960,
+    540
+  ],
+  "model": "Smooth rising Gaussian thermal plume, translated 18px/s at 60fps; compare low-resolution reconstruction against full-resolution analytic field.",
+  "ratesPerAxis": [
+    0.5,
+    0.25
+  ],
+  "samplers": {
+    "nearest": 0,
+    "bilinear": 1,
+    "bicubic": 3
+  },
+  "metrics": "Errors measured within union of frame thermal supports (deltaT > 1% max rise); temporal increment residual compares candidate frame displacement increments to full-resolution reference.",
+  "results": [
+    {
+      "fieldSamplesPerAxis": 0.5,
+      "reconstruction": "nearest_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.25,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.013655578717589378,
+        "p99": 0.04923589155077934,
+        "max": 0.18346309661865234
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.021591365337371826,
+        "p99": 0.027311157435178757,
+        "max": 0.03053480200469494
+      },
+      "frameImageMaeCodeP95": 0.0006015303497942387,
+      "reconstructedTemperatureRangeK": [
+        300.0,
+        372.3211669921875
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.5,
+      "reconstruction": "bilinear_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.25,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.009655952453613281,
+        "p99": 0.019311904907226562,
+        "max": 0.04923589155077934
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.009655952453613281,
+        "p99": 0.013655578717589378,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.0004729295267489712,
+      "reconstructedTemperatureRangeK": [
+        300.0,
+        372.0827941894531
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.5,
+      "reconstruction": "bicubic_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.25,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.03053480200469494
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.009655952453613281,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.00021862139917695473,
+      "reconstructedTemperatureRangeK": [
+        299.90313720703125,
+        372.56939697265625
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.5,
+      "reconstruction": "bilinear_gradient_reconstruction",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.25,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.010795682668685913,
+        "p99": 0.03417759761214256,
+        "max": 0.09676722437143326
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.015186675824224949,
+        "p99": 0.017284158617258072,
+        "max": 0.026581287384033203
+      },
+      "frameImageMaeCodeP95": 0.0008828446502057613,
+      "reconstructedTemperatureRangeK": null
+    },
+    {
+      "fieldSamplesPerAxis": 0.25,
+      "reconstruction": "nearest_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.0625,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.13552774488925934,
+        "p99": 0.46398836374282837,
+        "max": 1.1202569007873535
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.019311904907226562,
+        "p99": 0.021591365337371826,
+        "max": 0.03481503203511238
+      },
+      "frameImageMaeCodeP95": 0.0030507330246913582,
+      "reconstructedTemperatureRangeK": [
+        300.0,
+        372.08599853515625
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.25,
+      "reconstruction": "bilinear_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.0625,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.013655578717589378,
+        "p99": 0.08690357208251953,
+        "max": 0.24139881134033203
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.013655578717589378,
+        "p99": 0.021591365337371826,
+        "max": 0.027311157435178757
+      },
+      "frameImageMaeCodeP95": 0.0007246656378600822,
+      "reconstructedTemperatureRangeK": [
+        300.0,
+        371.72100830078125
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.25,
+      "reconstruction": "bicubic_temperature_then_gradient",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.0625,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.028967857360839844,
+        "max": 0.10665348172187805
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.013655578717589378,
+        "max": 0.038623809814453125
+      },
+      "frameImageMaeCodeP95": 0.0008018261316872428,
+      "reconstructedTemperatureRangeK": [
+        298.57843017578125,
+        372.2381591796875
+      ]
+    },
+    {
+      "fieldSamplesPerAxis": 0.25,
+      "reconstruction": "bilinear_gradient_reconstruction",
+      "frameCount": 31,
+      "nominalFieldEvaluationRatio": 0.0625,
+      "temporalMotionPixelsPerFrame": 0.3,
+      "displacementErrorPx": {
+        "p95": 0.010676952078938484,
+        "p99": 0.11958098411560059,
+        "max": 0.2601076066493988
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.014221299439668655,
+        "p99": 0.015362526290118694,
+        "max": 0.023538317531347275
+      },
+      "frameImageMaeCodeP95": 0.0019299768518518518,
+      "reconstructedTemperatureRangeK": null
+    }
+  ],
+  "limitations": [
+    "CPU scipy interpolation does not emulate GPU sampler precision/filter implementation exactly.",
+    "Single synthetic background/profile and rigid translation; no subjective flicker test.",
+    "Nominal work ratio counts field pixels only and excludes reconstruction/sampler cost; no GPU timing."
+  ]
+}
