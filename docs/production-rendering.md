@@ -378,6 +378,12 @@ Coverage/threshold sheetは [`assets/tile-cull-threshold-coverage.png`](../asset
 
 画像差を厳密に0にする運用ではthreshold 0を維持する。threshold1/255は道路maskの半透明tailを一部落としても許され、tile dispatchが支配的な場合だけ画質/速度tradeoffの候補とする。他maskでsavingsが確認できないため、global defaultにはしない。
 
+### heatに応じた上昇流速度profile
+
+`flowY=time*34*heat`、`time*34*smoothstep(heat)`、マスク内一様`time*34`を比較した。smoothstep版はroad/18px strength/t=1.2sでMAE 0.00192 code、1,774 pixelに差が出た。0.5s/60fpsの変位誤差p95 0.0428px、frame-delta p95 0.00278pxと小さく、二値thin-wave maskではrawと画像完全一致。だが局所flow weight勾配p95はroadで0.0275→0.0374に増え、変位空間勾配p95もedge 0.490→0.491pxと改善なし。滑らかなprofileに置き換えるだけでは測定上の境界smoothingにならない負の結果。uniform版はroad画像MAE 0.0124 code、frame-delta p95 0.0162pxでflowとの熱結び付きが大きく変わる。
+
+3 profile×road/thin-waveのrender sheet [`assets/updraft-profile-render-comparison.png`](../assets/updraft-profile-render-comparison.png)、時間差plot [`assets/updraft-profile-temporal-study.png`](../assets/updraft-profile-temporal-study.png)、全数値・spatial gradient [`assets/updraft-profile-study.json`](../assets/updraft-profile-study.json)、再現/compile script [`experiments/updraft_profile_study.py`](../experiments/updraft_profile_study.py)。DXIL validationは全variant通過。smoothstep adds 32B DXIL / 112B SPIR-VでSin callsiteは同じ。runtime性能は未測定で、現段階ではraw heat profileを維持する。
+
 ### 実GPU計測の実行条件
 
 次段階ではCPU wall timeやDXIL/SPIR-V binary sizeで順位を付けず、adapter上のGPU timestampでfull-screen compositeとcopy+cull+indirect compositeをpass別およびend-to-endで測る。固定入力、adapter/driver、warmup、ランダム化paired blocks、中央値/p95、bootstrap CI、画像parityの手順とCSV analyzerは[`docs/gpu-benchmark-protocol.md`](gpu-benchmark-protocol.md)と[`experiments/analyze_gpu_benchmark.py`](../experiments/analyze_gpu_benchmark.py)。現環境は`/dev/dri` device、Vulkan ICD、D3D12 runtimeを持たず、GPU実測は未実施。

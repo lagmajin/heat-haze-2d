@@ -110,6 +110,8 @@ tile cullの1/255〜8/255閾値によるtile savingsと画素差は[coverage](as
 
 GPU実測時の条件・raw CSV項目・集計方法は[GPU benchmark protocol](docs/gpu-benchmark-protocol.md)と[analyzer](experiments/analyze_gpu_benchmark.py)を参照してください。
 
+heat依存の上昇流profile比較は[render](assets/updraft-profile-render-comparison.png)、[時間誤差](assets/updraft-profile-temporal-study.png)、[JSON](assets/updraft-profile-study.json)、[再現script](experiments/updraft_profile_study.py)にあります。
+
 周期sinの7次/9次最小最大誤差近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
 
 ## ライセンスと素材

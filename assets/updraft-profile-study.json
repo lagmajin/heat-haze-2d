@@ -1,0 +1,319 @@
+{
+  "study": "heat-haze-updraft-profile-smoothness",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "timeSeconds": 1.2,
+    "temporalFps": 60,
+    "temporalDurationSeconds": 0.5,
+    "noiseScalePixels": 28.0,
+    "strengthPixels": 18.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5
+  },
+  "profiles": {
+    "raw_heat": "flow velocity proportional to heat value",
+    "smoothstep_heat": "cubic smoothstep(heat) used only for flow phase speed",
+    "uniform": "constant phase speed inside nonzero output mask"
+  },
+  "imageResults": [
+    {
+      "mask": "road",
+      "profile": "smoothstep_heat",
+      "changedPixels": 1774,
+      "maeRgbCode": 0.0019174382716049382,
+      "maxRgbDifference": 35
+    },
+    {
+      "mask": "road",
+      "profile": "uniform",
+      "changedPixels": 7567,
+      "maeRgbCode": 0.012381044238683128,
+      "maxRgbDifference": 165
+    },
+    {
+      "mask": "thin_waves",
+      "profile": "smoothstep_heat",
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "mask": "thin_waves",
+      "profile": "uniform",
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    }
+  ],
+  "temporalResults": [
+    {
+      "profile": "smoothstep_heat",
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsRawPx": {
+        "mean": 0.009738440466476098,
+        "p95": 0.0427537128329277,
+        "max": 0.21651935577392578
+      },
+      "frameDeltaErrorVsRawPx": {
+        "mean": 0.0006749790442345486,
+        "p95": 0.0027751922607421875,
+        "max": 0.008625984191894531
+      }
+    },
+    {
+      "profile": "uniform",
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsRawPx": {
+        "mean": 0.07245275531605194,
+        "p95": 0.28470984697341917,
+        "max": 0.7606754302978516
+      },
+      "frameDeltaErrorVsRawPx": {
+        "mean": 0.004932629429710612,
+        "p95": 0.016170024871826172,
+        "max": 0.030611038208007812
+      }
+    }
+  ],
+  "spatialSmoothness": [
+    {
+      "mask": "road",
+      "profile": "raw_heat",
+      "flowWeightGradientActivePx": {
+        "mean": 0.0098989874896716,
+        "p95": 0.027450978755950928,
+        "max": 0.029994230717420578
+      },
+      "displacementGradientEdge": {
+        "mean": 0.23126253857610918,
+        "p95": 0.490130929648876,
+        "max": 0.8074605464935303
+      },
+      "displacementGradientCore": {
+        "mean": 0.6228448724353781,
+        "p95": 1.0521935343742368,
+        "max": 1.4983545541763306
+      }
+    },
+    {
+      "mask": "road",
+      "profile": "smoothstep_heat",
+      "flowWeightGradientActivePx": {
+        "mean": 0.009834344725757812,
+        "p95": 0.037380605936050415,
+        "max": 0.042598675936460495
+      },
+      "displacementGradientEdge": {
+        "mean": 0.2315755044542517,
+        "p95": 0.4911469876766203,
+        "max": 0.8089048266410828
+      },
+      "displacementGradientCore": {
+        "mean": 0.6122357325907117,
+        "p95": 1.0463107526302335,
+        "max": 1.4737052917480469
+      }
+    },
+    {
+      "mask": "road",
+      "profile": "uniform",
+      "flowWeightGradientActivePx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "displacementGradientEdge": {
+        "mean": 0.22807418665424595,
+        "p95": 0.48614387959241856,
+        "max": 0.796093761920929
+      },
+      "displacementGradientCore": {
+        "mean": 0.601116349800986,
+        "p95": 1.0411725878715505,
+        "max": 1.4710553884506226
+      }
+    },
+    {
+      "mask": "thin_waves",
+      "profile": "raw_heat",
+      "flowWeightGradientActivePx": {
+        "mean": 0.15451942319474643,
+        "p95": 0.7071067690849304,
+        "max": 0.7071067690849304
+      },
+      "displacementGradientEdge": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      },
+      "displacementGradientCore": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      }
+    },
+    {
+      "mask": "thin_waves",
+      "profile": "smoothstep_heat",
+      "flowWeightGradientActivePx": {
+        "mean": 0.15451942319474643,
+        "p95": 0.7071067690849304,
+        "max": 0.7071067690849304
+      },
+      "displacementGradientEdge": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      },
+      "displacementGradientCore": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      }
+    },
+    {
+      "mask": "thin_waves",
+      "profile": "uniform",
+      "flowWeightGradientActivePx": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "displacementGradientEdge": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      },
+      "displacementGradientCore": {
+        "mean": 3.1202895001283983,
+        "p95": 6.6662542343139615,
+        "max": 11.55190658569336
+      }
+    }
+  ],
+  "computeModel": {
+    "raw_heat": "one per-pixel multiply for flow speed",
+    "smoothstep_heat": "two multiply and one subtract/add sequence for cubic weight, then flow multiply",
+    "uniform": "no heat-dependent flow multiply"
+  },
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "profile": "raw_heat",
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-raw_heat.dxil"
+      },
+      {
+        "profile": "raw_heat",
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-raw_heat.spv"
+      },
+      {
+        "profile": "smoothstep_heat",
+        "backend": "dxil",
+        "bytes": 6828,
+        "sha256": "5edff54da6e2109e9900120a0ead4baaffaed2d7e1f31f11cbc857fe35bea3f1",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-smoothstep_heat.dxil"
+      },
+      {
+        "profile": "smoothstep_heat",
+        "backend": "spirv",
+        "bytes": 6528,
+        "sha256": "ee66c556a979b83e1c23958b8cabd27536acc849b3dae6c94d42548d7bbb31de",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-smoothstep_heat.spv"
+      },
+      {
+        "profile": "uniform",
+        "backend": "dxil",
+        "bytes": 6792,
+        "sha256": "4422ffbf0d71c95b16eb618c3b75c7e107985125bd5c9456384e08ce7443ed82",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-uniform.dxil"
+      },
+      {
+        "profile": "uniform",
+        "backend": "spirv",
+        "bytes": 6396,
+        "sha256": "1b7715c63eed3d6a792f178d22c9ce70523c3ef9bd6015e2044df9d389efbde5",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/updraft-profile-shader-variants/heat_haze_tile_composite-uniform.spv"
+      }
+    ]
+  },
+  "limits": [
+    "The smoothstep profile changes flow speed nonlinearly and is not a physical velocity field.",
+    "Synthetic road and thin-wave masks; spatial derivative metrics are not a perceptual naturalness score.",
+    "Static DXIL callsites and binary size do not establish runtime performance; no GPU device is available."
+  ]
+}

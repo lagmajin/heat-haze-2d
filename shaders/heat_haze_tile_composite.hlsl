@@ -12,6 +12,9 @@
 #ifndef HEAT_HAZE_UNIFORM_UPDRAFT
 #define HEAT_HAZE_UNIFORM_UPDRAFT 0
 #endif
+#ifndef HEAT_HAZE_UPDRAFT_SMOOTHSTEP
+#define HEAT_HAZE_UPDRAFT_SMOOTHSTEP 0
+#endif
 #ifndef HEAT_HAZE_PERIODIC_TIME
 #define HEAT_HAZE_PERIODIC_TIME 0
 #endif
@@ -214,7 +217,11 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
 #if HEAT_HAZE_UNIFORM_UPDRAFT
         float flowY = time * 34.0;
 #else
-        float flowY = time * 34.0 * heat;
+        float flowHeat = heat;
+#if HEAT_HAZE_UPDRAFT_SMOOTHSTEP
+        flowHeat = heat * heat * (3.0 - 2.0 * heat);
+#endif
+        float flowY = time * 34.0 * flowHeat;
 #endif
         float noiseX = clamp(SmoothNoise(pixel.x / noiseScale,
                                          pixel.y - flowY,
