@@ -1,6 +1,10 @@
 // Consumer pass for heat_haze_tile_cull.hlsl.
-// Dispatch indirectly with one 16x16 group per active tile after first
-// initializing OutputColor from the unmodified background.
+// Each active tile dispatches one HEAT_TILE_EDGE × HEAT_TILE_EDGE group.
+// Initialize OutputColor from the unmodified background before this pass.
+
+#ifndef HEAT_TILE_EDGE
+#define HEAT_TILE_EDGE 16
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -55,11 +59,11 @@ float3 LinearToSRGB(float3 value)
     return lerp(hi, lo, value <= 0.0031308);
 }
 
-[numthreads(16, 16, 1)]
+[numthreads(HEAT_TILE_EDGE, HEAT_TILE_EDGE, 1)]
 void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID)
 {
     uint2 tile = ActiveTileList[groupId.x];
-    uint2 pixelIndex = tile * 16 + groupThreadId.xy;
+    uint2 pixelIndex = tile * HEAT_TILE_EDGE + groupThreadId.xy;
     if (pixelIndex.x >= (uint)OutputSize.x || pixelIndex.y >= (uint)OutputSize.y)
         return;
 

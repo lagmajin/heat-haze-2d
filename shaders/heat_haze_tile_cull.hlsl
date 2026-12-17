@@ -1,8 +1,12 @@
 // Optional active-tile compaction prepass for sparse heat-haze masks.
-// Dispatch one 16x16 group per output tile. Before dispatch, initialize the
-// 12-byte DispatchArguments buffer to {0, 1, 1}; x is atomically incremented here.
+// Dispatch one HEAT_TILE_EDGE × HEAT_TILE_EDGE group per output tile.
+// Initialize the 12-byte DispatchArguments buffer to {0, 1, 1}; x is atomically incremented here.
 // The resulting list can drive an indirect tiled composite/field pass, but the
 // list-build and indirect-dispatch cost must be measured on target hardware.
+
+#ifndef HEAT_TILE_EDGE
+#define HEAT_TILE_EDGE 16
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -29,7 +33,7 @@ cbuffer TileCullParams : register(b0)
 
 groupshared uint GroupHasEffect;
 
-[numthreads(16, 16, 1)]
+[numthreads(HEAT_TILE_EDGE, HEAT_TILE_EDGE, 1)]
 void CSMain(uint3 dispatchId : SV_DispatchThreadID,
             uint3 groupId : SV_GroupID,
             uint groupIndex : SV_GroupIndex)

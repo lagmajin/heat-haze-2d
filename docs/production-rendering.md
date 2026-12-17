@@ -245,3 +245,18 @@ CUDA は、NVIDIA GPUのみでよいオフライン画像・動画生成、ま�
 ## 作業環境の制約
 
 現在のLinux Cloud環境ではDXCをworkspace内に展開してコンパイルできるが、Vulkan ICD/GPUは見つからない。Vulkan loader共有ライブラリのみが存在し、ソフトウェアVulkan ICDも確認できなかった。HLSLの構文・DXIL/SPIR-V生成は確認済みで、実GPU描画は未実行。CPU Canvasの比較結果をGPU性能へ外挿せず、GPUが使える環境を用意してから実測する。
+
+### Tile edge compile variants: 8 / 16 / 32 px
+
+Cull/composite HLSL now uses the shared compile-time `HEAT_TILE_EDGE` define. DXC 1.10.2611 generated DXIL and Vulkan 1.2 SPIR-V for 8, 16, and 32 pixel square groups (12 binaries); all six DXIL binaries passed `dxv`. Full byte sizes and SHA-256 hashes are in [`assets/tile-edge-shader-variants.json`](../assets/tile-edge-shader-variants.json). Reproduce from the repository root:
+
+```sh
+for edge in 8 16 32; do
+  dxc -DHEAT_TILE_EDGE=$edge -T cs_6_0 -E CSMain -O3 -Fo cull-e$edge.dxil shaders/heat_haze_tile_cull.hlsl
+  dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -DHEAT_TILE_EDGE=$edge -T cs_6_0 -E CSMain -O3 -Fo cull-e$edge.spv shaders/heat_haze_tile_cull.hlsl
+  dxc -DHEAT_TILE_EDGE=$edge -T cs_6_0 -E CSMain -O3 -Fo composite-e$edge.dxil shaders/heat_haze_tile_composite.hlsl
+  dxc -spirv -fspv-target-env=vulkan1.2 -DHEAT_HAZE_VULKAN=1 -DHEAT_TILE_EDGE=$edge -T cs_6_0 -E CSMain -O3 -Fo composite-e$edge.spv shaders/heat_haze_tile_composite.hlsl
+done
+```
+
+The 8/16/32 px DXIL sizes were 5,084/5,088/5,096 bytes for cull and 6,784/6,796/6,800 for composite. SPIR-V sizes were respectively 2,796 bytes for cull and 6,416 for composite at all three sizes. These small differences are compiler output size only and say nothing about GPU execution time. The 32×32 configuration uses 1,024 threads per group, the D3D compute limit; practical occupancy, Vulkan limits, register pressure, and device support need checking. Larger tiles can reduce group/list overhead while increasing extra covered pixels around thin or scattered masks. Smaller tiles do the reverse and may increase dispatch and atomic/list traffic. Since edge size also changes coverage, compare image parity and total pipeline timestamp, including cull/copy, on the target GPU before selecting a default. All tile cull and composite dispatch parameters must use the same define.
