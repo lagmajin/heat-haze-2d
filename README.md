@@ -58,7 +58,7 @@ gradient fieldの生成、cull、compositeを通した再利用回数別payload�
 
 tile dispatchの端数寸法、list容量、異なるtile edgeによる取りこぼしをCPUで49,923条件検証しました。[契約JSON](assets/tile-dispatch-contract-study.json)、[再生成コード](experiments/tile_dispatch_contract_study.py)。
 
-8/16/32px tile edgeを6種類maskの名目payload式へ反映しました。[reuse回数×形状×寸法のJSON](assets/tile-edge-payload-sweep.json)、[比較図](assets/tile-edge-payload-sweep.png)、[再生成スクリプト](experiments/tile_edge_payload_sweep.py)。GPU時間の計測ではありません。
+8/16/32px tile edgeを6種類maskの名目payload式へ反映し、support bounding ROIとも比較しました。連結maskではROI、疎な散在maskでは再利用後の小tileが有望というモデル結果です。[reuse回数×形状×寸法のJSON](assets/tile-edge-payload-sweep.json)、[比較図](assets/tile-edge-payload-sweep.png)、[再生成スクリプト](experiments/tile_edge_payload_sweep.py)。GPU時間の計測ではありません。
 
 HLSL cull/composite shaderを8/16/32px tile edgeでDXIL・SPIR-V生成し、12 variantのサイズと制約を記録しました。[全hash・サイズJSON](assets/tile-edge-shader-variants.json)と[再現条件](docs/production-rendering.md)。実機速度ではありません。
 

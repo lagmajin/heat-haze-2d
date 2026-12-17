@@ -155,6 +155,14 @@ compute tile compositeではsRGB SRVがsample時にlinearizeし、UNORM UAVへ�
 
 これはformat sizeに基づくnominal payloadで、実DRAM転送量やGPU時間ではない。texture bilinear cache、圧縮、copy engine overlap、barrier、shader命令数、occupancyを含まない。source sampleの4Bはfiltered resultをひとつの4B payloadとして数えており、実際のtap数を意味しない。dynamic backgroundならcopy費は毎フレーム残る。再生成コードは [`experiments/tiled_gpu_access_model.py`](../experiments/tiled_gpu_access_model.py)、全条件JSONは [`assets/tiled-gpu-access-model.json`](../assets/tiled-gpu-access-model.json)、mask形状/再利用回数のグラフは [`assets/tiled-gpu-access-model.png`](../assets/tiled-gpu-access-model.png)。CPU/GPUの時間計測は未実施。
 
+### 境界矩形ROIとtile cullingの選択
+
+同じ6種類の合成maskについて、熱源または勾配のsupport bounding boxを使う矩形ROIと8/16/32px tile cullingを、960×540の名目payload式で比較した。ROIはsupport boundsをキャッシュした前提で、毎フレームの全画面copyに加え矩形内9 B/pixel、support内9 B/pixelを計上する。tileは既存モデルの全画面mask/gradient cull build（9 B/pixel + 12 B/active tile）をmask再利用K回で償却し、frameごとのcopy・coverage・support処理を加える。
+
+道路、単一円、密な複数島、密集島のsupportは画面の一部にまとまり、矩形ROIはfull-screen比53.8〜67.5%のpayloadとなる。roadではtile cullingがROIを下回るまで、8px tileでも約8,799回のmask再利用を要し、16/32pxでは今回の計算範囲で下回らない。反対にthin wavesはROI 90.1%、dispersed dotsは101.4%（bboxがほぼ画面全体）で、8px tileはそれぞれ約1.61/1.42回、16pxは約1.80/2.56回でROIを下回る。32pxはdotsのtile被覆が大きく、損益分岐は約19.49回まで遅れる。したがって、連結したsupportには矩形ROI、細長く散在するsupportで長く再利用できる場合は小tile listを先に試すのが合理的な候補となる。
+
+これは静的maskのboundsを既知とするformat-payload算術である。動的maskでbbox更新を行うscan/readback費、dispatch数、境界tail thread、cache、barrier、atomic競合、occupancyとGPU時間は含めない。8/16/32はCPU側のmask支持域とモデル値から計算しており、HLSL実機の品質一致・timestampは未検証。ROI/tileを本番選択する前に同一の固定入力で出力差、GPU timestamp中央値/p95、およびmask更新頻度を測る。全形状・全再利用回数の数値は [`assets/tile-edge-payload-sweep.json`](../assets/tile-edge-payload-sweep.json)、図は [`assets/tile-edge-payload-sweep.png`](../assets/tile-edge-payload-sweep.png)、再生成コードは [`experiments/tile_edge_payload_sweep.py`](../experiments/tile_edge_payload_sweep.py)。
+
 ### tile listを複数フレーム使う条件
 
 同じ960×540道路マスクを使い続けるケースについて、単純な画素チェック数をモデル化した。基準は毎フレーム全画面518,400画素をmask/gradient判定し、効果の重い計算は熱源の非ゼロ32,130画素だけで行う。tile list方式はmask変更時に一度全画面を走査し、毎フレームactive tile画素だけmask判定する。16px tile（画面の7.04%）では、2フレーム再利用時のmask/gradient判定画素数は基準1,036,800から591,360（57.0%）へ減るが、tile内画素は毎フレーム再判定し、効果計算は引き続き熱源mask画素に限定する。マスクを毎フレーム再構築するならscreen-wide scanが残り、tile内チェックが追加されるため、この代理指標は基準より6〜11%増える（16〜64px tile）。
