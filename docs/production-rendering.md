@@ -16,6 +16,14 @@
 
 これはsynthetic profileと例示的Abbe値を使ったCPU studyで、湿度・圧力校正、乱流、実レンズ色収差、物理的camera spectral responseを含まない。3波長をRGBへ割当てたPNGは色分離を見やすくした可視化で、物理的な色再現ではない。Euler step 0.025mの収束やGPU時間も未検証。条件別画像・比較図・JSON・再現コードは [`assets/spectral-ray-path-demo.png`](../assets/spectral-ray-path-demo.png)、[`assets/thermal-spectral-ray-path-study.png`](../assets/thermal-spectral-ray-path-study.png)、[`assets/thermal-spectral-ray-path-study.json`](../assets/thermal-spectral-ray-path-study.json)、[`experiments/thermal_spectral_ray_path_study.py`](../experiments/thermal_spectral_ray_path_study.py)。
 
+### 温度勾配fieldの解像度と格子位相
+
+解析微分を基準に、0.25/0.5/1/2 sample per output pixel per axisの格子で屈折率勾配を中央差分し、出力pixel位置へbilinear再構成した。格子位相を0/0.25/0.5/0.75pxずらしても、滑らかな合成plumeのactive support内変位p95は0.5 sample/axisで0.00029〜0.00031px、1/axisで0.00005〜0.00008px。半解像度格子の勾配field評価数はborder込みでfull outputの約25.3%。この条件ではhalf-resolution gradient fieldが候補になるが、field workを約75%減らす算術値はGPU時間短縮を意味しない。
+
+画像全体のRGB MAEはhalf-resolution/phase 0で0.00186/255と小さい一方、最大RGB差は56 codeで道路の高コントラストedgeに出る。平均値だけの評価では少数edge pixelの差を隠すため、変位p95と画像MAE/maxを併記する。1/4軸ではactive support変位p95が約0.0013px、RGB max差79〜82 codeへ増え、強く縮小するほど高周波画像edgeのsampling差が目立つ。
+
+これは滑らかな単一の解析Gaussian、単一背景でのstatic CPU比較。格子位相はx/y同位相で動的時間ちらつきを代表せず、mask rasterization/R8、texture precision、GPU filtering/timeは未検証。supportは温度上昇が最大の1%を超える画素と定義した。JSON・図・位相比較画像・再生成コードは [`assets/thermal-gradient-grid-phase-study.json`](../assets/thermal-gradient-grid-phase-study.json)、[`assets/thermal-gradient-grid-phase-study.png`](../assets/thermal-gradient-grid-phase-study.png)、[`assets/thermal-gradient-grid-phase-render.png`](../assets/thermal-gradient-grid-phase-render.png)、[`experiments/thermal_gradient_sampling_phase_study.py`](../experiments/thermal_gradient_sampling_phase_study.py)。
+
 この試作を本番品質へ進めるときは、画質と計算量を同じ入力、解像度、時刻、変位上限で比較する。CPU Canvas は参照実装として残し、最終ターゲットは HLSL を使う GPU のフルスクリーン・パスとする。CUDA は次点候補で、オフライン連番処理や NVIDIA 専用パイプラインが要件になった場合に検討する。
 
 ## 現在の参照実装

@@ -1,0 +1,428 @@
+{
+  "study": "thermal-gradient-grid-density-and-phase",
+  "resolution": [
+    960,
+    540
+  ],
+  "model": "Analytic rising Gaussian temperature plume; n-1=2.77e-4*300/T; central-difference gradient on sampled lattice; bilinear reconstruction to output pixel centers.",
+  "samplingRatesPerAxis": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "gridPhasesPixels": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "reference": "Analytic derivative evaluated at output pixel centers, not a finite-grid render.",
+  "results": [
+    {
+      "samplesPerOutputPixelAxis": 0.25,
+      "gridPhasePixels": 0.0,
+      "gradientSampleCount": 33154,
+      "fieldEvaluationRatioVsFullOutput": 0.06395447530864197,
+      "displacementErrorPx": {
+        "mean": 0.0005421162670251359,
+        "p95": 0.0002452677761620625,
+        "p99": 0.0011516897724458612,
+        "max": 0.36912104098185683
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.00348997366593863,
+        "p95": 0.0013211751400250293,
+        "p99": 0.12135516894118857,
+        "max": 0.32737241761279423
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 251,
+        "changedPercent": 0.04841820987654321,
+        "maeRgbCode": 0.003386059670781893,
+        "rmseRgbCode": 0.3918652635456,
+        "maxRgbDifference": 82
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.25,
+      "gridPhasePixels": 0.25,
+      "gradientSampleCount": 33154,
+      "fieldEvaluationRatioVsFullOutput": 0.06395447530864197,
+      "displacementErrorPx": {
+        "mean": 0.000537458078380014,
+        "p95": 0.00024570405324097816,
+        "p99": 0.0011429387380506451,
+        "max": 0.37631161042477274
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0034787497308289652,
+        "p95": 0.0012821334935201201,
+        "p99": 0.12379136740505531,
+        "max": 0.28152988241767046
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 248,
+        "changedPercent": 0.04783950617283951,
+        "maeRgbCode": 0.003191872427983539,
+        "rmseRgbCode": 0.396110202066382,
+        "maxRgbDifference": 83
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.25,
+      "gridPhasePixels": 0.5,
+      "gradientSampleCount": 33154,
+      "fieldEvaluationRatioVsFullOutput": 0.06395447530864197,
+      "displacementErrorPx": {
+        "mean": 0.0005324475434892554,
+        "p95": 0.00023884240755922054,
+        "p99": 0.001057659672856565,
+        "max": 0.35084512657401756
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.003409370383863493,
+        "p95": 0.0012461009829206416,
+        "p99": 0.11870120036986832,
+        "max": 0.2915282691691833
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 211,
+        "changedPercent": 0.04070216049382716,
+        "maeRgbCode": 0.0032156635802469136,
+        "rmseRgbCode": 0.3785607694582727,
+        "maxRgbDifference": 79
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.25,
+      "gridPhasePixels": 0.75,
+      "gradientSampleCount": 33154,
+      "fieldEvaluationRatioVsFullOutput": 0.06395447530864197,
+      "displacementErrorPx": {
+        "mean": 0.0005363926261144434,
+        "p95": 0.00024284538029203373,
+        "p99": 0.0011302016675339966,
+        "max": 0.35432228368554586
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0034101835457513237,
+        "p95": 0.001329822263028931,
+        "p99": 0.11156809775156477,
+        "max": 0.3232207233740963
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 243,
+        "changedPercent": 0.046875,
+        "maeRgbCode": 0.0033892746913580245,
+        "rmseRgbCode": 0.38191582384349776,
+        "maxRgbDifference": 79
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.5,
+      "gridPhasePixels": 0.0,
+      "gradientSampleCount": 131104,
+      "fieldEvaluationRatioVsFullOutput": 0.25290123456790126,
+      "displacementErrorPx": {
+        "mean": 0.000174366247034773,
+        "p95": 5.456925018069241e-05,
+        "p99": 0.000229877321219477,
+        "max": 0.21378417523354454
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0010804094981569465,
+        "p95": 0.0002946412843018513,
+        "p99": 0.036369627979768414,
+        "max": 0.13340835417750524
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 107,
+        "changedPercent": 0.020640432098765434,
+        "maeRgbCode": 0.0018550668724279836,
+        "rmseRgbCode": 0.25339134935101065,
+        "maxRgbDifference": 56
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.5,
+      "gridPhasePixels": 0.25,
+      "gradientSampleCount": 131104,
+      "fieldEvaluationRatioVsFullOutput": 0.25290123456790126,
+      "displacementErrorPx": {
+        "mean": 0.00019078678593374116,
+        "p95": 6.429530081889984e-05,
+        "p99": 0.000266193933044133,
+        "max": 0.23583833196277157
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.001169011744442675,
+        "p95": 0.0003069842884809951,
+        "p99": 0.038916418629639744,
+        "max": 0.15521671714348445
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 108,
+        "changedPercent": 0.020833333333333336,
+        "maeRgbCode": 0.0020055298353909463,
+        "rmseRgbCode": 0.2746221215976271,
+        "maxRgbDifference": 60
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.5,
+      "gridPhasePixels": 0.5,
+      "gradientSampleCount": 131104,
+      "fieldEvaluationRatioVsFullOutput": 0.25290123456790126,
+      "displacementErrorPx": {
+        "mean": 0.00017035479591926718,
+        "p95": 5.4949340131070016e-05,
+        "p99": 0.00024048918590180202,
+        "max": 0.24794961964810877
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0010345995829550408,
+        "p95": 0.0003054697392680198,
+        "p99": 0.03213822281936321,
+        "max": 0.1612100405650571
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 97,
+        "changedPercent": 0.01871141975308642,
+        "maeRgbCode": 0.0020614711934156377,
+        "rmseRgbCode": 0.2852783638062429,
+        "maxRgbDifference": 62
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 0.5,
+      "gridPhasePixels": 0.75,
+      "gradientSampleCount": 131104,
+      "fieldEvaluationRatioVsFullOutput": 0.25290123456790126,
+      "displacementErrorPx": {
+        "mean": 0.0001885442095180866,
+        "p95": 6.472702042432489e-05,
+        "p99": 0.0002678369722076373,
+        "max": 0.24304357553611106
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.001169244603551961,
+        "p95": 0.0003030785109534099,
+        "p99": 0.03764438874922843,
+        "max": 0.1533349769412731
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 94,
+        "changedPercent": 0.018132716049382717,
+        "maeRgbCode": 0.002029963991769547,
+        "rmseRgbCode": 0.2803824640231397,
+        "maxRgbDifference": 61
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 1.0,
+      "gridPhasePixels": 0.0,
+      "gradientSampleCount": 521404,
+      "fieldEvaluationRatioVsFullOutput": 1.0057947530864197,
+      "displacementErrorPx": {
+        "mean": 4.8103682032367835e-05,
+        "p95": 1.0066957071520468e-05,
+        "p99": 3.9850696318709994e-05,
+        "max": 0.11614369594070693
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0002622015537672818,
+        "p95": 4.68229489003176e-05,
+        "p99": 0.006722392153112903,
+        "max": 0.06975499949533588
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 69,
+        "changedPercent": 0.013310185185185185,
+        "maeRgbCode": 0.0010988940329218107,
+        "rmseRgbCode": 0.15180879583814358,
+        "maxRgbDifference": 35
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 1.0,
+      "gridPhasePixels": 0.25,
+      "gradientSampleCount": 521404,
+      "fieldEvaluationRatioVsFullOutput": 1.0057947530864197,
+      "displacementErrorPx": {
+        "mean": 6.434932969726576e-05,
+        "p95": 1.589073534366683e-05,
+        "p99": 6.371474444068761e-05,
+        "max": 0.1335625031755605
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0003571266357628678,
+        "p95": 7.40104319721459e-05,
+        "p99": 0.010269166646350483,
+        "max": 0.08194156945749623
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 75,
+        "changedPercent": 0.014467592592592591,
+        "maeRgbCode": 0.0012454989711934157,
+        "rmseRgbCode": 0.1708370972183976,
+        "maxRgbDifference": 39
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 1.0,
+      "gridPhasePixels": 0.5,
+      "gradientSampleCount": 521404,
+      "fieldEvaluationRatioVsFullOutput": 1.0057947530864197,
+      "displacementErrorPx": {
+        "mean": 6.891488871041888e-05,
+        "p95": 1.782698374942726e-05,
+        "p99": 7.14320877521475e-05,
+        "max": 0.14057388705379645
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.00039141609477714756,
+        "p95": 8.309639480424633e-05,
+        "p99": 0.011095981740796625,
+        "max": 0.08563775456847363
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 75,
+        "changedPercent": 0.014467592592592591,
+        "maeRgbCode": 0.0012898662551440328,
+        "rmseRgbCode": 0.17838438175558136,
+        "maxRgbDifference": 41
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 1.0,
+      "gridPhasePixels": 0.75,
+      "gradientSampleCount": 521404,
+      "fieldEvaluationRatioVsFullOutput": 1.0057947530864197,
+      "displacementErrorPx": {
+        "mean": 6.329346533191484e-05,
+        "p95": 1.5900310063477765e-05,
+        "p99": 6.380372309635487e-05,
+        "max": 0.1353567085915497
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.00036333814191853546,
+        "p95": 7.431648269221978e-05,
+        "p99": 0.009796169708149035,
+        "max": 0.08140365219514037
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 67,
+        "changedPercent": 0.012924382716049383,
+        "maeRgbCode": 0.0012300668724279835,
+        "rmseRgbCode": 0.17255605339652968,
+        "maxRgbDifference": 40
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 2.0,
+      "gridPhasePixels": 0.0,
+      "gradientSampleCount": 2079604,
+      "fieldEvaluationRatioVsFullOutput": 4.011581790123457,
+      "displacementErrorPx": {
+        "mean": 1.9567117689168338e-05,
+        "p95": 2.5203475754930174e-06,
+        "p99": 9.980905839814109e-06,
+        "max": 0.060260769014774944
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 9.162301381702326e-05,
+        "p95": 1.1707105978880517e-05,
+        "p99": 0.0017167722691819275,
+        "max": 0.03570966353093037
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 44,
+        "changedPercent": 0.008487654320987654,
+        "maeRgbCode": 0.0005960648148148148,
+        "rmseRgbCode": 0.08473739997623546,
+        "maxRgbDifference": 21
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 2.0,
+      "gridPhasePixels": 0.25,
+      "gradientSampleCount": 2079604,
+      "fieldEvaluationRatioVsFullOutput": 4.011581790123457,
+      "displacementErrorPx": {
+        "mean": 2.4890322597180208e-05,
+        "p95": 3.936761979080282e-06,
+        "p99": 1.5484122289666996e-05,
+        "max": 0.0705316856042526
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.0001236351075588096,
+        "p95": 1.821890330195647e-05,
+        "p99": 0.002660347203099973,
+        "max": 0.042166042653274484
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 49,
+        "changedPercent": 0.00945216049382716,
+        "maeRgbCode": 0.0006931584362139917,
+        "rmseRgbCode": 0.09781564923143894,
+        "maxRgbDifference": 24
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 2.0,
+      "gridPhasePixels": 0.5,
+      "gradientSampleCount": 2079604,
+      "fieldEvaluationRatioVsFullOutput": 4.011581790123457,
+      "displacementErrorPx": {
+        "mean": 2.671121109887985e-05,
+        "p95": 4.413626566246278e-06,
+        "p99": 1.732172804997006e-05,
+        "max": 0.07423858794108895
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.00013436386395449435,
+        "p95": 2.038894475773831e-05,
+        "p99": 0.0029891678797286086,
+        "max": 0.04421641581751597
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 49,
+        "changedPercent": 0.00945216049382716,
+        "maeRgbCode": 0.0007208076131687243,
+        "rmseRgbCode": 0.10205892250338253,
+        "maxRgbDifference": 25
+      }
+    },
+    {
+      "samplesPerOutputPixelAxis": 2.0,
+      "gridPhasePixels": 0.75,
+      "gradientSampleCount": 2079604,
+      "fieldEvaluationRatioVsFullOutput": 4.011581790123457,
+      "displacementErrorPx": {
+        "mean": 2.495731954330564e-05,
+        "p95": 3.941776004204962e-06,
+        "p99": 1.548413082114274e-05,
+        "max": 0.07095314103031103
+      },
+      "activeSupportDisplacementErrorPx": {
+        "mean": 0.00012370585904006596,
+        "p95": 1.8218916770856824e-05,
+        "p99": 0.0026891516157813372,
+        "max": 0.04201531217092893
+      },
+      "imageDifferenceVsAnalytic": {
+        "changedPixels": 49,
+        "changedPercent": 0.00945216049382716,
+        "maeRgbCode": 0.0006950874485596708,
+        "rmseRgbCode": 0.09818635699316111,
+        "maxRgbDifference": 24
+      }
+    }
+  ],
+  "limits": [
+    "Synthetic field and one background only; no subjective quality or temporal motion test.",
+    "Sample count includes a one-cell interpolation border and does not model GPU cache, texture instructions, or timestamps.",
+    "The coarser field is sampled directly from the analytic profile; mask rasterization and R8 quantization are excluded."
+  ]
+}
