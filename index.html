@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101316">
+  <title>熱揺らぎ — 光の屈折研究</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Noto Sans JP", system-ui, sans-serif; background:#101316; color:#edf0ee; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -25%,#31403e 0,#171c1e 48%,#101316 80%); }
+    main { width:min(1180px,calc(100% - 36px)); margin:0 auto; padding:34px 0 52px; }
+    header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:22px; }
+    .eyebrow { font-size:11px; letter-spacing:.19em; color:#9eb8ad; text-transform:uppercase; }
+    h1 { margin:8px 0 5px; font-size:clamp(26px,4vw,40px); letter-spacing:.04em; font-weight:650; }
+    .sub { color:#aab3af; margin:0; font-size:14px; }
+    .badge { border:1px solid #3d514a; color:#b7d0c5; padding:8px 11px; border-radius:99px; font-size:11px; white-space:nowrap; }
+    .stage { background:#171b1d; border:1px solid #30383a; border-radius:16px; overflow:hidden; box-shadow:0 24px 80px #0007; }
+    .stagebar { height:45px; display:flex; align-items:center; gap:8px; padding:0 15px; color:#88928e; font-size:11px; letter-spacing:.09em; border-bottom:1px solid #30383a; }
+    .dot { width:7px; height:7px; background:#d1a45f; border-radius:50%; box-shadow:0 0 12px #e3ad64; }
+    .canvas-wrap { position:relative; background:#171b1d; }
+    canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+    .legend { position:absolute; left:18px; bottom:15px; display:flex; align-items:center; gap:8px; color:#d4d9d5; font-size:11px; text-shadow:0 1px 7px #000; }
+    .legend i { width:7px; height:7px; border-radius:50%; background:#f0a354; box-shadow:0 0 12px #ffb56b; }
+    .controls { padding:20px; display:grid; grid-template-columns:repeat(4,1fr) auto; gap:17px; align-items:end; border-top:1px solid #30383a; }
+    label { display:block; color:#aeb8b3; font-size:11px; margin-bottom:10px; }
+    .value { float:right; color:#e6ebe7; font-variant-numeric:tabular-nums; }
+    input[type=range] { width:100%; accent-color:#d6a568; }
+    button { appearance:none; border:1px solid #718d7f; border-radius:8px; background:#25372f; color:#eef5ef; font:600 12px inherit; padding:11px 14px; cursor:pointer; white-space:nowrap; }
+    button:hover { background:#30473b; }
+    .notes { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
+    .note { border:1px solid #2b3334; border-radius:12px; padding:15px 17px; background:#171b1dcc; }
+    .note h2 { margin:0 0 7px; font-size:12px; color:#cdd8d0; font-weight:600; }
+    .note p { margin:0; color:#919b96; font-size:12px; line-height:1.65; }
+    @media(max-width:760px) { main{width:calc(100% - 22px);padding-top:23px} header{align-items:flex-start}.badge{display:none}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.notes{grid-template-columns:1fr}.canvas-wrap{overflow:hidden} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="eyebrow">Visual research / 01</div><h1>熱揺らぎ</h1><p class="sub">温度分布による光の屈折 — 2D / 2.5D study</p></div>
+    <div class="badge">REAL-TIME CANVAS STUDY</div>
+  </header>
+  <section class="stage" aria-label="熱揺らぎの画像エフェクト">
+    <div class="stagebar"><span class="dot"></span> HEAT REFRACTION FIELD <span style="margin-left:auto">CANVAS · 960 × 540</span></div>
+    <div class="canvas-wrap"><canvas id="view" width="960" height="540" aria-label="熱源の上の道路が揺らいで見えるシミュレーション"></canvas><div class="legend"><i></i>上昇する熱流</div></div>
+    <div class="controls">
+      <div><label for="strength">屈折強度 <span class="value" id="strengthOut"></span></label><input id="strength" type="range" min="0" max="18" value="8" step="1"></div>
+      <div><label for="scale">揺らぎスケール <span class="value" id="scaleOut"></span></label><input id="scale" type="range" min="12" max="50" value="28" step="1"></div>
+      <div><label for="speed">上昇速度 <span class="value" id="speedOut"></span></label><input id="speed" type="range" min="0" max="100" value="42" step="1"></div>
+      <div><label for="heat">熱源の広がり <span class="value" id="heatOut"></span></label><input id="heat" type="range" min="12" max="48" value="30" step="1"></div>
+      <button id="save">PNGを書き出す ↗</button>
+    </div>
+  </section>
+  <div class="notes">
+    <article class="note"><h2>見ている現象</h2><p>熱源から上昇する空気の密度差を、背景の局所的なスクリーン変位として近似。熱流の中で道路の水平線が屈折します。</p></article>
+    <article class="note"><h2>この試作の仮説</h2><p>ノイズの時間変化に上向きの移流を加えると、水面の揺らぎと区別しやすい。強度を変えながら、歪みの自然さと背景の読みやすさを観察します。</p></article>
+  </div>
+</main>
+<script>
+(() => {
+  const canvas=document.querySelector('#view'), ctx=canvas.getContext('2d',{alpha:false});
+  const W=canvas.width,H=canvas.height, off=document.createElement('canvas'); off.width=W;off.height=H;
+  const bg=off.getContext('2d',{willReadFrequently:true});
+  const controls=['strength','scale','speed','heat'].map(id=>document.getElementById(id));
+  const fmt=[v=>`${v} px`,v=>`${v} px`,v=>`${(v/100).toFixed(2)}×`,v=>`${v}%`];
+  let imageData, pixels, raf, t=0;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function landscape(){
+    const sky=bg.createLinearGradient(0,0,0,H*.68);sky.addColorStop(0,'#718580');sky.addColorStop(.57,'#c4b99b');sky.addColorStop(1,'#d7ad77');bg.fillStyle=sky;bg.fillRect(0,0,W,H);
+    // Distant ridges
+    bg.fillStyle='#59675e';bg.beginPath();bg.moveTo(0,256);for(let x=0;x<=W;x+=30)bg.lineTo(x,232+Math.sin(x*.009)*19+Math.sin(x*.027)*8);bg.lineTo(W,330);bg.lineTo(0,330);bg.fill();
+    bg.fillStyle='#38433e';bg.beginPath();bg.moveTo(0,298);for(let x=0;x<=W;x+=24)bg.lineTo(x,282+Math.sin(x*.014+1)*17+Math.sin(x*.04)*5);bg.lineTo(W,365);bg.lineTo(0,365);bg.fill();
+    // Road perspective
+    const road=bg.createLinearGradient(0,318,0,H);road.addColorStop(0,'#55534c');road.addColorStop(.2,'#363837');road.addColorStop(1,'#202526');bg.fillStyle=road;bg.beginPath();bg.moveTo(405,310);bg.lineTo(555,310);bg.lineTo(920,H);bg.lineTo(40,H);bg.closePath();bg.fill();
+    // Road edges and dashed center line
+    bg.strokeStyle='#c5b58f';bg.lineWidth=3;bg.beginPath();bg.moveTo(407,315);bg.lineTo(150,540);bg.moveTo(553,315);bg.lineTo(810,540);bg.stroke();
+    bg.strokeStyle='#dfc992';bg.lineCap='round';for(let i=0;i<7;i++){let y=325+i*i*4.3, wid=1+i*2.2;bg.lineWidth=Math.max(1,i*.7);bg.beginPath();bg.moveTo(W/2-wid,y);bg.lineTo(W/2+wid,y);bg.stroke();}
+    // Roadside grasses
+    for(let i=0;i<115;i++){let x=(i*83)%W,y=315+((i*47)%218);if(Math.abs(x-W/2)<90+(y-315)*.7)continue;bg.strokeStyle=i%3?'#58634b':'#a28a5f';bg.lineWidth=1+(i%3)*.4;bg.beginPath();bg.moveTo(x,y);bg.lineTo(x+(i%2?4:-5),y-6-(i%5)*2);bg.stroke();}
+    // Distant road sign
+    bg.fillStyle='#252c28';bg.fillRect(742,257,3,48);bg.fillStyle='#798774';bg.fillRect(730,251,28,14);bg.strokeStyle='#a6a17b';bg.lineWidth=1;bg.strokeRect(730,251,28,14);
+    // Heat source glow at road surface
+    const glow=bg.createRadialGradient(480,366,4,480,366,160);glow.addColorStop(0,'#e99b5440');glow.addColorStop(.4,'#e6a1571a');glow.addColorStop(1,'#e6a15700');bg.fillStyle=glow;bg.fillRect(280,300,400,240);
+    imageData=bg.getImageData(0,0,W,H);pixels=imageData.data;
+  }
+  function smoothNoise(x,y,phase){return Math.sin(x*.017+y*.011+phase)+.55*Math.sin(x*.043-y*.019-phase*.72)+.27*Math.sin(x*.009+y*.038+phase*1.31);}
+  function draw(now){
+    t=now*.001*(Number(controls[2].value)/42);const strength=Number(controls[0].value), scale=Number(controls[1].value), spread=Number(controls[3].value)/100;
+    const out=ctx.createImageData(W,H), dst=out.data; const src=pixels;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const i=(y*W+x)*4, heatStart=315+(x-W/2)*(x-W/2)*.00019;
+      const vertical=clamp((y-heatStart)/150,0,1), lateral=Math.exp(-Math.pow((x-W/2)/(scale*spread*2.2+12),2));
+      const mask=vertical*lateral, flowY=t*34*vertical;
+      const n=smoothNoise(x/Math.max(.45,scale/28),y-flowY,t*1.25);
+      const dx=Math.round(n*strength*mask), dy=Math.round(Math.sin(x*.025+t*1.8)*strength*.12*mask);
+      const sx=clamp(x+dx,0,W-1), sy=clamp(y+dy,0,H-1), si=(sy*W+sx)*4;
+      dst[i]=src[si];dst[i+1]=src[si+1];dst[i+2]=src[si+2];dst[i+3]=255;
+    }
+    ctx.putImageData(out,0,0);
+    // Heat shimmer highlights
+    const haze=ctx.createLinearGradient(0,320,0,435);haze.addColorStop(0,'#ffd39b00');haze.addColorStop(.45,'#ffd39b15');haze.addColorStop(1,'#ffd39b00');ctx.fillStyle=haze;ctx.fillRect(365,315,230,125);
+    if(raf)raf=requestAnimationFrame(draw);
+  }
+  function update(){controls.forEach((el,i)=>document.getElementById(el.id+'Out').textContent=fmt[i](el.value));}
+  controls.forEach(c=>c.addEventListener('input',update));update();landscape();raf=requestAnimationFrame(draw);
+  document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a');a.download='heat-haze-study.png';a.href=canvas.toDataURL('image/png');a.click();});
+})();
+</script>
+</body>
+</html>
