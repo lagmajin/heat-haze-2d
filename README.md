@@ -40,6 +40,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 GPU側のcopy+cull+tile composite一式をHLSLで作成しDXIL/SPIR-Vコンパイルを確認しました。copyとtile処理の[shader群](shaders/heat_haze_copy.hlsl)、[名目resource payloadモデル](assets/tiled-gpu-access-model.png)、[コンパイル記録](assets/tiled-hlsl-pipeline-validation.json)を参照。GPU実時間ではなく形式サイズに基づくアクセス数モデルです。
 
+compute compositeのsRGB SRV＋analytic encodeと参照LUT encodeを比較しました。[画像差分](assets/tile-color-encode-image-comparison.png)、[条件別グラフ](assets/tile-color-encode-parity-study.png)、[全数値JSON](assets/tile-color-encode-parity-study.json)。copyのUNORM code value往復は256値すべて差0でした。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

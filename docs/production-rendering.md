@@ -141,6 +141,12 @@ HLSL cull passと同じく、tileをactiveにするsupportを`heat != 0 OR centr
 
 DXC 1.10.2611で3 shaderすべてのDXILとVulkan 1.2 SPIR-Vを生成し、DXIL validatorを通過。出力サイズとhashは [`assets/tiled-hlsl-pipeline-validation.json`](../assets/tiled-hlsl-pipeline-validation.json)。これはコンパイルだけで、実GPU descriptor、UAV format support、resource barrier、画像一致は未検証。cull前に12-byte indirect argsを`{0,1,1}`へ初期化し、cullがargs.xをatomic incrementする。list capacityはdispatch group数以上とし、cull後にUAV→indirect/read barrierを入れる。特にR8G8B8A8_UNORM storage UAVの可否とstate transitionを実機で確認する。
 
+### sRGB SRVとanalytic encodeの画像差
+
+compute tile compositeではsRGB SRVがsample時にlinearizeし、UNORM UAVへ出す前にshader内でanalytic sRGB encodeを行う。Canvas参照はlinear RGB値を4097段階のencode LUTへ通すため、この二つの出力を6種mask×強度8/18pxで比較した。全12条件で最大差1/255、変化画素率0.145〜0.886%、RGB MAEは0.000548〜0.003525/255。最大ケースはroad/18pxで0.886%画素、MAE=0.003525/255。背景copyのUNORM load/storeは256個の8-bit code value全てで往復差0。
+
+このモデルではanalytic encodeがLUTの線形入力量子化を避けるため、1 code valueの差が散在する。GPUのsRGB SRV filtering精度、shader `pow`実装、UNORM UAV roundingは未実測。画素差0の厳密一致が必要ならGPUで同じ4097-entry LUT版も比較できるが、追加3 lookup/画素のコストとformat supportを測る。知覚画質としては本比較の誤差は極小だが、最終採用は実機差分画像で判断する。全条件JSON/図/再生成コードは [`assets/tile-color-encode-parity-study.json`](../assets/tile-color-encode-parity-study.json)、[`assets/tile-color-encode-parity-study.png`](../assets/tile-color-encode-parity-study.png)、[`assets/tile-color-encode-image-comparison.png`](../assets/tile-color-encode-image-comparison.png)、[`experiments/tile_color_encode_parity_study.py`](../experiments/tile_color_encode_parity_study.py)。
+
 ### fullscreen早期returnとtile pipelineの名目payload比較
 
 マスク6形状のsupport/coverage値を使い、960×540で名目resource payload bytesを式計数した。基準pixel shaderは各screen pixelのheat R8 + gradient RG32F + source sample RGBA8 + target store RGBA8に、active support上のdepth R8を加える。tile方式は一回のcull buildで全画面heat+gradient（9 B/pixel）と各active tile list/counter（12 B/tile）を読み書きし、毎フレーム背景copy（8 B/pixel）とtile内判定/active composite（9 B/covered pixel + 9 B/support pixel）を行う。maskをKフレーム再利用する名目比は`[cullBuild/K + copyPlusTile] / fullscreenBaseline`。

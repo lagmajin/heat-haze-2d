@@ -1,0 +1,168 @@
+{
+  "study": "lut-vs-srgb-srv-manual-encode-color-parity",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "masks": [
+    "road",
+    "single_disk",
+    "four_islands",
+    "clustered_islands",
+    "thin_waves",
+    "dispersed_dots"
+  ],
+  "strengthsPixels": [
+    8.0,
+    18.0
+  ],
+  "noiseScalePixels": 28.0,
+  "fixedTimeSeconds": 1.2,
+  "depthWeight": 0.65,
+  "lensMix": 0.5,
+  "reference": "CPU linear-light resampling with a 4097-sample linear-to-sRGB encode table",
+  "candidate": "sRGB SRV hardware-linear sampling modeled in float32, shader-style analytic sRGB encode, UNORM round-to-nearest",
+  "copyPassByteRoundtrip": {
+    "inputValues": 256,
+    "changedValues": 0
+  },
+  "variants": [
+    {
+      "maskName": "road",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 3805,
+      "changedPixelPercent": 0.7339891975308642,
+      "maeRgb": 0.0028594393004115226,
+      "rmseRgb": 0.053473725327599184,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "road",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 4593,
+      "changedPixelPercent": 0.8859953703703703,
+      "maeRgb": 0.003524948559670782,
+      "rmseRgb": 0.05937127722788842,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1318,
+      "changedPixelPercent": 0.2542438271604938,
+      "maeRgb": 0.0009863683127572017,
+      "rmseRgb": 0.03140650112249376,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "single_disk",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 2076,
+      "changedPixelPercent": 0.40046296296296297,
+      "maeRgb": 0.0015425668724279836,
+      "rmseRgb": 0.03927552510696685,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 752,
+      "changedPixelPercent": 0.14506172839506173,
+      "maeRgb": 0.0005484825102880658,
+      "rmseRgb": 0.02341970346285507,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "four_islands",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1690,
+      "changedPixelPercent": 0.3260030864197531,
+      "maeRgb": 0.0012204218106995884,
+      "rmseRgb": 0.034934536073913856,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1418,
+      "changedPixelPercent": 0.27353395061728397,
+      "maeRgb": 0.0010789609053497942,
+      "rmseRgb": 0.032847540324197705,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "clustered_islands",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1784,
+      "changedPixelPercent": 0.34413580246913583,
+      "maeRgb": 0.0013515946502057612,
+      "rmseRgb": 0.036764040177947814,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 760,
+      "changedPixelPercent": 0.14660493827160495,
+      "maeRgb": 0.0005761316872427984,
+      "rmseRgb": 0.02400274332743652,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "thin_waves",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1370,
+      "changedPixelPercent": 0.2642746913580247,
+      "maeRgb": 0.0010223765432098766,
+      "rmseRgb": 0.03197462342561483,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 1822,
+      "changedPixelPercent": 0.35146604938271603,
+      "maeRgb": 0.0012988683127572015,
+      "rmseRgb": 0.036039815659312156,
+      "maxRgbDifference": 1
+    },
+    {
+      "maskName": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "noiseScalePixels": 28.0,
+      "fixedTimeSeconds": 1.2,
+      "changedPixels": 2008,
+      "changedPixelPercent": 0.3873456790123457,
+      "maeRgb": 0.0014396862139917695,
+      "rmseRgb": 0.037943197203079364,
+      "maxRgbDifference": 1
+    }
+  ],
+  "limits": [
+    "Numerical CPU model, not actual GPU sampler/UNORM conversion behavior.",
+    "No DXIL/SPIR-V runtime or device color-format test available.",
+    "Hardware filter precision and shader pow implementation can introduce additional differences."
+  ]
+}
