@@ -18,6 +18,9 @@
 #ifndef HEAT_HAZE_LOOP_SECONDS
 #define HEAT_HAZE_LOOP_SECONDS 2.0
 #endif
+#ifndef HEAT_HAZE_UV_BOUNDARY_MODE
+#define HEAT_HAZE_UV_BOUNDARY_MODE 0
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -208,7 +211,17 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
     }
 
     float2 displacement = Motion.y * lerp(noiseOffset, lensOffset, saturate(Effect.y));
-    float2 sourceUv = saturate(uv + displacement * OutputSize.zw);
+    float2 candidateUv = uv + displacement * OutputSize.zw;
+#if HEAT_HAZE_UV_BOUNDARY_MODE == 1
+    float2 directionalRoom = lerp(pixel + 0.5, OutputSize.xy - pixel - 0.5, step(0.0, displacement));
+    float2 safeRatio = directionalRoom / max(abs(displacement), 1e-6);
+    displacement *= saturate(min(safeRatio.x, safeRatio.y));
+    candidateUv = uv + displacement * OutputSize.zw;
+#elif HEAT_HAZE_UV_BOUNDARY_MODE == 2
+    if (any(candidateUv < 0.0) || any(candidateUv > 1.0))
+        candidateUv = uv;
+#endif
+    float2 sourceUv = saturate(candidateUv);
     float4 linearColor = SourceColor.SampleLevel(LinearClamp, sourceUv, 0.0);
     OutputColor[pixelIndex] = float4(LinearToSRGB(saturate(linearColor.rgb)), linearColor.a);
 }

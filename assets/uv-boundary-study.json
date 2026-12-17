@@ -1,0 +1,1399 @@
+{
+  "study": "heat-haze-uv-boundary-policies",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "timeSeconds": 1.2,
+    "noiseScalePixels": 28.0,
+    "strengthsPixels": [
+      18.0,
+      32.0,
+      64.0
+    ],
+    "edgeBandPixels": 16,
+    "masks": [
+      "road",
+      "single_disk",
+      "four_islands",
+      "clustered_islands",
+      "thin_waves",
+      "dispersed_dots"
+    ]
+  },
+  "modes": {
+    "clamp": "current saturated UV and linear clamp sampler",
+    "fade_to_edge": "componentwise fade displacement to zero at output boundaries",
+    "zero_offset_if_outside": "replace displacement with zero when unclamped source coordinate leaves the image"
+  },
+  "imageResults": [
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 140,
+      "outsideUvActivePixels": 140,
+      "outsideUvActivePercent": 0.42848835429865634
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 140,
+      "outsideUvActivePixels": 140,
+      "outsideUvActivePercent": 0.42848835429865634
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 8,
+        "maeRgbCode": 1.2860082304526749e-05,
+        "maxRgbDifference": 1
+      },
+      "outsideUvPixels": 140,
+      "outsideUvActivePixels": 140,
+      "outsideUvActivePercent": 0.42848835429865634
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 168,
+      "outsideUvActivePixels": 168,
+      "outsideUvActivePercent": 0.5141860251583876
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 168,
+      "outsideUvActivePixels": 168,
+      "outsideUvActivePercent": 0.5141860251583876
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 22,
+        "maeRgbCode": 3.472222222222222e-05,
+        "maxRgbDifference": 1
+      },
+      "outsideUvPixels": 168,
+      "outsideUvActivePixels": 168,
+      "outsideUvActivePercent": 0.5141860251583876
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 257,
+      "outsideUvActivePixels": 257,
+      "outsideUvActivePercent": 0.7865821932482479
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 257,
+      "outsideUvActivePixels": 257,
+      "outsideUvActivePercent": 0.7865821932482479
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 55,
+        "maeRgbCode": 8.616255144032922e-05,
+        "maxRgbDifference": 1
+      },
+      "outsideUvPixels": 257,
+      "outsideUvActivePixels": 257,
+      "outsideUvActivePercent": 0.7865821932482479
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 0,
+      "outsideUvActivePixels": 0,
+      "outsideUvActivePercent": 0.0
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 227,
+      "outsideUvActivePixels": 227,
+      "outsideUvActivePercent": 0.6569047343442529
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 17,
+        "maeRgbCode": 4.5010288065843624e-05,
+        "maxRgbDifference": 4
+      },
+      "outsideUvPixels": 227,
+      "outsideUvActivePixels": 227,
+      "outsideUvActivePercent": 0.6569047343442529
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 32,
+        "maeRgbCode": 0.0005709876543209877,
+        "maxRgbDifference": 79
+      },
+      "outsideUvPixels": 227,
+      "outsideUvActivePixels": 227,
+      "outsideUvActivePercent": 0.6569047343442529
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 388,
+      "outsideUvActivePixels": 388,
+      "outsideUvActivePercent": 1.1228151406412779
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 42,
+        "maeRgbCode": 0.00021026234567901234,
+        "maxRgbDifference": 20
+      },
+      "outsideUvPixels": 388,
+      "outsideUvActivePixels": 388,
+      "outsideUvActivePercent": 1.1228151406412779
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 63,
+        "maeRgbCode": 0.0017811213991769548,
+        "maxRgbDifference": 127
+      },
+      "outsideUvPixels": 388,
+      "outsideUvActivePixels": 388,
+      "outsideUvActivePercent": 1.1228151406412779
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 695,
+      "outsideUvActivePixels": 695,
+      "outsideUvActivePercent": 2.0112281514064128
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 81,
+        "maeRgbCode": 0.002056327160493827,
+        "maxRgbDifference": 109
+      },
+      "outsideUvPixels": 695,
+      "outsideUvActivePixels": 695,
+      "outsideUvActivePercent": 2.0112281514064128
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 108,
+        "maeRgbCode": 0.004023276748971193,
+        "maxRgbDifference": 127
+      },
+      "outsideUvPixels": 695,
+      "outsideUvActivePixels": 695,
+      "outsideUvActivePercent": 2.0112281514064128
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 2,
+      "outsideUvActivePixels": 2,
+      "outsideUvActivePercent": 0.004607021100156639
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 2,
+      "outsideUvActivePixels": 2,
+      "outsideUvActivePercent": 0.004607021100156639
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 2,
+      "outsideUvActivePixels": 2,
+      "outsideUvActivePercent": 0.004607021100156639
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 452,
+      "outsideUvActivePixels": 452,
+      "outsideUvActivePercent": 1.0411867686354004
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 19,
+        "maeRgbCode": 0.0008191872427983539,
+        "maxRgbDifference": 107
+      },
+      "outsideUvPixels": 452,
+      "outsideUvActivePixels": 452,
+      "outsideUvActivePercent": 1.0411867686354004
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 59,
+        "maeRgbCode": 0.00692579732510288,
+        "maxRgbDifference": 159
+      },
+      "outsideUvPixels": 452,
+      "outsideUvActivePixels": 452,
+      "outsideUvActivePercent": 1.0411867686354004
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "differenceVsClamp": {
+        "changedPixels": 0,
+        "maeRgbCode": 0.0,
+        "maxRgbDifference": 0
+      },
+      "outsideUvPixels": 2277,
+      "outsideUvActivePixels": 2277,
+      "outsideUvActivePercent": 5.245093522528333
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "differenceVsClamp": {
+        "changedPixels": 403,
+        "maeRgbCode": 0.01103587962962963,
+        "maxRgbDifference": 183
+      },
+      "outsideUvPixels": 2277,
+      "outsideUvActivePixels": 2277,
+      "outsideUvActivePercent": 5.245093522528333
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "differenceVsClamp": {
+        "changedPixels": 1152,
+        "maeRgbCode": 0.04116062242798354,
+        "maxRgbDifference": 183
+      },
+      "outsideUvPixels": 2277,
+      "outsideUvActivePixels": 2277,
+      "outsideUvActivePercent": 5.245093522528333
+    }
+  ],
+  "boundaryResults": [
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.01667518165304269,
+      "edgeBand16ChangedPercent": 2.7333106267029974,
+      "edgeBandClampedActivePixels": 140
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.01667518165304269,
+      "edgeBand16ChangedPercent": 2.7333106267029974,
+      "edgeBandClampedActivePixels": 140
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.016533265213442325,
+      "edgeBand16ChangedPercent": 2.7162806539509536,
+      "edgeBandClampedActivePixels": 140
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.017640213442325157,
+      "edgeBand16ChangedPercent": 2.8056880108991824,
+      "edgeBandClampedActivePixels": 168
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.017640213442325157,
+      "edgeBand16ChangedPercent": 2.8056880108991824,
+      "edgeBandClampedActivePixels": 168
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.01725703905540418,
+      "edgeBand16ChangedPercent": 2.758855585831063,
+      "edgeBandClampedActivePixels": 168
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.016817098092643052,
+      "edgeBand16ChangedPercent": 2.692864441416894,
+      "edgeBandClampedActivePixels": 257
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.016817098092643052,
+      "edgeBand16ChangedPercent": 2.692864441416894,
+      "edgeBandClampedActivePixels": 257
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.015866257947320616,
+      "edgeBand16ChangedPercent": 2.575783378746594,
+      "edgeBandClampedActivePixels": 257
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.0,
+      "edgeBand16ChangedPercent": 0.0,
+      "edgeBandClampedActivePixels": 0
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.039147649863760216,
+      "edgeBand16ChangedPercent": 1.1282356948228882,
+      "edgeBandClampedActivePixels": 227
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.038665133969118984,
+      "edgeBand16ChangedPercent": 1.1048194822888282,
+      "edgeBandClampedActivePixels": 227
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.03284655994550409,
+      "edgeBand16ChangedPercent": 1.060115803814714,
+      "edgeBandClampedActivePixels": 227
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.04479592415985468,
+      "edgeBand16ChangedPercent": 1.1857118528610355,
+      "edgeBandClampedActivePixels": 381
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.04288714804722979,
+      "edgeBand16ChangedPercent": 1.1495231607629428,
+      "edgeBandClampedActivePixels": 381
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.02529660535876476,
+      "edgeBand16ChangedPercent": 1.0537295640326976,
+      "edgeBandClampedActivePixels": 381
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.12528383287920072,
+      "edgeBand16ChangedPercent": 1.292149182561308,
+      "edgeBandClampedActivePixels": 474
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.11266036557674841,
+      "edgeBand16ChangedPercent": 1.2453167574931878,
+      "edgeBandClampedActivePixels": 474
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.09436024069028157,
+      "edgeBand16ChangedPercent": 1.11333446866485,
+      "edgeBandClampedActivePixels": 474
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.5577528950953679,
+      "edgeBand16ChangedPercent": 5.979649182561308,
+      "edgeBandClampedActivePixels": 2
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.5577528950953679,
+      "edgeBand16ChangedPercent": 5.979649182561308,
+      "edgeBandClampedActivePixels": 2
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.5577528950953679,
+      "edgeBand16ChangedPercent": 5.979649182561308,
+      "edgeBandClampedActivePixels": 2
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.6470963896457765,
+      "edgeBand16ChangedPercent": 5.862568119891008,
+      "edgeBandClampedActivePixels": 285
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.6417248524069028,
+      "edgeBand16ChangedPercent": 5.851924386920981,
+      "edgeBandClampedActivePixels": 285
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.6034145095367848,
+      "edgeBand16ChangedPercent": 5.788061989100817,
+      "edgeBandClampedActivePixels": 285
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "clamp",
+      "edgeBand16MaeFromInput": 0.9775842983651226,
+      "edgeBand16ChangedPercent": 6.637431880108992,
+      "edgeBandClampedActivePixels": 658
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "fade_to_edge",
+      "edgeBand16MaeFromInput": 0.9129342643051771,
+      "edgeBand16ChangedPercent": 6.562925749318802,
+      "edgeBandClampedActivePixels": 658
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "mode": "zero_offset_if_outside",
+      "edgeBand16MaeFromInput": 0.8158634196185286,
+      "edgeBand16ChangedPercent": 6.31599114441417,
+      "edgeBandClampedActivePixels": 658
+    }
+  ],
+  "uvOutsideSummary": [
+    {
+      "mask": "road",
+      "strengthPixels": 18.0,
+      "activePixels": 32673,
+      "outsidePixels": 140
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 32.0,
+      "activePixels": 32673,
+      "outsidePixels": 168
+    },
+    {
+      "mask": "road",
+      "strengthPixels": 64.0,
+      "activePixels": 32673,
+      "outsidePixels": 257
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 18.0,
+      "activePixels": 32589,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 32.0,
+      "activePixels": 32589,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "single_disk",
+      "strengthPixels": 64.0,
+      "activePixels": 32589,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 18.0,
+      "activePixels": 32516,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 32.0,
+      "activePixels": 32516,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "four_islands",
+      "strengthPixels": 64.0,
+      "activePixels": 32516,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 18.0,
+      "activePixels": 33680,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 32.0,
+      "activePixels": 33680,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "clustered_islands",
+      "strengthPixels": 64.0,
+      "activePixels": 33680,
+      "outsidePixels": 0
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 18.0,
+      "activePixels": 34556,
+      "outsidePixels": 227
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 32.0,
+      "activePixels": 34556,
+      "outsidePixels": 388
+    },
+    {
+      "mask": "thin_waves",
+      "strengthPixels": 64.0,
+      "activePixels": 34556,
+      "outsidePixels": 695
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 18.0,
+      "activePixels": 43412,
+      "outsidePixels": 2
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 32.0,
+      "activePixels": 43412,
+      "outsidePixels": 452
+    },
+    {
+      "mask": "dispersed_dots",
+      "strengthPixels": 64.0,
+      "activePixels": 43412,
+      "outsidePixels": 2277
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "mode": "clamp",
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode0.dxil"
+      },
+      {
+        "mode": "clamp",
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode0.spv"
+      },
+      {
+        "mode": "fade_to_edge",
+        "backend": "dxil",
+        "bytes": 6960,
+        "sha256": "a2ee7eebc26aa73e969d8ffd2ec59461e78feb552b17848cb0224c8a182a1803",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FAbs": 2,
+          "FMax": 9,
+          "FMin": 3,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 8,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode1.dxil"
+      },
+      {
+        "mode": "fade_to_edge",
+        "backend": "spirv",
+        "bytes": 6772,
+        "sha256": "99e7a823b5d5424ee03263b8941f289f14a7adc1693ecad27084da9777794dc4",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode1.spv"
+      },
+      {
+        "mode": "zero_offset_if_outside",
+        "backend": "dxil",
+        "bytes": 6860,
+        "sha256": "d3b2fed560366bffc22764b5434886abedf403f4894cdacb2846e3ada6e9d594",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode2.dxil"
+      },
+      {
+        "mode": "zero_offset_if_outside",
+        "backend": "spirv",
+        "bytes": 6648,
+        "sha256": "78b969e51bdb0eea350950b96ed4ff86c3db13cc04a5c32a4cc6e3e74fdf52da",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/uv-boundary-shader-variants/heat_haze_tile_composite-uvmode2.spv"
+      }
+    ]
+  },
+  "computeModel": {
+    "clamp": "UV saturate + sampler clamp",
+    "fade_to_edge": "2 directional room ratios, min, saturate, scale displacement",
+    "zero_offset_if_outside": "outside test and conditional zero offset"
+  },
+  "limits": [
+    "Software uses the project bilinear image model and synthetic masks/background; hardware sampler edge rules can differ by half a texel.",
+    "Boundary fade alters the effect near all four frame edges; no-op fallback can create a sharp transition at the out-of-range threshold.",
+    "Shader compile and static callsite counts do not measure GPU runtime."
+  ]
+}
