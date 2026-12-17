@@ -62,15 +62,30 @@ linear-light条件でON/OFFの出力画素差は0だった。これはヘッド�
 
 ## 疎なマスクを矩形ROIにまとめる案
 
-sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源値は32,130画素（6.198%）。熱源値または中央差分勾配が非ゼロの外接矩形は x=403..557、y=315..539、155×225画素で、画面全体の6.727%を覆う。矩形の内部は空白を含む。このためCPU参照では同じ画素値を保ったまま、全画面ループをこの矩形へ切り詰めればピクセル単位の場計算を最大93.27%減らせる幾何条件にある。ただしこの範囲は変位場の支持域だけであり、背景を変位先からサンプルする出力処理では、熱源矩形を最大変位ぶん膨張させるか、画素ごとの出力変位範囲を保証する必要がある。
+sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源値は32,130画素（6.198%）。熱源値または中央差分勾配が非ゼロの外接矩形は x=403..557、y=315..539、155×225画素で、画面全体の6.727%を覆う。矩形の内部は空白を含む。このためCPU参照では同じ画素値を保ったまま、全画面ループをこの矩形へ切り詰めればピクセル単位の場計算を最大93.27%減らせる幾何条件にある。ただしこの範囲は変位場の支持域だけである。後続のROI試験で、出力側は熱源または輪郭勾配が有効なpixelを覆えば足り、フルサイズ背景textureをsampleする場合は変位量で出力ROIを膨張させなくてよいことを確認した。背景texture自体をcropするときは、そのcrop範囲を変位量とbilinear filter footprint分だけ膨張させる。
 
-この数値はマスクファイルから直接集計した矩形面積で、実行時間や見た目の改善を計測したものではない。Canvas出力のROI対全画面画像差、および時間計測はこの環境のブラウザー起動制約で未実施。GPUでは1画素ごとの早期returnに加え、マスク由来のタイル活性判定で波面の分岐発散を避けられるかを候補にする。タイル粒度ごとに余分に処理する画素数、追加マスク帯域、GPU timestampを比較する。
+この数値はマスクファイルから直接集計した矩形面積で、実行時間や見た目の改善を計測したものではない。Canvas出力のROI対全画面画像差、および時間計測はこの環境のブラウザー起動制約で未実施。ROIの安全な境界は「出力処理ROI」と「背景texture crop」を分けて扱う（後述）。GPUでは1画素ごとの早期returnに加え、マスク由来のタイル活性判定で波面の分岐発散を避けられるかを候補にする。タイル粒度ごとに余分に処理する画素数、追加マスク帯域、GPU timestampを比較する。
+
+### 出力ROIと背景texture cropの境界安全性
+
+変位のため出力領域そのものを最大変位分だけ広げる必要があるかを固定フレームで比較した。正しい出力supportは`HeatMask != 0 OR HeatGradient != 0`。960×540サンプルでsupport bboxはx=403..557、y=315..539（exclusive bounds [403,315,558,540]）。8px強度では各軸の変位上限が8pxなので、背景textureを別途cropするときはbilinear footprint 1pxも含め9px余白を付けた。16px tileでの出力処理bboxは[400,304,560,540]、画面の7.28%。対応するsource cropは[391,295,569,540]、8.41%。
+
+出力はsupport外を元背景pixelのまま残し、tile bbox内だけfull-size sourceからsampleした結果が全画面Python参照と完全一致（changed pixels=0, max RGB diff=0）。cropした背景から同じ出力tileをsampleした場合も0差だった。従って「出力処理範囲」と「背景の読み取り範囲」は別々に計算する。フルサイズsource SRVがある通常のfullscreen passなら出力tile boundsを変位量で広げない。source textureをcrop/streamする場合のみ、各成分の最大変位+filter footprintだけsource boundsを広げ、画面端では元のglobal clamp規則を保つ。
+
+| tile edge | 出力tile bounds | 出力面積 | source crop (+9px) | source crop面積 | 全画面差分画素 / 最大RGB差 |
+| ---: | --- | ---: | --- | ---: | ---: |
+| 8 px | [400,312,560,540] | 7.04% | [391,303,569,540] | 8.14% | 0 / 0 |
+| 16 px | [400,304,560,540] | 7.28% | [391,295,569,540] | 8.41% | 0 / 0 |
+| 32 px | [384,288,576,540] | 9.33% | [375,279,585,540] | 10.57% | 0 / 0 |
+| 64 px | [384,256,576,540] | 10.52% | [375,247,585,540] | 11.87% | 0 / 0 |
+
+CPU画像試験1フレームの結果でGPU時間や別maskでの支持域サイズは測っていない。tile support判定に勾配textureを含める。全結果JSONは [`assets/output-roi-safety-study.json`](../assets/output-roi-safety-study.json)、可視化は [`assets/output-roi-safety-study.png`](../assets/output-roi-safety-study.png)、再生成コードは [`experiments/output_roi_safety_study.py`](../experiments/output_roi_safety_study.py)。
 
 ### 熱源マスクのタイル活性率
 
 8-bitマスクで1画素でも非ゼロならタイルを処理対象にし、4/8/16/32/64pxタイルを集計した。各タイルを個別にdispatch/scissorできた場合のカバー面積はそれぞれ画面の6.35/6.64/7.04/8.94/10.52%。非ゼロ熱源は6.20%なので、処理対象画素の上乗せは約2.4/7.2/13.5/44.2/69.7%。タイルをひとつの外接矩形へまとめる場合の面積は6.74/7.16/7.41/9.48/11.85%で、空洞を跨ぐ余分処理が増える。タイル判定数を減らす粗い粒度は対象面積を増やすため、粒度の選定はGPU上で判断する。
 
-この集計は固定画像マスクに対するCPU上の理想カバレッジであり、タイルリスト構築・GPU dispatch・マスク帯域・wave内分岐発散・速度を測っていない。変位fieldを作る支持域と、変位先から背景を読む出力域は異なる。出力対象をタイル化するなら最大変位や境界フィルター幅を加味し、熱源境界が画面端にある場合もclamp後のsample規則を守る必要がある。再生成スクリプトは [`experiments/mask_tile_study.py`](../experiments/mask_tile_study.py)、数値は [`assets/mask-tile-study.json`](../assets/mask-tile-study.json)、可視化は [`assets/mask-tile-study.png`](../assets/mask-tile-study.png) と [`assets/mask-tile-coverage.png`](../assets/mask-tile-coverage.png)。
+この集計は固定画像マスクに対するCPU上の理想カバレッジであり、タイルリスト構築・GPU dispatch・マスク帯域・wave内分岐発散・速度を測っていない。出力処理ROIは熱源または輪郭勾配が有効な出力pixel supportを覆う。背景textureはその変位先をフル画像からsampleできるので、出力ROI自体を変位量だけ膨らませる必要はない。一方、背景texture自体をcropする場合は最大変位とfilter footprint分だけcrop boundsを拡張する。再生成スクリプトは [`experiments/mask_tile_study.py`](../experiments/mask_tile_study.py)、数値は [`assets/mask-tile-study.json`](../assets/mask-tile-study.json)、可視化は [`assets/mask-tile-study.png`](../assets/mask-tile-study.png) と [`assets/mask-tile-coverage.png`](../assets/mask-tile-coverage.png)。
 
 ### HLSL active tile compactionの試作
 

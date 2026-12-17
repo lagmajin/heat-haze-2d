@@ -28,6 +28,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 同じマスクを複数フレーム使う場合のtile list再利用について、画素チェックと熱源内の効果評価を分けた[下限コストモデル](assets/tile-cull-amortization-study.json)と[再生成スクリプト](experiments/tile_cull_amortization_study.py)を追加しました。
 
+出力処理ROIと背景texture cropのsample範囲を分け、タイル限定レンダーの全画面出力との差が0になる条件を確認しました。[比較画像](assets/output-roi-safety-study.png)、[条件・誤差JSON](assets/output-roi-safety-study.json)、[再生成スクリプト](experiments/output_roi_safety_study.py)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)

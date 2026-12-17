@@ -1,0 +1,124 @@
+{
+  "study": "output-roi-and-source-crop-safety",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "parameters": {
+    "timeSeconds": 1.2,
+    "strengthPixels": 8.0,
+    "noiseScalePixels": 28.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5
+  },
+  "effectSupport": "nonzero heat OR nonzero central-difference gradient",
+  "effectSupportBoundsXYXY": [
+    403,
+    315,
+    558,
+    540
+  ],
+  "effectSupportPixels": 32673,
+  "sourceDisplacementComponentBoundPixels": 8.0,
+  "bilinearSourceCropExpansionPixels": 9,
+  "fullRenderParityWithBrowserPng": {
+    "changedPixels": 0,
+    "maxRgbDifference": 0
+  },
+  "tileVariants": [
+    {
+      "tileSize": 8,
+      "activeTilePixels": 34816,
+      "activeTileCoveragePercent": 6.716049382716049,
+      "outputBoundsXYXY": [
+        400,
+        312,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.037037037037037,
+      "sourceCropExpansionPixels": 9,
+      "sourceCropBoundsXYXY": [
+        391,
+        303,
+        569,
+        540
+      ],
+      "sourceCropPercent": 8.137731481481483,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "tileSize": 16,
+      "activeTilePixels": 36736,
+      "activeTileCoveragePercent": 7.08641975308642,
+      "outputBoundsXYXY": [
+        400,
+        304,
+        560,
+        540
+      ],
+      "outputBoundsPercent": 7.28395061728395,
+      "sourceCropExpansionPixels": 9,
+      "sourceCropBoundsXYXY": [
+        391,
+        295,
+        569,
+        540
+      ],
+      "sourceCropPercent": 8.412422839506172,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "tileSize": 32,
+      "activeTilePixels": 46336,
+      "activeTileCoveragePercent": 8.938271604938272,
+      "outputBoundsXYXY": [
+        384,
+        288,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 9.333333333333334,
+      "sourceCropExpansionPixels": 9,
+      "sourceCropBoundsXYXY": [
+        375,
+        279,
+        585,
+        540
+      ],
+      "sourceCropPercent": 10.572916666666666,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    },
+    {
+      "tileSize": 64,
+      "activeTilePixels": 54528,
+      "activeTileCoveragePercent": 10.518518518518519,
+      "outputBoundsXYXY": [
+        384,
+        256,
+        576,
+        540
+      ],
+      "outputBoundsPercent": 10.518518518518519,
+      "sourceCropExpansionPixels": 9,
+      "sourceCropBoundsXYXY": [
+        375,
+        247,
+        585,
+        540
+      ],
+      "sourceCropPercent": 11.869212962962964,
+      "changedPixelsVsFullRender": 0,
+      "maxRgbDifference": 0
+    }
+  ],
+  "conclusion": "Output dispatch ROI bounds effect support; source texture crop bounds must be dilated by the componentwise displacement bound plus filter footprint. No output-ROI dilation is needed when sampling the full source texture.",
+  "limits": [
+    "CPU image simulation, one input scene and one fixed frame.",
+    "The compared tile ROI is a conservative bounding rectangle around active tile coverage.",
+    "No GPU dispatch, timing, or native high-resolution source measured."
+  ]
+}
