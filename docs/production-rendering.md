@@ -467,3 +467,9 @@ Coverage/threshold sheetは [`assets/tile-cull-threshold-coverage.png`](../asset
 ### 実GPU計測の実行条件
 
 次段階ではCPU wall timeやDXIL/SPIR-V binary sizeで順位を付けず、adapter上のGPU timestampでfull-screen compositeとcopy+cull+indirect compositeをpass別およびend-to-endで測る。固定入力、adapter/driver、warmup、ランダム化paired blocks、中央値/p95、bootstrap CI、画像parityの手順とCSV analyzerは[`docs/gpu-benchmark-protocol.md`](gpu-benchmark-protocol.md)と[`experiments/analyze_gpu_benchmark.py`](../experiments/analyze_gpu_benchmark.py)。現環境は`/dev/dri` device、Vulkan ICD、D3D12 runtimeを持たず、GPU実測は未実施。
+
+### 温度textureの符号化と精度
+
+300〜380Kのsmooth plumeを、絶対KelvinのFP32/FP16、温度上昇分を0〜1正規化したFP16/R8 UNORM/R16 UNORMへ符号化し、同じcentral-difference屈折fieldと画像を比較した。絶対温度FP16の300K近傍刻みは0.25Kで、active support変位誤差p95=0.0216px。上昇分正規化FP16は刻み約0.039Kとなり、p95=0.00966px、画像MAE=0.000033/255。R8 UNORMは1byte/pixelだが刻み約0.314K・p95=0.0216px、最大RGB差5。R16 UNORMは2bytes/pixel・刻み約0.00122Kでp95が0px（95 percentile未満にnonzero誤差）、最大変位差0.0137px。16-bit budgetなら絶対K保存よりdelta-temperatureを正規化する方がこの条件で精度が良く、8-bitは高コントラストedgeで稀な最大差が出る。
+
+これは一枚の背景・滑らかな合成温度fieldをCPUで比較し、texture sampler精度・filter・GPU time・temporal ditheringを測っていない。正規化範囲を超える温度をclampするresource設計では、最大上昇温度の規約が要る。差分fieldはKelvinへ戻してから屈折率n(T)を計算する。結果JSON・図・誤差map・再生成scriptは [`assets/thermal-temperature-storage-study.json`](../assets/thermal-temperature-storage-study.json)、[`assets/thermal-temperature-storage-study.png`](../assets/thermal-temperature-storage-study.png)、[`assets/thermal-temperature-storage-error.png`](../assets/thermal-temperature-storage-error.png)、[`experiments/thermal_temperature_storage_precision_study.py`](../experiments/thermal_temperature_storage_precision_study.py)。
