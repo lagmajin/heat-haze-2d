@@ -22,7 +22,7 @@
     canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; }
     .legend { position:absolute; left:18px; bottom:15px; display:flex; align-items:center; gap:8px; color:#d4d9d5; font-size:11px; text-shadow:0 1px 7px #000; }
     .legend i { width:7px; height:7px; border-radius:50%; background:#f0a354; box-shadow:0 0 12px #ffb56b; }
-    .controls { padding:20px; display:grid; grid-template-columns:repeat(4,1fr) auto; gap:17px; align-items:end; border-top:1px solid #30383a; }
+    .controls { padding:20px; display:grid; grid-template-columns:repeat(5,1fr) auto; gap:17px; align-items:end; border-top:1px solid #30383a; }
     label { display:block; color:#aeb8b3; font-size:11px; margin-bottom:10px; }
     .value { float:right; color:#e6ebe7; font-variant-numeric:tabular-nums; }
     input[type=range] { width:100%; accent-color:#d6a568; }
@@ -32,6 +32,7 @@
     .note { border:1px solid #2b3334; border-radius:12px; padding:15px 17px; background:#171b1dcc; }
     .note h2 { margin:0 0 7px; font-size:12px; color:#cdd8d0; font-weight:600; }
     .note p { margin:0; color:#919b96; font-size:12px; line-height:1.65; }
+    @media(max-width:900px) { .controls{grid-template-columns:repeat(3,1fr)}.controls button{grid-column:span 3} }
     @media(max-width:760px) { main{width:calc(100% - 22px);padding-top:23px} header{align-items:flex-start}.badge{display:none}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.notes{grid-template-columns:1fr}.canvas-wrap{overflow:hidden} }
   </style>
 </head>
@@ -49,12 +50,13 @@
       <div><label for="scale">揺らぎスケール <span class="value" id="scaleOut"></span></label><input id="scale" type="range" min="12" max="50" value="28" step="1"></div>
       <div><label for="speed">上昇速度 <span class="value" id="speedOut"></span></label><input id="speed" type="range" min="0" max="100" value="42" step="1"></div>
       <div><label for="heat">熱源の広がり <span class="value" id="heatOut"></span></label><input id="heat" type="range" min="12" max="48" value="30" step="1"></div>
+      <div><label for="depth">深度の影響 <span class="value" id="depthOut"></span></label><input id="depth" type="range" min="0" max="100" value="65" step="1"></div>
       <button id="save">PNGを書き出す ↗</button>
     </div>
   </section>
   <div class="notes">
     <article class="note"><h2>見ている現象</h2><p>熱源から上昇する空気の密度差を、背景の局所的なスクリーン変位として近似。熱流の中で道路の水平線が屈折します。</p></article>
-    <article class="note"><h2>この試作の仮説</h2><p>ノイズの時間変化に上向きの移流を加えると、水面の揺らぎと区別しやすい。強度を変えながら、歪みの自然さと背景の読みやすさを観察します。</p></article>
+    <article class="note"><h2>この試作の仮説</h2><p>ノイズの時間変化に上向きの移流を加えると、水面の揺らぎと区別しやすい。画面上の位置から奥行きを近似し、遠景の変位を弱める効果を比較します。</p></article>
   </div>
 </main>
 <script>
@@ -62,8 +64,8 @@
   const canvas=document.querySelector('#view'), ctx=canvas.getContext('2d',{alpha:false});
   const W=canvas.width,H=canvas.height, off=document.createElement('canvas'); off.width=W;off.height=H;
   const bg=off.getContext('2d',{willReadFrequently:true});
-  const controls=['strength','scale','speed','heat'].map(id=>document.getElementById(id));
-  const fmt=[v=>`${v} px`,v=>`${v} px`,v=>`${(v/100).toFixed(2)}×`,v=>`${v}%`];
+  const controls=['strength','scale','speed','heat','depth'].map(id=>document.getElementById(id));
+  const fmt=[v=>`${v} px`,v=>`${v} px`,v=>`${(v/100).toFixed(2)}×`,v=>`${v}%`,v=>`${v}%`];
   let imageData, pixels, raf, t=0;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   function landscape(){
@@ -87,11 +89,13 @@
   function smoothNoise(x,y,phase){return Math.sin(x*.017+y*.011+phase)+.55*Math.sin(x*.043-y*.019-phase*.72)+.27*Math.sin(x*.009+y*.038+phase*1.31);}
   function draw(now){
     t=now*.001*(Number(controls[2].value)/42);const strength=Number(controls[0].value), scale=Number(controls[1].value), spread=Number(controls[3].value)/100;
-    const out=ctx.createImageData(W,H), dst=out.data; const src=pixels;
+    const out=ctx.createImageData(W,H), dst=out.data; const src=pixels, depthWeight=Number(controls[4].value)/100;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const i=(y*W+x)*4, heatStart=315+(x-W/2)*(x-W/2)*.00019;
       const vertical=clamp((y-heatStart)/150,0,1), lateral=Math.exp(-Math.pow((x-W/2)/(scale*spread*2.2+12),2));
-      const mask=vertical*lateral, flowY=t*34*vertical;
+      const perspectiveDepth=clamp((y-260)/280,0,1);
+      const depthScale=1-depthWeight*(1-(.34+.66*perspectiveDepth));
+      const mask=vertical*lateral*depthScale, flowY=t*34*vertical;
       const n=smoothNoise(x/Math.max(.45,scale/28),y-flowY,t*1.25);
       const dx=Math.round(n*strength*mask), dy=Math.round(Math.sin(x*.025+t*1.8)*strength*.12*mask);
       const sx=clamp(x+dx,0,W-1), sy=clamp(y+dy,0,H-1), si=(sy*W+sx)*4;
