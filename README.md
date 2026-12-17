@@ -108,6 +108,8 @@ noise octaveと縦揺れ成分のablationは[render sheet](assets/noise-componen
 
 tile cullの1/255〜8/255閾値によるtile savingsと画素差は[coverage](assets/tile-cull-threshold-coverage.png)、[plot](assets/tile-cull-threshold-sweep.png)、[JSON](assets/tile-cull-threshold-study.json)、[再現script](experiments/tile_cull_threshold_study.py)に記録しました。
 
+GPU実測時の条件・raw CSV項目・集計方法は[GPU benchmark protocol](docs/gpu-benchmark-protocol.md)と[analyzer](experiments/analyze_gpu_benchmark.py)を参照してください。
+
 周期sinの7次/9次最小最大誤差近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
 
 ## ライセンスと素材

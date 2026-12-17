@@ -377,3 +377,7 @@ HLSL macro `HEAT_HAZE_NOISE_OCTAVES`/`HEAT_HAZE_VERTICAL_WAVE`によりvariant�
 Coverage/threshold sheetは [`assets/tile-cull-threshold-coverage.png`](../assets/tile-cull-threshold-coverage.png)、tile数plotは [`assets/tile-cull-threshold-sweep.png`](../assets/tile-cull-threshold-sweep.png)、全条件とparityは [`assets/tile-cull-threshold-study.json`](../assets/tile-cull-threshold-study.json)、再現/compile scriptは [`experiments/tile_cull_threshold_study.py`](../experiments/tile_cull_threshold_study.py)。threshold 1はcull DXIL 5,340→5,464B、SPIR-V 3,796→3,940Bとなり、6 variant全てDXIL validation通過。active tile append件数削減は上流cullの数で、全frame runtime節約量ではない。Atomic contentionとindirect dispatchが減る可能性と、threshold compare ALUが増える費用をtarget GPUで測る必要がある。
 
 画像差を厳密に0にする運用ではthreshold 0を維持する。threshold1/255は道路maskの半透明tailを一部落としても許され、tile dispatchが支配的な場合だけ画質/速度tradeoffの候補とする。他maskでsavingsが確認できないため、global defaultにはしない。
+
+### 実GPU計測の実行条件
+
+次段階ではCPU wall timeやDXIL/SPIR-V binary sizeで順位を付けず、adapter上のGPU timestampでfull-screen compositeとcopy+cull+indirect compositeをpass別およびend-to-endで測る。固定入力、adapter/driver、warmup、ランダム化paired blocks、中央値/p95、bootstrap CI、画像parityの手順とCSV analyzerは[`docs/gpu-benchmark-protocol.md`](gpu-benchmark-protocol.md)と[`experiments/analyze_gpu_benchmark.py`](../experiments/analyze_gpu_benchmark.py)。現環境は`/dev/dri` device、Vulkan ICD、D3D12 runtimeを持たず、GPU実測は未実施。
