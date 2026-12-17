@@ -1,0 +1,1214 @@
+{
+  "study": "moving-heat-mask-temporal-resolution",
+  "resolution": [
+    960,
+    540
+  ],
+  "maskCases": [
+    "road",
+    "thin_waves",
+    "dispersed_dots"
+  ],
+  "factors": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "fps": 60,
+  "durationSeconds": 0.5,
+  "motionModel": "Translate each static mask at constant subpixel velocity in output-pixel coordinates using clamp bilinear sampling; reduced texture receives translation divided by reduction factor.",
+  "velocityPixelsPerSecond": [
+    18.0,
+    5.0
+  ],
+  "frames": 31,
+  "renderConditions": {
+    "strengthPixels": 8.0,
+    "noiseScalePixels": 28.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5
+  },
+  "methods": {
+    "derive_after_motion": "Downsample base heat mask; translate in reduced texture coordinates per frame; derive central-difference gradient on each moving reduced mask and divide by reduction factor; reconstruct heat and gradient.",
+    "derive_before_reduce": "Derive full-resolution base gradient; downsample heat and gradient separately; translate both reduced fields per frame; reconstruct."
+  },
+  "results": [
+    {
+      "maskName": "road",
+      "factor": 2,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.14681418976674349,
+          "p95": 0.17450693931987443,
+          "p99": 0.19128384396923354,
+          "max": 0.19614648889216796
+        },
+        "perFrameMax": {
+          "mean": 0.331725726103805,
+          "p95": 0.3882004034547526,
+          "p99": 0.39311982227775727,
+          "max": 0.394739449048129
+        },
+        "perFrameMean": {
+          "mean": 0.06852286367635749,
+          "p95": 0.08689945866126902,
+          "p99": 0.09360318494155861,
+          "max": 0.09549346407535317
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07356212029203157,
+          "p95": 0.08879099856452212,
+          "p99": 0.09381651104634554,
+          "max": 0.09498912225892468
+        },
+        "perFrameMax": {
+          "mean": 0.12199832481824839,
+          "p95": 0.14313817843536436,
+          "p99": 0.15138348871117405,
+          "max": 0.15289176584163325
+        },
+        "perFrameMean": {
+          "mean": 0.03292179775434122,
+          "p95": 0.039002060165126945,
+          "p99": 0.04051766505072917,
+          "max": 0.04087048545817814
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 2185,
+        "changedPercent": 0.4214891975308642,
+        "maeRgbCode": 0.0031738683127572015,
+        "rmseRgbCode": 0.10042348601402899,
+        "maxRgbDifference": 16
+      }
+    },
+    {
+      "maskName": "road",
+      "factor": 2,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.134623590897149,
+          "p95": 0.16959767443432058,
+          "p99": 0.18232911451956435,
+          "max": 0.18481817082241597
+        },
+        "perFrameMax": {
+          "mean": 0.2819351994265811,
+          "p95": 0.3345504897594901,
+          "p99": 0.3520040540819705,
+          "max": 0.35907354235487876
+        },
+        "perFrameMean": {
+          "mean": 0.0620812259764694,
+          "p95": 0.08219202586305654,
+          "p99": 0.08557679787373308,
+          "max": 0.0862731294159059
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07187532388094088,
+          "p95": 0.08692586166990422,
+          "p99": 0.09141644578747968,
+          "max": 0.09251833655300075
+        },
+        "perFrameMax": {
+          "mean": 0.12187603732050123,
+          "p95": 0.14301634154885415,
+          "p99": 0.1527172742127676,
+          "max": 0.15488481492043224
+        },
+        "perFrameMean": {
+          "mean": 0.03166170653697561,
+          "p95": 0.03783137092683398,
+          "p99": 0.039252542869477054,
+          "max": 0.03957950971495114
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 2029,
+        "changedPercent": 0.3913966049382716,
+        "maeRgbCode": 0.003054912551440329,
+        "rmseRgbCode": 0.10103311501294072,
+        "maxRgbDifference": 20
+      }
+    },
+    {
+      "maskName": "road",
+      "factor": 4,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.18184615899737283,
+          "p95": 0.21037587443281483,
+          "p99": 0.21382584827452275,
+          "max": 0.215067124658831
+        },
+        "perFrameMax": {
+          "mean": 0.45646666653740775,
+          "p95": 0.4943856983843623,
+          "p99": 0.5026130849340313,
+          "max": 0.5040789076125928
+        },
+        "perFrameMean": {
+          "mean": 0.08200919146330135,
+          "p95": 0.09808606095683167,
+          "p99": 0.10499314159970907,
+          "max": 0.10721131296412856
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07608184570103521,
+          "p95": 0.09016536181375831,
+          "p99": 0.09486769033832008,
+          "max": 0.09587893234435807
+        },
+        "perFrameMax": {
+          "mean": 0.12584994679320968,
+          "p95": 0.1447115318810303,
+          "p99": 0.15184115166246323,
+          "max": 0.1531918191580104
+        },
+        "perFrameMean": {
+          "mean": 0.03347483389045785,
+          "p95": 0.03942087794898413,
+          "p99": 0.04092381657753857,
+          "max": 0.04126309856370548
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 2556,
+        "changedPercent": 0.4930555555555555,
+        "maeRgbCode": 0.003663837448559671,
+        "rmseRgbCode": 0.1084341885708968,
+        "maxRgbDifference": 17
+      }
+    },
+    {
+      "maskName": "road",
+      "factor": 4,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.18553839179910175,
+          "p95": 0.2122591568286217,
+          "p99": 0.2295098875693599,
+          "max": 0.236323591772854
+        },
+        "perFrameMax": {
+          "mean": 0.504633935318513,
+          "p95": 0.5688344976510669,
+          "p99": 0.5868398338139823,
+          "max": 0.5905631627464508
+        },
+        "perFrameMean": {
+          "mean": 0.07936039865173193,
+          "p95": 0.0944225786961494,
+          "p99": 0.10065684261681407,
+          "max": 0.1026076069637542
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07640583107258694,
+          "p95": 0.09048952026750967,
+          "p99": 0.09470201211870635,
+          "max": 0.09552554866188089
+        },
+        "perFrameMax": {
+          "mean": 0.12605580626606377,
+          "p95": 0.14690147618478352,
+          "p99": 0.15369929897387474,
+          "max": 0.15494903037948723
+        },
+        "perFrameMean": {
+          "mean": 0.03350176665628033,
+          "p95": 0.03956618245694577,
+          "p99": 0.04107607360398256,
+          "max": 0.04141739679941332
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 2455,
+        "changedPercent": 0.47357253086419754,
+        "maeRgbCode": 0.003562885802469136,
+        "rmseRgbCode": 0.11220812617741602,
+        "maxRgbDifference": 22
+      }
+    },
+    {
+      "maskName": "road",
+      "factor": 8,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.33677387750541155,
+          "p95": 0.38436481877238926,
+          "p99": 0.3883695463826248,
+          "max": 0.38986773320008145
+        },
+        "perFrameMax": {
+          "mean": 0.6703587747733856,
+          "p95": 0.7548846179041891,
+          "p99": 0.7598020660687853,
+          "max": 0.7609354963629305
+        },
+        "perFrameMean": {
+          "mean": 0.12878609581618314,
+          "p95": 0.14481154124900883,
+          "p99": 0.14959617054375868,
+          "max": 0.15003950665944313
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07687147581888819,
+          "p95": 0.09116541193580979,
+          "p99": 0.09552547503146207,
+          "max": 0.09642199630766637
+        },
+        "perFrameMax": {
+          "mean": 0.1289277702894648,
+          "p95": 0.14573666966554236,
+          "p99": 0.15168797458536254,
+          "max": 0.1529714014855928
+        },
+        "perFrameMean": {
+          "mean": 0.03381173050731414,
+          "p95": 0.039820152904135826,
+          "p99": 0.041352891021961526,
+          "max": 0.04168408288726156
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 4657,
+        "changedPercent": 0.8983410493827161,
+        "maeRgbCode": 0.007402263374485597,
+        "rmseRgbCode": 0.21101362271472762,
+        "maxRgbDifference": 65
+      }
+    },
+    {
+      "maskName": "road",
+      "factor": 8,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.23828978112600474,
+          "p95": 0.2694021616961153,
+          "p99": 0.2765219904381217,
+          "max": 0.2768362771212821
+        },
+        "perFrameMax": {
+          "mean": 0.527075606910188,
+          "p95": 0.5819404722571897,
+          "p99": 0.5890984555804682,
+          "max": 0.5909992397914964
+        },
+        "perFrameMean": {
+          "mean": 0.10393324446060516,
+          "p95": 0.12006530277346417,
+          "p99": 0.12350808687531864,
+          "max": 0.12408418697196885
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 0.07667365344757153,
+          "p95": 0.09088351715275361,
+          "p99": 0.09533776473431568,
+          "max": 0.09622420925444798
+        },
+        "perFrameMax": {
+          "mean": 0.12964754089998798,
+          "p95": 0.14888897171669568,
+          "p99": 0.1551753561460177,
+          "max": 0.15605789095897354
+        },
+        "perFrameMean": {
+          "mean": 0.033877157179943336,
+          "p95": 0.039972677008944954,
+          "p99": 0.04142690013718735,
+          "max": 0.041722462660492066
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 3673,
+        "changedPercent": 0.7085262345679012,
+        "maeRgbCode": 0.005438528806584362,
+        "rmseRgbCode": 0.16110312879331637,
+        "maxRgbDifference": 45
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 2,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.01991796994948,
+          "p95": 4.031697911066065,
+          "p99": 4.0531743174150066,
+          "max": 4.0614924643227965
+        },
+        "perFrameMax": {
+          "mean": 5.460584785900342,
+          "p95": 5.826472664793423,
+          "p99": 5.877316296315668,
+          "max": 5.883386516288551
+        },
+        "perFrameMean": {
+          "mean": 1.923467704491641,
+          "p95": 2.412129070266733,
+          "p99": 2.5256815294623762,
+          "max": 2.565695855495317
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.8145787468002845,
+          "p95": 3.9965053256565697,
+          "p99": 4.003510928006993,
+          "max": 4.0044894927346375
+        },
+        "perFrameMax": {
+          "mean": 3.4752900307801586,
+          "p95": 4.618796255315374,
+          "p99": 5.291566286519119,
+          "max": 5.5001496827613146
+        },
+        "perFrameMean": {
+          "mean": 0.4667255849049789,
+          "p95": 0.9813634940309428,
+          "p99": 1.0503994216646706,
+          "max": 1.0532476361685006
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 31153,
+        "changedPercent": 6.009452160493827,
+        "maeRgbCode": 0.25149305555555557,
+        "rmseRgbCode": 4.171553923889477,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 2,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.020169908130223,
+          "p95": 4.033764201599762,
+          "p99": 4.053593841585681,
+          "max": 4.061142267200333
+        },
+        "perFrameMax": {
+          "mean": 5.275998748800534,
+          "p95": 6.087448275663801,
+          "p99": 6.237251631822827,
+          "max": 6.249774919028336
+        },
+        "perFrameMean": {
+          "mean": 1.780625491944074,
+          "p95": 2.020252510256935,
+          "p99": 2.309777678191011,
+          "max": 2.4259215005088
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.7958034060713088,
+          "p95": 3.992678256223899,
+          "p99": 4.000483076951167,
+          "max": 4.001212462415947
+        },
+        "perFrameMax": {
+          "mean": 3.4606502580515692,
+          "p95": 4.7488623209236005,
+          "p99": 5.386882490167728,
+          "max": 5.515552151715388
+        },
+        "perFrameMean": {
+          "mean": 0.4786385879031465,
+          "p95": 1.0417965532159839,
+          "p99": 1.1128772882795648,
+          "max": 1.1150600217868154
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 27094,
+        "changedPercent": 5.226466049382716,
+        "maeRgbCode": 0.22376286008230453,
+        "rmseRgbCode": 3.9355148010103065,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 4,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.1163771188907265,
+          "p95": 4.217625005222115,
+          "p99": 4.249185836244877,
+          "max": 4.26207682078001
+        },
+        "perFrameMax": {
+          "mean": 6.7677225315207155,
+          "p95": 7.2408382873581445,
+          "p99": 7.6831391610976985,
+          "max": 7.8364316163706045
+        },
+        "perFrameMean": {
+          "mean": 2.0292053847383413,
+          "p95": 2.4076806436401537,
+          "p99": 2.6113511660651443,
+          "max": 2.685543504207436
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.7555310416383916,
+          "p95": 3.9949306291801943,
+          "p99": 3.99930078928213,
+          "max": 4.0001528619309905
+        },
+        "perFrameMax": {
+          "mean": 3.451154458763133,
+          "p95": 4.903150426179619,
+          "p99": 5.687509880454046,
+          "max": 5.863150348590842
+        },
+        "perFrameMean": {
+          "mean": 0.4782545597675193,
+          "p95": 0.979228057431211,
+          "p99": 1.0585167758217444,
+          "max": 1.0729160329532927
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 47143,
+        "changedPercent": 9.093942901234568,
+        "maeRgbCode": 0.3659863683127572,
+        "rmseRgbCode": 4.869640929039612,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 4,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.265138110681953,
+          "p95": 4.415293388297625,
+          "p99": 4.429107978326317,
+          "max": 4.433665900052172
+        },
+        "perFrameMax": {
+          "mean": 7.809082738256907,
+          "p95": 8.260153733515027,
+          "p99": 8.279213420864801,
+          "max": 8.284672333546704
+        },
+        "perFrameMean": {
+          "mean": 2.3247539592959057,
+          "p95": 2.6515939846241983,
+          "p99": 2.6845665035543775,
+          "max": 2.6924411870712603
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.858123934727216,
+          "p95": 3.997064934768568,
+          "p99": 3.998393038904556,
+          "max": 3.998455969687391
+        },
+        "perFrameMax": {
+          "mean": 4.03390048202889,
+          "p95": 5.698264429097737,
+          "p99": 6.093474184856049,
+          "max": 6.212108904070227
+        },
+        "perFrameMean": {
+          "mean": 0.49093446277580255,
+          "p95": 1.002935704367402,
+          "p99": 1.0460815127000318,
+          "max": 1.049522695218807
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 36719,
+        "changedPercent": 7.083140432098765,
+        "maeRgbCode": 0.31003729423868315,
+        "rmseRgbCode": 4.645275460609228,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 8,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.657523248898411,
+          "p95": 5.097885865732439,
+          "p99": 5.1801027446036025,
+          "max": 5.204789695864868
+        },
+        "perFrameMax": {
+          "mean": 8.510260372146723,
+          "p95": 10.06185165733579,
+          "p99": 10.96663613430513,
+          "max": 11.348085403895665
+        },
+        "perFrameMean": {
+          "mean": 2.3260877530272612,
+          "p95": 2.4030353264665854,
+          "p99": 2.4376918694632326,
+          "max": 2.4522667565774903
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.7491487409174404,
+          "p95": 3.966576907938016,
+          "p99": 3.996547775544912,
+          "max": 4.005046521962142
+        },
+        "perFrameMax": {
+          "mean": 3.410155048931291,
+          "p95": 4.645438142389342,
+          "p99": 5.3788827539573685,
+          "max": 5.581298944870487
+        },
+        "perFrameMean": {
+          "mean": 0.42000696117153635,
+          "p95": 0.936289478498281,
+          "p99": 0.9943587634591027,
+          "max": 0.9945715811202999
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 74206,
+        "changedPercent": 14.314429012345679,
+        "maeRgbCode": 0.5119264403292181,
+        "rmseRgbCode": 5.6127526705843955,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "thin_waves",
+      "factor": 8,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 7.722089494814305,
+          "p95": 7.93467999671293,
+          "p99": 7.935600823590475,
+          "max": 7.935741199634559
+        },
+        "perFrameMax": {
+          "mean": 10.074887344599606,
+          "p95": 10.614619309590399,
+          "p99": 10.799505330042733,
+          "max": 10.833353490766084
+        },
+        "perFrameMean": {
+          "mean": 3.2346490567696966,
+          "p95": 3.3871104244650385,
+          "p99": 3.393005752360265,
+          "max": 3.394244266385107
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 1.7760178115338188,
+          "p95": 3.9973914964015953,
+          "p99": 3.9993332883231654,
+          "max": 3.9995185183030997
+        },
+        "perFrameMax": {
+          "mean": 4.0089797074743,
+          "p95": 5.66452667297275,
+          "p99": 5.769063583655757,
+          "max": 5.8074601504502965
+        },
+        "perFrameMean": {
+          "mean": 0.43623417011048826,
+          "p95": 0.9661680531530284,
+          "p99": 1.0247453542909006,
+          "max": 1.0266659664348914
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 48894,
+        "changedPercent": 9.431712962962962,
+        "maeRgbCode": 0.41539930555555554,
+        "rmseRgbCode": 5.338249867815722,
+        "maxRgbDifference": 179
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 2,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.049187821171801,
+          "p95": 4.11300187626955,
+          "p99": 4.132559707516964,
+          "max": 4.13469905963645
+        },
+        "perFrameMax": {
+          "mean": 4.743487693663401,
+          "p95": 5.0295894367881155,
+          "p99": 5.175606866311228,
+          "max": 5.22752650065958
+        },
+        "perFrameMean": {
+          "mean": 1.762772080223503,
+          "p95": 2.089880384072325,
+          "p99": 2.245858595106865,
+          "max": 2.291952476309286
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.6371355911145544,
+          "p95": 4.067649104242107,
+          "p99": 4.0779674978241065,
+          "max": 4.081996122365588
+        },
+        "perFrameMax": {
+          "mean": 3.5863622560321717,
+          "p95": 4.775033741903807,
+          "p99": 5.34201743666064,
+          "max": 5.569351417753946
+        },
+        "perFrameMean": {
+          "mean": 0.7544985173702158,
+          "p95": 1.3307352904130594,
+          "p99": 1.4414294359507418,
+          "max": 1.4680828596508937
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 50029,
+        "changedPercent": 9.650655864197532,
+        "maeRgbCode": 0.3842920524691358,
+        "rmseRgbCode": 5.3475783310954546,
+        "maxRgbDifference": 183
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 2,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.045985111938768,
+          "p95": 4.111100996926279,
+          "p99": 4.131990925472491,
+          "max": 4.133445703795557
+        },
+        "perFrameMax": {
+          "mean": 4.736282882418931,
+          "p95": 5.023924500202961,
+          "p99": 5.1756472858361615,
+          "max": 5.228077565450841
+        },
+        "perFrameMean": {
+          "mean": 1.604742701012271,
+          "p95": 1.9187258382753782,
+          "p99": 1.9878144118418943,
+          "max": 2.014897469178605
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.6680297996063387,
+          "p95": 4.070621028713508,
+          "p99": 4.076103622932899,
+          "max": 4.078091301935174
+        },
+        "perFrameMax": {
+          "mean": 3.6294124103896235,
+          "p95": 4.784128606112548,
+          "p99": 5.329768764059892,
+          "max": 5.5506654053791005
+        },
+        "perFrameMean": {
+          "mean": 0.7568987326129307,
+          "p95": 1.38214165404844,
+          "p99": 1.455439733008033,
+          "max": 1.4604101752013101
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 42460,
+        "changedPercent": 8.190586419753085,
+        "maeRgbCode": 0.32004243827160495,
+        "rmseRgbCode": 4.867459214807961,
+        "maxRgbDifference": 184
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 4,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.331345456655551,
+          "p95": 4.498268722517391,
+          "p99": 4.548206075346916,
+          "max": 4.558672521772231
+        },
+        "perFrameMax": {
+          "mean": 6.084754353760519,
+          "p95": 6.369610672116597,
+          "p99": 6.404521570540413,
+          "max": 6.4110425377369165
+        },
+        "perFrameMean": {
+          "mean": 1.9620171977815848,
+          "p95": 2.2303505140544937,
+          "p99": 2.4998864428070124,
+          "max": 2.613395201794808
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.6347781435871243,
+          "p95": 4.051403453995017,
+          "p99": 4.058134053056401,
+          "max": 4.05888708856732
+        },
+        "perFrameMax": {
+          "mean": 3.5725917250207333,
+          "p95": 4.652697262198228,
+          "p99": 5.355786300473575,
+          "max": 5.57623341478906
+        },
+        "perFrameMean": {
+          "mean": 0.7625889263393604,
+          "p95": 1.2955318552669877,
+          "p99": 1.447768776966448,
+          "max": 1.5045955102770654
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 87886,
+        "changedPercent": 16.95331790123457,
+        "maeRgbCode": 0.6692560442386831,
+        "rmseRgbCode": 6.925290297506128,
+        "maxRgbDifference": 183
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 4,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.364400120593223,
+          "p95": 4.517314808979363,
+          "p99": 4.5816397791803345,
+          "max": 4.601322440120451
+        },
+        "perFrameMax": {
+          "mean": 6.651927776251064,
+          "p95": 7.327453827947312,
+          "p99": 7.659642829221338,
+          "max": 7.762099930644025
+        },
+        "perFrameMean": {
+          "mean": 2.1972970238030367,
+          "p95": 2.4154321969365027,
+          "p99": 2.5838072687119435,
+          "max": 2.654226067675818
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.694721049285789,
+          "p95": 4.046558955978339,
+          "p99": 4.052829225487935,
+          "max": 4.053322227430737
+        },
+        "perFrameMax": {
+          "mean": 4.32313018683668,
+          "p95": 5.610710532085227,
+          "p99": 6.034278916670701,
+          "max": 6.162102703011339
+        },
+        "perFrameMean": {
+          "mean": 0.769152424834417,
+          "p95": 1.3081956608229428,
+          "p99": 1.4589933964161965,
+          "max": 1.504783156425089
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 65801,
+        "changedPercent": 12.693094135802468,
+        "maeRgbCode": 0.4865715020576132,
+        "rmseRgbCode": 5.959297923302973,
+        "maxRgbDifference": 183
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 8,
+      "method": "derive_after_motion",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 4.05905427013317,
+          "p95": 4.277469740926036,
+          "p99": 4.310576471935596,
+          "max": 4.3198758288088825
+        },
+        "perFrameMax": {
+          "mean": 8.622691510162511,
+          "p95": 10.394484899388086,
+          "p99": 10.425619603744183,
+          "max": 10.434965260043487
+        },
+        "perFrameMean": {
+          "mean": 2.2280830433679,
+          "p95": 2.3324738523081514,
+          "p99": 2.3356212221732533,
+          "max": 2.335760353156453
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.6113892889250034,
+          "p95": 4.065337636187093,
+          "p99": 4.099667083956874,
+          "max": 4.112923198900661
+        },
+        "perFrameMax": {
+          "mean": 3.6728325587872157,
+          "p95": 5.016200380844175,
+          "p99": 5.508432544791941,
+          "max": 5.704896902140526
+        },
+        "perFrameMean": {
+          "mean": 0.6881662866876271,
+          "p95": 1.2577172351316976,
+          "p99": 1.3952493420111294,
+          "max": 1.435372954087026
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 141484,
+        "changedPercent": 27.29243827160494,
+        "maeRgbCode": 0.8603819444444445,
+        "rmseRgbCode": 7.356782095342631,
+        "maxRgbDifference": 184
+      }
+    },
+    {
+      "maskName": "dispersed_dots",
+      "factor": 8,
+      "method": "derive_before_reduce",
+      "frames": 31,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "translationVelocityPixelsPerSecond": [
+        18.0,
+        5.0
+      ],
+      "perFrameTranslationPixels": [
+        0.3,
+        0.08333333333333333
+      ],
+      "strengthPixels": 8.0,
+      "noiseScalePixels": 28.0,
+      "framewiseDisplacementErrorPx": {
+        "perFrameP95": {
+          "mean": 6.597230820669921,
+          "p95": 6.895895467667959,
+          "p99": 6.917724087424707,
+          "max": 6.921973922620793
+        },
+        "perFrameMax": {
+          "mean": 11.115060963977287,
+          "p95": 11.521474887566859,
+          "p99": 11.589540820858879,
+          "max": 11.609760317984062
+        },
+        "perFrameMean": {
+          "mean": 3.590830190641234,
+          "p95": 3.7246658127925256,
+          "p99": 3.7326049105995938,
+          "max": 3.7340777119413917
+        }
+      },
+      "temporalIncrementErrorPx": {
+        "perFrameP95": {
+          "mean": 2.633649021583992,
+          "p95": 4.034000332464844,
+          "p99": 4.039868132235079,
+          "max": 4.041440570073991
+        },
+        "perFrameMax": {
+          "mean": 3.974250411969829,
+          "p95": 5.478235634616646,
+          "p99": 5.876456052047098,
+          "max": 5.945562186382925
+        },
+        "perFrameMean": {
+          "mean": 0.6900502731411408,
+          "p95": 1.2494931954715591,
+          "p99": 1.3963558687623958,
+          "max": 1.4452895004144455
+        }
+      },
+      "midpointImageDifferenceVsFullResolution": {
+        "changedPixels": 108096,
+        "changedPercent": 20.85185185185185,
+        "maeRgbCode": 0.8432934670781893,
+        "rmseRgbCode": 7.8783764562516145,
+        "maxRgbDifference": 184
+      }
+    }
+  ],
+  "limits": [
+    "CPU float32 model with one road background/depth map and three diagnostic heat masks.",
+    "All 31 frame displacements are compared; final RGB comparison is a representative midpoint frame, not a perceptual temporal score.",
+    "Reduced mask is not quantized to R8 after resizing. Actual texture format/filter/mipmap behavior may change the result.",
+    "No GPU timestamp, temporal perception test, or shader execution measured."
+  ]
+}

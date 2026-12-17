@@ -318,6 +318,14 @@ Bはこの固定画像条件の多くで最終RGB MAEが小さかったが、変
 
 名目ではR8 heat+RG32F gradientのfield storageは縮小率rで画面当たり9/(r²) bytes/pixel相当になり、1/4幅・高さなら全画面field容量が1/16となる。ただしreconstruction filter・追加pass・境界品質・GPU時間を含まない。低解像度maskはこの試験ではfloat32で補間しており、実際のR8への量子化差も未評価。全条件JSON/図/render sheetと再現scriptは [`assets/gradient-resampling-order-study.json`](../assets/gradient-resampling-order-study.json)、[`assets/gradient-resampling-order-study.png`](../assets/gradient-resampling-order-study.png)、[`assets/gradient-resampling-render-comparison.png`](../assets/gradient-resampling-render-comparison.png)、[`experiments/gradient_resampling_order_study.py`](../experiments/gradient_resampling_order_study.py)。GPUのformat/filter精度とtimestampは未計測。
 
+### 動くmaskの低解像度fieldで時間誤差を測る
+
+前節の固定mask比較を時間方向へ広げた。road、thin waves、dispersed dotsを960×540で、x=18px/s・y=5px/s（60fpsで0.30/0.083px per frame）の一定速度でサブピクセル移動し、0.5秒・31 frameを追った。各frameで動くfull-resolution heat/gradientを参照とし、1/2・1/4・1/8 texture pathを二方式で評価した。Aは縮小heatを縮小座標で移動してから勾配を再計算、Bは元解像度の勾配をheatとは別に縮小して同じ移動を与える。両方とも出力寸法へ再構成し、noise time・strength 8px・scale 28pxは参照と同じにした。
+
+roadのB/1⁄8は、frame-wise displacement errorの各frame内のpixel誤差p95をframe間でもp95集計した値が0.269px、frame-increment residualのframe別p95が0.091px、中央frameのRGB MAE=0.0054/255。thin wavesではB/1⁄2でも同じ指標が4.03px/3.99px、1⁄8では7.93px/4.00pxとなった。dispersed dotsのB/1⁄8は6.90px/4.03px。従って前節のroad固定画面精度だけから、動く細線/点群の低解像度化を決められない。derive-before-reduceは中央画像MAEを下げるケースが多い一方、変位誤差を一律に改善しなかった。
+
+Temporal increment residualは、隣り合うframe間のcandidate変位増分からreference変位増分を引いた誤差であり、知覚ちらつき評価ではない。条件は単一背景/深度と診断用合成mask、CPU float32、mask縮小後にR8へ量子化なし。Mid-frame render sheet、全frame指標JSON、再生成scriptは [`assets/moving-mask-temporal-render-comparison.png`](../assets/moving-mask-temporal-render-comparison.png)、[`assets/moving-mask-temporal-resolution-study.png`](../assets/moving-mask-temporal-resolution-study.png)、[`assets/moving-mask-temporal-resolution-study.json`](../assets/moving-mask-temporal-resolution-study.json)、[`experiments/moving_mask_temporal_resolution_study.py`](../experiments/moving_mask_temporal_resolution_study.py)。GPU timestamp、実機filtering、主観的ちらつき判定は未検証。
+
 ### Gradient storageの再利用損益モデル
 
 gradient fieldを毎mask更新時に作る費用、cull full-screen scan、composite active-tile coverage上のmask/gradient判定を足し、6 mask×8/16/32px tile×1/2/4/8/16/60 frame reuseを比較した。中央差分buildはR8 maskを5 logical byte load/pixel、field writeを形式サイズ（RG32F=8、RG16F=4、RG8_SNORM=2 B/pixel）と仮定。cullはstored形式でheat 1B+gradient形式、directはcenter heat 1B+4隣接R8 load。compositeにも同じpixel当たり読込みをactive tile coverage分だけ計上する。全variant JSONは [`assets/gradient-storage-amortization-study.json`](../assets/gradient-storage-amortization-study.json)、図は [`assets/gradient-storage-amortization-study.png`](../assets/gradient-storage-amortization-study.png)、再生成は [`experiments/gradient_storage_amortization_study.py`](../experiments/gradient_storage_amortization_study.py)。

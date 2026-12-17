@@ -50,6 +50,8 @@ gradient fieldの生成、cull、compositeを通した再利用回数別payload�
 
 8bit勾配のゼロ中心RG8_UNORM符号化を追加比較し、SNORMおよびRG16Fと画質差を確認しました。HLSL decode variantもDXIL/SPIR-V検証済みです。結果は[gradient比較JSON](assets/gradient-storage-quality-study.json)と[compile記録](assets/gradient-storage-shader-validation.json)。
 
+動くroad/thin-waves/dispersed-dots maskを60fps・31 frame追跡し、縮小率と勾配計算順による変位誤差・時間増分残差を比較しました。[誤差図](assets/moving-mask-temporal-resolution-study.png)、[中間フレームrender sheet](assets/moving-mask-temporal-render-comparison.png)、[JSON](assets/moving-mask-temporal-resolution-study.json)、[再生成コード](experiments/moving_mask_temporal_resolution_study.py)。細波や点群では1/2でもp95誤差が約4px。CPU計算でGPU時間や主観ちらつきの評価ではありません。
+
 熱源maskを低解像度化した際の「先に縮小して勾配算出」と「先に勾配算出して縮小」を6形状・3縮尺で比較し、境界距離とレンダー差を保存しました。[比較図](assets/gradient-resampling-order-study.png)、[render sheet](assets/gradient-resampling-render-comparison.png)、[JSON](assets/gradient-resampling-order-study.json)、[再生成コード](experiments/gradient_resampling_order_study.py)。細波・点群は縮小率が上がるとsupportを大きく失います。CPU画像モデルでGPU時間は未計測。
 
 熱源gradientのRG32F/RG16F/RG8_SNORM/隣接maskからの直接計算を6 mask・2強度で比較しました。[誤差図](assets/gradient-storage-quality-study.png)、[レンダー比較](assets/gradient-storage-render-comparison.png)、[JSON](assets/gradient-storage-quality-study.json)、[HLSL compile validation](assets/gradient-storage-shader-validation.json)、[再生成コード](experiments/gradient_storage_quality_study.py)。
