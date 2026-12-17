@@ -480,6 +480,12 @@ Coverage/threshold sheetは [`assets/tile-cull-threshold-coverage.png`](../asset
 
 この条件でもdelta-temperature normalized FP16はabsolute FP16より隣接frame誤差が小さかった。R8は1-byte/pixelの利点があるが、quantization threshold crossingでFP16よりtemporal residualが大きい。R16 UNORMはほとんどの画素でreferenceと一致しつつ、上位誤差tailがある。これは合成Gaussianのrigid translationだけで、変化する乱流、知覚flicker、人間の動画評価は含まない。temporal residualはcandidate incrementとFP32 incrementの差である。画像・JSON・再現コードは [`assets/thermal-temperature-storage-temporal-study.png`](../assets/thermal-temperature-storage-temporal-study.png)、[`assets/thermal-temperature-storage-temporal-render.png`](../assets/thermal-temperature-storage-temporal-render.png)、[`assets/thermal-temperature-storage-temporal-study.json`](../assets/thermal-temperature-storage-temporal-study.json)、[`experiments/thermal_temperature_storage_temporal_study.py`](../experiments/thermal_temperature_storage_temporal_study.py)。
 
+### FP16温度fieldとpairwise勾配の誤差相互作用
+
+先行実験の31 frame/60fps/0.3px per frame条件で、温度上昇分を80Kで正規化してbinary16へ丸めた後にKelvinへ戻し、four-index式とpairwise reciprocal式を比較した。誤差の基準はFP32温度field＋pairwise式。delta FP16＋pairwiseの変位誤差p95/p99/maxは0.00491/0.00819/0.01459px、隣接frame増分残差は0.00696/0.01175/0.02232pxだった。対してdelta FP16＋four-indexの変位p95は0.04621px、時間増分残差p99は0.07106px。FP16の入力量子化を保ったままでもpairwiseはfloat32 index減算の相殺誤差を抑える。
+
+Kelvin絶対値をFP16保存してpairwise計算した場合は、変位p95=0.09442px、時間残差p99=0.13958px、画像MAE p95=0.00481/255。delta FP16＋pairwiseは画像MAE p95=0.000218/255。よって本条件の16-bit温度field候補は正規化delta-temperature＋pairwise勾配。ただし温度fieldの丸めがpairwise算術より大きな残差源として残る。計測はCPU float32演算と理想化したbinary16 round-tripで、実GPUのR16F filtering/出力parity/timing、乱流の知覚flickerは未測定。5 variantのJSON・図・画像・再現コードは [`assets/thermal-fp16-pairwise-interaction-study.json`](../assets/thermal-fp16-pairwise-interaction-study.json)、[`assets/thermal-fp16-pairwise-interaction-study.png`](../assets/thermal-fp16-pairwise-interaction-study.png)、[`assets/thermal-fp16-pairwise-interaction-render.png`](../assets/thermal-fp16-pairwise-interaction-render.png)、[`experiments/thermal_fp16_pairwise_interaction_study.py`](../experiments/thermal_fp16_pairwise_interaction_study.py)。
+
 ### 動く低解像度温度fieldの再構成sampler
 
 18px/s・60fpsで動くplumeを0.5/0.25 sample per output pixel per axisでfield化し、nearest/bilinear/bicubicで温度を出力解像度へ再構成してから屈折勾配を計算する方法と、低解像度で勾配を作ってbilinear再構成する方法を31 frame比較した。0.5×/axisではdisplacement error p99がnearest/bilinear/bicubic温度再構成で0.0492/0.0193/0.00966px、bilinear gradient reconstructionで0.0342px。時間増分残差p99は0.0273/0.0137/0.00966/0.0173px。0.25×/axisではbicubicがdisplacement p99=0.0290px・temporal p99=0.0137pxで最良、bilinear温度再構成は0.0869/0.0216px。

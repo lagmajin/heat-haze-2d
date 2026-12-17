@@ -1,0 +1,85 @@
+{
+  "study": "thermal-fp16-pairwise-interaction",
+  "resolution": [
+    960,
+    540
+  ],
+  "motion": {
+    "fps": 60,
+    "frames": 31,
+    "pixelsPerFrame": 0.3
+  },
+  "temperatureEncoding": "delta16: round(deltaT/80K) to IEEE binary16 then decode and restore Kelvin; absolute16: round Kelvin directly to binary16",
+  "reference": "FP32 sampled temperature with pairwise reciprocal difference",
+  "results": {
+    "fp32_four_index": {
+      "displacementErrorPx": {
+        "p95": 0.046021901071071625,
+        "p99": 0.053617510944604874,
+        "max": 0.06616203486919403
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.06903023272752762,
+        "p99": 0.07102343440055847,
+        "max": 0.10359903424978256
+      },
+      "frameImageMaeVsFp32PairwiseP95": 0.002829861111111111
+    },
+    "fp32_pairwise": {
+      "displacementErrorPx": {
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "frameImageMaeVsFp32PairwiseP95": 0.0
+    },
+    "fp16_delta_four_index": {
+      "displacementErrorPx": {
+        "p95": 0.04621288180351257,
+        "p99": 0.0538393035531044,
+        "max": 0.069220170378685
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.06903517246246338,
+        "p99": 0.07106281071901321,
+        "max": 0.10469237715005875
+      },
+      "frameImageMaeVsFp32PairwiseP95": 0.002813143004115226
+    },
+    "fp16_delta_pairwise": {
+      "displacementErrorPx": {
+        "p95": 0.004906720947474241,
+        "p99": 0.008187088184058666,
+        "max": 0.014591069892048836
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.006963197607547045,
+        "p99": 0.011746480129659176,
+        "max": 0.02232409082353115
+      },
+      "frameImageMaeVsFp32PairwiseP95": 0.00021829989711934157
+    },
+    "fp16_absolute_pairwise": {
+      "displacementErrorPx": {
+        "p95": 0.09442339092493057,
+        "p99": 0.11001961678266525,
+        "max": 0.15887859463691711
+      },
+      "temporalIncrementResidualPx": {
+        "p95": 0.13559353351593018,
+        "p99": 0.13958433270454407,
+        "max": 0.20779582858085632
+      },
+      "frameImageMaeVsFp32PairwiseP95": 0.0048106352880658435
+    }
+  },
+  "limitations": [
+    "CPU NumPy float32 arithmetic and idealized binary16 round-trip; hardware texture filtering, GPU time and HLSL image parity are not measured.",
+    "Single smooth translating plume and one background; no evolving turbulence or perceptual flicker test."
+  ]
+}
