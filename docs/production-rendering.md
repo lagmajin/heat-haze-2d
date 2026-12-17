@@ -87,6 +87,18 @@ sample-road-heat-mask.png（960×540、8-bit grayscale）で非ゼロの熱源�
 
 CPU画像試験1フレームの結果でGPU時間や別maskでの支持域サイズは測っていない。tile support判定に勾配textureを含める。全結果JSONは [`assets/output-roi-safety-study.json`](../assets/output-roi-safety-study.json)、可視化は [`assets/output-roi-safety-study.png`](../assets/output-roi-safety-study.png)、再生成コードは [`experiments/output_roi_safety_study.py`](../experiments/output_roi_safety_study.py)。
 
+### noise scaleとsource crop余白
+
+16px tile、同じsupport・時刻1.2秒・depth 65%・lens mix 50%でnoise scale 12/28/50px、strength 8/18/32pxを比較した。観測した最大変位成分は、強度8pxで5.12/6.70/5.27px、18pxで11.51/15.08/11.85px、32pxで20.46/26.82/21.06px（scale順）。source cropの固定フレーム用余白を`ceil(max(|dx|,|dy|))+1`、全フレーム向け保守余白を`ceil(strength)+1`（1pxはbilinear footprint）とした。各noise scaleで画像cropを変えても、両余白とも全画面参照との差分画素0・最大RGB差0だった。
+
+| strength | scale 12/28/50pxの観測余白 | 保守余白 | 保守crop面積 | 観測crop面積 (scale 12/28/50px) |
+| ---: | ---: | ---: | ---: | ---: |
+| 8px | 7 / 8 / 7px | 9px | 8.41% | 8.16 / 8.28 / 8.16% |
+| 18px | 13 / 17 / 13px | 19px | 9.74% | 8.93 / 9.47 / 8.93% |
+| 32px | 22 / 28 / 23px | 33px | 11.73% | 10.15 / 11.00 / 10.29% |
+
+観測余白による節約量は固定時刻・このnoise実現に限る。アニメーション全体の変位範囲が別時刻で広がる可能性があるため、production cropはshaderが保証するstrength boundを使うか、時間domain全体を解析する。noise scale変更で出力support bboxは変わらず、必要な安全余白を直接変えるのは最大変位成分である。9条件のJSONとグラフは [`assets/source-crop-scale-sweep.json`](../assets/source-crop-scale-sweep.json) / [`assets/source-crop-scale-sweep.png`](../assets/source-crop-scale-sweep.png)、再生成コードは [`experiments/source_crop_scale_sweep.py`](../experiments/source_crop_scale_sweep.py)。GPU runtime未計測。
+
 ### 熱源マスクのタイル活性率
 
 8-bitマスクで1画素でも非ゼロならタイルを処理対象にし、4/8/16/32/64pxタイルを集計した。各タイルを個別にdispatch/scissorできた場合のカバー面積はそれぞれ画面の6.35/6.64/7.04/8.94/10.52%。非ゼロ熱源は6.20%なので、処理対象画素の上乗せは約2.4/7.2/13.5/44.2/69.7%。タイルをひとつの外接矩形へまとめる場合の面積は6.74/7.16/7.41/9.48/11.85%で、空洞を跨ぐ余分処理が増える。タイル判定数を減らす粗い粒度は対象面積を増やすため、粒度の選定はGPU上で判断する。

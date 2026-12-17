@@ -30,6 +30,8 @@ HLSLのactive tile compaction prepassを追加し、DXIL/SPIR-Vへコンパイ�
 
 出力処理ROIと背景texture cropのsample範囲を分け、タイル限定レンダーの全画面出力との差が0になる条件を確認しました。[比較画像](assets/output-roi-safety-study.png)、[条件・誤差JSON](assets/output-roi-safety-study.json)、[再生成スクリプト](experiments/output_roi_safety_study.py)。
 
+ノイズ尺度12/28/50pxと強度8/18/32pxで、固定フレームの最大変位成分とsource crop余白を比較しました。[余白グラフ](assets/source-crop-scale-sweep.png)、[全条件JSON](assets/source-crop-scale-sweep.json)、[再生成スクリプト](experiments/source_crop_scale_sweep.py)。
+
 深度画像を読み込んだデモ画面:
 
 ![深度マップを使った熱揺らぎデモ](assets/heat-haze-study.png)
