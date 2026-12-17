@@ -52,8 +52,8 @@
     <div class="canvas-wrap"><canvas id="view" width="960" height="540" aria-label="熱源の上の道路が揺らいで見えるシミュレーション"></canvas><div class="legend"><i></i>熱源マスクに沿う上昇流</div></div>
     <div class="sources">
       <label>背景画像を読み込む<input id="backgroundFile" type="file" accept="image/*"><small>画像は中央を基準に16:9へ切り抜きます</small></label>
-      <label>深度マップを読み込む<input id="depthFile" type="file" accept="image/*"><small>白が手前、黒が奥。背景と同じ構図・比率に合わせてください</small></label>
-      <label>熱源マスクを読み込む<input id="heatFile" type="file" accept="image/*"><small>白が熱源、黒が影響なし。同じ構図・比率に合わせてください</small></label>
+      <label>深度マップを読み込む<input id="depthFile" type="file" accept="image/*"><small>白が手前、黒や透明が奥。背景と同じ構図・比率に合わせてください</small></label>
+      <label>熱源マスクを読み込む<input id="heatFile" type="file" accept="image/*"><small>白が熱源、黒や透明が影響なし。同じ構図・比率に合わせてください</small></label>
     </div>
     <div class="controls">
       <div><label for="strength">屈折強度 <span class="value" id="strengthOut"></span></label><input id="strength" type="range" min="0" max="18" value="8" step="1"></div>
@@ -94,11 +94,13 @@
   function readLayerPixels(image){
     const layer=document.createElement('canvas');layer.width=W;layer.height=H;
     const layerContext=layer.getContext('2d',{willReadFrequently:true});drawCover(layerContext,image);
-    return layerContext.getImageData(0,0,W,H).data;
+    const rgba=layerContext.getImageData(0,0,W,H).data,gray=new Uint8Array(W*H);
+    for(let i=0;i<gray.length;i++)gray[i]=Math.round((.2126*rgba[i*4]+.7152*rgba[i*4+1]+.0722*rgba[i*4+2])*rgba[i*4+3]/255);
+    return gray;
   }
   function buildHeatField(source=null){
     const count=W*H, values=new Float32Array(count);
-    if(source){for(let i=0;i<count;i++)values[i]=source[i*4]/255}
+    if(source){for(let i=0;i<count;i++)values[i]=source[i]/255}
     else{
       const sigma=Number(controls[1].value)*Number(controls[3].value)/100*2.2+12;
       for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -137,7 +139,7 @@
     const out=ctx.createImageData(W,H), dst=out.data; const src=pixels, depthWeight=Number(controls[4].value)/100, lensMix=Number(controls[5].value)/100;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const pixel=y*W+x,i=pixel*4;
-      const perspectiveDepth=depthPixels?depthPixels[i]/255:clamp((y-260)/280,0,1);
+      const perspectiveDepth=depthPixels?depthPixels[pixel]/255:clamp((y-260)/280,0,1);
       const depthScale=1-depthWeight*(1-(.34+.66*perspectiveDepth));
       const heatMask=heatValues[pixel], mask=heatMask*depthScale, flowY=t*34*heatMask;
       const n=smoothNoise(x/Math.max(.45,scale/28),y-flowY,t*1.25);
