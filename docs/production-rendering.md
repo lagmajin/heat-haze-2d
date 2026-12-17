@@ -343,3 +343,9 @@ HLSL macro `HEAT_HAZE_FAST_SIN_DEGREE=0/7/9` を追加し、各variantのDXIL/SP
 現在のnoise座標は`flowY=time*34*heat`で、熱マスク強度に応じて位相速度も変わる。これをマスク内一様な`flowY=time*34`と比較した。roadの2秒/60fps、3 noise scale×2強度では両者の変位差p95は0.385〜1.174px、フレーム間差分のp95は0.0082〜0.0260px。6形状×3 scale×2強度のt=1.2s最終画像では、最大7,567画素が変わり、最大RGB MAEは0.0124 code/255。差は小さいが、数値だけで自然さを決めずレンダーシートを確認する。図は [`assets/updraft-velocity-render-comparison.png`](../assets/updraft-velocity-render-comparison.png)、全条件とshader build情報は [`assets/updraft-velocity-study.json`](../assets/updraft-velocity-study.json)、再現scriptは [`experiments/updraft_velocity_study.py`](../experiments/updraft_velocity_study.py)。
 
 一様版はHLSLのflow座標式から熱mask乗算1つを外し、DXIL size 6,796→6,792B、SPIR-V 6,416→6,396Bとなった。ただしDXIL静的intrinsic callsite数は同じで、binary sizeもGPU速度の代理値ではない。uniform pathは熱量が弱い場所でもmask内の位相速度を保つため、熱勾配と流れの結び付きが弱くなる。性能採用はGPU timestamp/counter、見た目採用は連続動画と対象sceneで判断する。
+
+### 短い熱揺らぎループの時間位相
+
+ノイズ、上昇流、横揺れに同じ周期時間`τ = T/(2π) * sin(2πt/T)`を渡すloop variantを追加した。時間写像は周期端で0に戻り、端点速度も一致する。road、60fps、noise scale 12/28/50pxで2/4/8秒周期を評価。全9条件のperiodic displacement closureは0px（CPU式で端点を明示0化）、端部フレーム速度差p95は最大0.00136px。通常の線形時間をループカットしたときの端点変位差p95は3.89〜11.41px。周期映像1フレーム当たりの変位差p95はおよそ0.064〜0.100px。図は [`assets/periodic-time-loop-render-comparison.png`](../assets/periodic-time-loop-render-comparison.png)、period sweep図は [`assets/periodic-time-loop-seam-study.png`](../assets/periodic-time-loop-seam-study.png)、全条件JSONと再現scriptは [`assets/periodic-time-loop-study.json`](../assets/periodic-time-loop-study.json) と [`experiments/periodic_time_loop_study.py`](../experiments/periodic_time_loop_study.py)。
+
+HLSL `HEAT_HAZE_PERIODIC_TIME=1` variantは`frac(time/T)`で端点位相を揃え、noise用時間とflowに同じ写像を使う。DXIL validationは通過したが、DXIL sizeは6,796→6,832B、SPIR-Vは6,416→6,520B、静的Sin callsiteは4→5へ増えた。GPU速度は未測定。写像は周期半ばに時間方向が反転するため、連続的な一方向対流用ではなく、短尺loop向けの見た目選択肢。2秒周期のt=2s出力はt=0sと8-bitで完全一致し、同時刻のlinear時間画像とは最大184 code差があった。実機、実写背景、知覚品質評価は未実施。

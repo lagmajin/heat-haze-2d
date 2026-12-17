@@ -98,6 +98,8 @@ compute compositeのsRGB SRV＋analytic encodeと参照LUT encodeを比較しま
 
 熱マスク重み付き上昇流と一様上昇流のレンダー・時間比較は[画像](assets/updraft-velocity-render-comparison.png)、[JSON](assets/updraft-velocity-study.json)、[再現script](experiments/updraft_velocity_study.py)にあります。
 
+2/4/8秒の周期再生と継ぎ目誤差比較は[レンダー](assets/periodic-time-loop-render-comparison.png)、[継ぎ目plot](assets/periodic-time-loop-seam-study.png)、[数値](assets/periodic-time-loop-study.json)、[再現script](experiments/periodic_time_loop_study.py)を参照してください。
+
 周期sinの7次/9次最小最大誤差近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
 
 ## ライセンスと素材

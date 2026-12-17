@@ -12,6 +12,12 @@
 #ifndef HEAT_HAZE_UNIFORM_UPDRAFT
 #define HEAT_HAZE_UNIFORM_UPDRAFT 0
 #endif
+#ifndef HEAT_HAZE_PERIODIC_TIME
+#define HEAT_HAZE_PERIODIC_TIME 0
+#endif
+#ifndef HEAT_HAZE_LOOP_SECONDS
+#define HEAT_HAZE_LOOP_SECONDS 2.0
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -182,6 +188,11 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
     if (Effect.y < 1.0 && mask > 0.0)
     {
         float time = Motion.x;
+#if HEAT_HAZE_PERIODIC_TIME
+        const float TWO_PI = 6.283185307179586;
+        float loopPhase = frac(time / HEAT_HAZE_LOOP_SECONDS) * TWO_PI;
+        time = sin(loopPhase) * (HEAT_HAZE_LOOP_SECONDS / TWO_PI);
+#endif
         float noiseScale = max(0.45, Motion.z / 28.0);
 #if HEAT_HAZE_UNIFORM_UPDRAFT
         float flowY = time * 34.0;

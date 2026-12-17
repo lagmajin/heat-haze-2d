@@ -1,0 +1,340 @@
+{
+  "study": "heat-haze-periodic-time-loop",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "fps": 60,
+    "periodsSeconds": [
+      2.0,
+      4.0,
+      8.0
+    ],
+    "noiseScalesPixels": [
+      12.0,
+      28.0,
+      50.0
+    ],
+    "strengthPixels": 18.0,
+    "timeMap": "period/(2*pi) * sin(2*pi*time/period)",
+    "periodicShaderLoopSeconds": 2.0
+  },
+  "temporalResults": [
+    {
+      "periodSeconds": 2.0,
+      "noiseScalePixels": 12.0,
+      "frames": 121,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 6.429438591003418,
+        "max": 13.52474594116211
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.001288998988457024,
+        "max": 0.08109688013792038
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.06399759575724602,
+        "max": 0.09675920009613037
+      }
+    },
+    {
+      "periodSeconds": 2.0,
+      "noiseScalePixels": 28.0,
+      "frames": 121,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 6.430507659912109,
+        "max": 7.751916408538818
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0013567773858085275,
+        "max": 0.0018882842268794775
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.06846748366951942,
+        "max": 0.0862199142575264
+      }
+    },
+    {
+      "periodSeconds": 2.0,
+      "noiseScalePixels": 50.0,
+      "frames": 121,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 3.8857991695404053,
+        "max": 6.184971809387207
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0011033718474209309,
+        "max": 0.0017396671464666724
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.09497633762657642,
+        "max": 0.11061207950115204
+      }
+    },
+    {
+      "periodSeconds": 4.0,
+      "noiseScalePixels": 12.0,
+      "frames": 241,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 11.411463737487793,
+        "max": 18.022634506225586
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.00128997175488621,
+        "max": 0.08112549036741257
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.06586403548717498,
+        "max": 0.10390129685401917
+      }
+    },
+    {
+      "periodSeconds": 4.0,
+      "noiseScalePixels": 28.0,
+      "frames": 241,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 10.958860397338867,
+        "max": 14.132139205932617
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0013576386263594031,
+        "max": 0.0018897743429988623
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.07108836509287357,
+        "max": 0.09207949787378311
+      }
+    },
+    {
+      "periodSeconds": 4.0,
+      "noiseScalePixels": 50.0,
+      "frames": 241,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 8.58682918548584,
+        "max": 13.967100143432617
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0011044966522604227,
+        "max": 0.001741125830449164
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.0965896762907505,
+        "max": 0.1131792739033699
+      }
+    },
+    {
+      "periodSeconds": 8.0,
+      "noiseScalePixels": 12.0,
+      "frames": 481,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 7.061385631561279,
+        "max": 15.216886520385742
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0012901281006634235,
+        "max": 0.08113311976194382
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.07374486699700356,
+        "max": 0.11861132085323334
+      }
+    },
+    {
+      "periodSeconds": 8.0,
+      "noiseScalePixels": 28.0,
+      "frames": 481,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 7.454805850982666,
+        "max": 9.673975944519043
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0013578443322330713,
+        "max": 0.001889791339635849
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.07738065272569657,
+        "max": 0.10739395022392273
+      }
+    },
+    {
+      "periodSeconds": 8.0,
+      "noiseScalePixels": 50.0,
+      "frames": 481,
+      "fps": 60,
+      "periodicClosureDisplacementPx": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "linearCutDisplacementPx": {
+        "p95": 8.479676246643066,
+        "max": 12.292048454284668
+      },
+      "loopSeamFrameVelocityMismatchPx": {
+        "p95": 0.0011042340192943811,
+        "max": 0.001741609419696033
+      },
+      "loopFrameStepDisplacementPx": {
+        "p95": 0.09998257569968699,
+        "max": 0.12076319754123688
+      }
+    }
+  ],
+  "twoSecondImageComparison": [
+    {
+      "time": 0.0,
+      "changedPixels": 0,
+      "maeRgbCode": 0.0,
+      "maxRgbDifference": 0
+    },
+    {
+      "time": 0.5,
+      "changedPixels": 6864,
+      "maeRgbCode": 0.021147119341563787,
+      "maxRgbDifference": 86
+    },
+    {
+      "time": 1.0,
+      "changedPixels": 13038,
+      "maeRgbCode": 0.08323173868312757,
+      "maxRgbDifference": 183
+    },
+    {
+      "time": 1.5,
+      "changedPixels": 14010,
+      "maeRgbCode": 0.10394997427983539,
+      "maxRgbDifference": 183
+    },
+    {
+      "time": 2.0,
+      "changedPixels": 13521,
+      "maeRgbCode": 0.0654783950617284,
+      "maxRgbDifference": 184
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "periodicTime": false,
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/periodic-time-shader-variants/heat_haze_tile_composite-periodic0.dxil"
+      },
+      {
+        "periodicTime": false,
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/periodic-time-shader-variants/heat_haze_tile_composite-periodic0.spv"
+      },
+      {
+        "periodicTime": true,
+        "backend": "dxil",
+        "bytes": 6832,
+        "sha256": "1279743d58c8d4576e8d8945819bb8844a07cc32b09cc3ece4321a44fe806b13",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "Frc": 1,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 5,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/periodic-time-shader-variants/heat_haze_tile_composite-periodic1.dxil"
+      },
+      {
+        "periodicTime": true,
+        "backend": "spirv",
+        "bytes": 6520,
+        "sha256": "330b520e97091cc623a3a45aad7ace3fe2bb915f2bb50409ce59c482fba585e0",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/periodic-time-shader-variants/heat_haze_tile_composite-periodic1.spv"
+      }
+    ]
+  },
+  "limits": [
+    "The phase-time map reverses flow direction halfway through each loop; it is a loopable clip option, not a model of steady one-way convection.",
+    "CPU float32 image/field model and DXIL/SPIR-V compilation do not measure GPU runtime.",
+    "Synthetic road and masks only; perceptual quality and real footage remain untested."
+  ],
+  "twoSecondRenderedEndpointClosure": {
+    "changedPixels": 0,
+    "maxRgbDifference": 0
+  }
+}
