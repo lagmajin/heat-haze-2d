@@ -285,3 +285,11 @@ The required list upper bound is `ceil(width / edge) * ceil(height / edge)` `uin
 同じ道路scene・960×540・t=1.2s・strength 18px・scale 28px・depth 65%・lens gain 36で、元画像、noise-only、contour-lens-only、50:50合成を並べた。さらに同じ入力でdepth weight 0%と65%を横並びにした6枚シートを出力した。注釈付き [`assets/heat-haze-component-render-sheet.png`](../assets/heat-haze-component-render-sheet.png)、変位/画素変化JSON [`assets/heat-haze-component-render-sheet.json`](../assets/heat-haze-component-render-sheet.json)、再生成 [`experiments/heat_haze_component_render_sheet.py`](../experiments/heat_haze_component_render_sheet.py)。
 
 support上の平均変位はnoise-only 2.070px、lens-only 5.484px、50:50合成3.167px。これは同一フレームの見た目と値を整理するもので、知覚評価やGPU速度の根拠ではない。
+
+### 熱源gradientの格納精度と読み出し案
+
+R8 heat maskから中央差分したRG32Fを参照とし、RG16F、RG8_SNORM、composite内で隣接R8 maskから直接再計算する4案を、roadなど6 mask×強度8/18pxで比較した。全36条件の差分JSONは [`assets/gradient-storage-quality-study.json`](../assets/gradient-storage-quality-study.json)、誤差グラフは [`assets/gradient-storage-quality-study.png`](../assets/gradient-storage-quality-study.png)、road/thin-wavesの画像は [`assets/gradient-storage-render-comparison.png`](../assets/gradient-storage-render-comparison.png)、再生成scriptは [`experiments/gradient_storage_quality_study.py`](../experiments/gradient_storage_quality_study.py)。
+
+RG16Fは2 channelで8→4 B/pixelとなり、全条件で変位誤差最大0.0024px、最終画像最大差1/255、最大RGB MAE 0.0000135 code。RG8_SNORMは2 B/pixelだが、road/18pxで変位誤差平均0.643px・p95=1.232px・最大1.591px、画像MAE 0.0405 code、最大差158/255となり、8-bit mask由来の小さなgradientが量子化でゼロ化され得る。直接計算はCPUでRG32Fと36条件すべて画素一致し、gradient textureをなくせる一方、各pixelで隣接R8を最大4回loadする。HLSL cull/compositeに`HEAT_HAZE_DERIVE_GRADIENT=1` variantを実装し、DXIL/SPIR-Vを生成、DXIL validatorも通した。byte/hashは [`assets/gradient-storage-shader-validation.json`](../assets/gradient-storage-shader-validation.json)。
+
+名目loadだけなら直接計算は4 B/pixelのneighbor R8 load（cacheなし仮定）対RG32F gradient 8 B/pixelを置換し得るが、load instruction数、cache reuse、cull+composite両段での再参照、gradient precompute costは除外している。RG16Fが安全な圧縮候補、直接計算はGPU A/B候補、RG8_SNORMは現mask/gradient scaleでは画質リスクが高い。実GPUではimage parityとcull/composite全体 timestampを比較するまで速度を選べない。

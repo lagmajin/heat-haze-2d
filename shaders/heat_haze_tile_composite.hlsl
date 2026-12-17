@@ -6,6 +6,9 @@
 #ifndef HEAT_TILE_EDGE
 #define HEAT_TILE_EDGE 16
 #endif
+#ifndef HEAT_HAZE_DERIVE_GRADIENT
+#define HEAT_HAZE_DERIVE_GRADIENT 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -60,6 +63,23 @@ float3 LinearToSRGB(float3 value)
     return lerp(hi, lo, value <= 0.0031308);
 }
 
+float2 LoadHeatGradient(uint2 pixelIndex, float heat)
+{
+#if HEAT_HAZE_DERIVE_GRADIENT
+    uint2 leftCoord = uint2(pixelIndex.x > 0 ? pixelIndex.x - 1 : pixelIndex.x, pixelIndex.y);
+    uint2 rightCoord = uint2(min(pixelIndex.x + 1, (uint)OutputSize.x - 1), pixelIndex.y);
+    uint2 upCoord = uint2(pixelIndex.x, pixelIndex.y > 0 ? pixelIndex.y - 1 : pixelIndex.y);
+    uint2 downCoord = uint2(pixelIndex.x, min(pixelIndex.y + 1, (uint)OutputSize.y - 1));
+    float left = pixelIndex.x > 0 ? HeatMask.Load(int3(leftCoord, 0)) : heat;
+    float right = pixelIndex.x + 1 < (uint)OutputSize.x ? HeatMask.Load(int3(rightCoord, 0)) : heat;
+    float up = pixelIndex.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
+    float down = pixelIndex.y + 1 < (uint)OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
+    return float2((right - left) * 0.5, (down - up) * 0.5);
+#else
+    return HeatGradient.Load(int3(pixelIndex, 0));
+#endif
+}
+
 [numthreads(HEAT_TILE_EDGE, HEAT_TILE_EDGE, 1)]
 void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID)
 {
@@ -70,7 +90,7 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID)
 
     int3 pixelCoord = int3(pixelIndex, 0);
     float heat = HeatMask.Load(pixelCoord);
-    float2 gradient = HeatGradient.Load(pixelCoord);
+    float2 gradient = LoadHeatGradient(pixelIndex, heat);
     if (Motion.y == 0.0 || (heat <= 0.0 && all(gradient == 0.0)))
         return; // Keep the background copied into the output UAV.
 

@@ -1,0 +1,75 @@
+{
+  "study": "gradient-storage-shader-compile-validation",
+  "compiler": "DXC 1.10.2611 Linux x86_64",
+  "variants": [
+    {
+      "gradientMode": "precomputed-texture",
+      "shader": "heat_haze_tile_cull",
+      "backend": "dxil",
+      "bytes": 5088,
+      "sha256": "d6459366645006e1cd818e57022ff1184ad542accd1ce2ed06a51988be335123",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive0.dxil"
+    },
+    {
+      "gradientMode": "precomputed-texture",
+      "shader": "heat_haze_tile_cull",
+      "backend": "spirv",
+      "bytes": 2796,
+      "sha256": "a223677f59ef0bb0ef03ea481ca67cf332819b46f446bf39794e14bd17f4e611",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive0.spv"
+    },
+    {
+      "gradientMode": "precomputed-texture",
+      "shader": "heat_haze_tile_composite",
+      "backend": "dxil",
+      "bytes": 6796,
+      "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_composite-derive0.dxil"
+    },
+    {
+      "gradientMode": "precomputed-texture",
+      "shader": "heat_haze_tile_composite",
+      "backend": "spirv",
+      "bytes": 6416,
+      "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_composite-derive0.spv"
+    },
+    {
+      "gradientMode": "derived-from-R8-mask",
+      "shader": "heat_haze_tile_cull",
+      "backend": "dxil",
+      "bytes": 5040,
+      "sha256": "d6f143a6972a690ad2eff1f8671ac254c82d426865c62435d97bcc791015ed13",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive1.dxil"
+    },
+    {
+      "gradientMode": "derived-from-R8-mask",
+      "shader": "heat_haze_tile_cull",
+      "backend": "spirv",
+      "bytes": 4188,
+      "sha256": "7db175f235f83a889dfb61e2a06f2c6188ff818be37ba5dc8d0b2b911bd9e457",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_cull-derive1.spv"
+    },
+    {
+      "gradientMode": "derived-from-R8-mask",
+      "shader": "heat_haze_tile_composite",
+      "backend": "dxil",
+      "bytes": 6736,
+      "sha256": "3adfb4611996679fecdc418262d95ad623f22ff7abcb529f2543d0dd2b8ce7a0",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_composite-derive1.dxil"
+    },
+    {
+      "gradientMode": "derived-from-R8-mask",
+      "shader": "heat_haze_tile_composite",
+      "backend": "spirv",
+      "bytes": 7800,
+      "sha256": "57f2ee3bd23bd71635d16e451c4d4589d70577c8ac7b51ff438db99cf96546b3",
+      "path": "assets/gradient-storage-shader-variants/heat_haze_tile_composite-derive1.spv"
+    }
+  ],
+  "limits": [
+    "DXIL/SPIR-V compile validation only; no device execution or timestamp.",
+    "Derived mode adds four neighboring R8 mask loads per in-bounds pixel and removes the gradient texture fetch.",
+    "No measurement of cache reuse, issue cost, or memory traffic."
+  ]
+}

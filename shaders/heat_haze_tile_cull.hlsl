@@ -9,6 +9,9 @@
 #ifndef HEAT_TILE_EDGE
 #define HEAT_TILE_EDGE 16
 #endif
+#ifndef HEAT_HAZE_DERIVE_GRADIENT
+#define HEAT_HAZE_DERIVE_GRADIENT 0
+#endif
 
 #ifdef HEAT_HAZE_VULKAN
 [[vk::binding(0, 0)]]
@@ -47,7 +50,19 @@ void CSMain(uint3 dispatchId : SV_DispatchThreadID,
     if (dispatchId.x < OutputSize.x && dispatchId.y < OutputSize.y)
     {
         float heat = HeatMask.Load(int3(dispatchId.xy, 0));
+#if HEAT_HAZE_DERIVE_GRADIENT
+        uint2 leftCoord = uint2(dispatchId.x > 0 ? dispatchId.x - 1 : dispatchId.x, dispatchId.y);
+        uint2 rightCoord = uint2(min(dispatchId.x + 1, OutputSize.x - 1), dispatchId.y);
+        uint2 upCoord = uint2(dispatchId.x, dispatchId.y > 0 ? dispatchId.y - 1 : dispatchId.y);
+        uint2 downCoord = uint2(dispatchId.x, min(dispatchId.y + 1, OutputSize.y - 1));
+        float left = dispatchId.x > 0 ? HeatMask.Load(int3(leftCoord, 0)) : heat;
+        float right = dispatchId.x + 1 < OutputSize.x ? HeatMask.Load(int3(rightCoord, 0)) : heat;
+        float up = dispatchId.y > 0 ? HeatMask.Load(int3(upCoord, 0)) : heat;
+        float down = dispatchId.y + 1 < OutputSize.y ? HeatMask.Load(int3(downCoord, 0)) : heat;
+        float2 gradient = float2((right - left) * 0.5, (down - up) * 0.5);
+#else
         float2 gradient = HeatGradient.Load(int3(dispatchId.xy, 0));
+#endif
         if (heat > 0.0 || any(gradient != 0.0))
             InterlockedOr(GroupHasEffect, 1);
     }
