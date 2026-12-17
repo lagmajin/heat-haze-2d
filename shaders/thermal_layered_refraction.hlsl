@@ -1,5 +1,8 @@
 // Two-plane 2.5D thermal refraction prototype. Compile-only until dispatched
 // by a D3D12/Vulkan host with the documented bindings and formats.
+#ifndef HEAT_PRECOMPUTED_LAYER_FACTORS
+#define HEAT_PRECOMPUTED_LAYER_FACTORS 0
+#endif
 Texture2D<float4> BackgroundColor : register(t0); // sRGB SRV
 Texture2D<float4> ForegroundColor : register(t1); // sRGB SRV, straight RGB
 Texture2D<float> ForegroundMask : register(t2);   // linear mask
@@ -12,7 +15,7 @@ cbuffer LayeredThermalParams : register(b0)
     float4 OutputSize; // width, height, 1/width, 1/height
     float4 Thermal;    // ambient K, maximum rise K, ambient refractivity, world m/output pixel
     float4 Optical;    // focal pixels, path length m, heat layer depth m, max shift px
-    float4 LayerDepths;// background depth m, foreground depth m, reserved, reserved
+    float4 LayerDepths;// depths in default mode; precomputed projection factors in optimized mode
 };
 
 float RefractiveIndex(float normalizedRise)
@@ -23,7 +26,11 @@ float RefractiveIndex(float normalizedRise)
 
 float2 RefractionOffset(float2 gradN, float layerDepth)
 {
+#if HEAT_PRECOMPUTED_LAYER_FACTORS
+    float projectionFactor = layerDepth; // host supplies max(0, 1 - heatDepth/layerDepth)
+#else
     float projectionFactor = max(0.0, 1.0 - Optical.z / max(layerDepth, Optical.z + 1e-4));
+#endif
     float2 offsetPx = gradN * (Optical.x * Optical.y * projectionFactor);
     float magnitude = length(offsetPx);
     if (magnitude > Optical.w && magnitude > 1e-8)

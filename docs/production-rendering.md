@@ -539,3 +539,9 @@ DXCでDXIL 5,780BとVulkan 1.2 SPIR-V 5,856Bへcompile。CPU参照のsynthetic r
 この合成例では数pixelを越すparallax gapからmulti-plane renderの画質差が明瞭になる可能性があり、差が必要な素材で2-plane HLSL pathを選ぶ価値が上がる。ただしp95 RGB codeは知覚閾値でなく、synthetic signのedge mask・色に依存する。実写・動くmaskの視覚評価が必要。depth gapが小さい場合は追加plane/mask samplingのpixel costを正当化しにくい候補としてsingle composite pathを維持する。
 
 線形光量でwarp・alpha compositeした後sRGBへencodeして比較。背景とforeground planeのhidden pixelsが既知という前提で、単一合成画像ではdisocclusion色を復元できない。GPU時間や追加sampler/pass costは未計測。[gap sweep図](../assets/thermal-layer-parallax-sweep.png)、[render](../assets/thermal-layer-parallax-render.png)、[JSON/script](../assets/thermal-layer-parallax-sweep.json)、[再生成code](../experiments/thermal_layer_parallax_sweep.py)。
+
+### Layer projection factorをconstant bufferへ事前計算
+
+2-plane shaderのheat-layer/plane depth比はframe内固定のため、`max(0,1-z_heat/z_plane)`をCPU/API側で一度計算してLayerDepths.xyへ入れるvariantを追加した。960×540のDXC compileではruntime depth ratio modeのDXIL 5,780B / SPIR-V 5,856Bから、host precomputed factor modeで5,704B / 5,588Bへ縮小。DXIL IRの`fdiv`は10から8で、削れる二つは背景・前景のprojection ratio。nominalには960×540で約1.04M pixel-lane divisionを2回/pxから2 host計算/frameへ移す。
+
+これはstatic shader compilation IRだけを比較し、最終machine ISAとGPU latencyは見ていない。exact屈折率逆温度式とmax-shiftのdivision等は残る。optimized variantでは`LayerDepths.xy` cbuffer semanticsが実depthから事前済みfactorへ変わるので、host側がfactorを同じ式・clamp条件で供給する必要がある。視覚出力は数式上同一だがGPU parityは未確認。[図・JSON・compile再生成script](../assets/thermal-layer-factor-precompute-study.png)、[JSON](../assets/thermal-layer-factor-precompute-study.json)、[script](../experiments/thermal_layer_factor_precompute_study.py)。

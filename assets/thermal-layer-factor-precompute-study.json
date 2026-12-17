@@ -1,0 +1,75 @@
+{
+  "study": "layer-projection-factor-precompute-dxc-inspection",
+  "resolution": [
+    960,
+    540
+  ],
+  "projection": "factor=max(0,1-heatLayerDepth/layerDepth); constant during a frame for fixed planes.",
+  "parametersExample": {
+    "heatLayerDepthM": 8,
+    "backgroundDepthM": 80,
+    "backgroundFactor": 0.9,
+    "foregroundDepthM": 20,
+    "foregroundFactor": 0.6
+  },
+  "compileResults": [
+    {
+      "variant": "runtime_depth_ratio",
+      "target": "dxil",
+      "binaryBytes": 5780,
+      "returnCode": 0,
+      "stderr": "",
+      "dxilIrCounts": {
+        "fdivInstructions": 10,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "runtime_depth_ratio",
+      "target": "spirv",
+      "binaryBytes": 5856,
+      "returnCode": 0,
+      "stderr": ""
+    },
+    {
+      "variant": "host_precomputed_factor",
+      "target": "dxil",
+      "binaryBytes": 5704,
+      "returnCode": 0,
+      "stderr": "",
+      "dxilIrCounts": {
+        "fdivInstructions": 8,
+        "sampleLevelCalls": 7,
+        "sqrtCalls": 2
+      }
+    },
+    {
+      "variant": "host_precomputed_factor",
+      "target": "spirv",
+      "binaryBytes": 5588,
+      "returnCode": 0,
+      "stderr": ""
+    }
+  ],
+  "workModel": [
+    {
+      "variant": "runtime_depth_ratio",
+      "depthFactorDivisionsPerOutputPixel": 2,
+      "hostDepthFactorCalculationsPerFrame": 0,
+      "potentialDivisionLanesRemovedAt960x540": 0
+    },
+    {
+      "variant": "host_precomputed_factor",
+      "depthFactorDivisionsPerOutputPixel": 0,
+      "hostDepthFactorCalculationsPerFrame": 2,
+      "potentialDivisionLanesRemovedAt960x540": 1036800
+    }
+  ],
+  "limitations": [
+    "DXIL IR division count is a compiler intermediate representation count, not final ISA or cycle count.",
+    "SPIR-V/DXIL byte sizes do not predict GPU speed.",
+    "Precomputed mode changes LayerDepths.xy cbuffer semantics from depths to projection factors.",
+    "No GPU dispatch, runtime, or visual difference capture was available."
+  ]
+}
