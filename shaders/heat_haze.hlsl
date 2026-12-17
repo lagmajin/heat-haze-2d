@@ -92,11 +92,26 @@ float4 PSMain(FullscreenVertex input) : SV_Target0
     float mask = heat * depthScale;
     gradient *= depthScale;
 
+#ifdef HEAT_HAZE_REFERENCE_LENS
+    // Reference form retained for controlled shader variants.
     float gradientLength = length(gradient);
     float gradientAmplitude = saturate(gradientLength * Effect.z);
     float2 lensOffset = gradientLength > 1e-8
         ? gradient / gradientLength * gradientAmplitude
         : 0.0;
+#else
+    // For |gradient| * gain <= 1, normalize(gradient) * (|gradient| * gain)
+    // simplifies to gradient * gain and avoids length/reciprocal-square-root.
+    float gradientLengthSquared = dot(gradient, gradient);
+    float lensGain = max(Effect.z, 0.0);
+    float2 lensOffset;
+    if (gradientLengthSquared <= 1e-16)
+        lensOffset = 0.0;
+    else if (gradientLengthSquared * lensGain * lensGain <= 1.0)
+        lensOffset = gradient * lensGain;
+    else
+        lensOffset = gradient * rsqrt(gradientLengthSquared);
+#endif
 
     float2 noiseOffset = 0.0;
     if (Effect.y < 1.0 && mask > 0.0)

@@ -72,6 +72,21 @@ CPUでノイズ変位場を同じ時刻1.2秒、960×540、スケール28px、�
 
 ノイズ式は4回のsinを含むが、参照Canvasは非ゼロ熱源画素32,130箇所だけでノイズを評価する。したがって全画面のノイズを半解像度化すると余計な空画素が増え、75%削減とはならない。活性外接矩形（155×225）の中だけ半解像度で評価すれば、矩形面積の約1/4（約8,719評価点、端数込み）で、32,130個の有効画素より計算点が約72.9%少ない。ただし熱源境界でノイズを低解像度補間したときの画質、別時刻・マスク・レンズ混合率での品質、GPU上の追加パス/テクスチャ帯域とtimestampは未検証。単一時刻の低変位差だけを本番採用根拠にしない。
 
+## 輪郭レンズ正規化の平方根を省ける条件
+
+レンズ変位は $g/|g|\cdot\mathrm{saturate}(|g|k)$。$|g|k\le1$ ならこれは厳密に $gk$ なので、平方根と2成分の除算を避けられる。HLSLに `HEAT_HAZE_REFERENCE_LENS` で元式へ戻せる比較用コンパイル分岐を加えた。既定パスは二乗長を比較し、小勾配では `g * gain`、飽和する大勾配だけ `g * rsqrt(dot(g,g))` を使う。元の $|g|\le10^{-8}$ のゼロ扱いも二乗長で残している。
+
+sample-road-heat-mask.png（960×540、中央差分、gain=36）では、熱源または勾配が有効な32,673画素中314画素（0.961%）だけが大勾配側のfallbackに入る。numpy float32比較の最大ベクトル成分差は `5.96e-8`（正規化変位単位）。最大強度18px・lens mix 100%へ換算しても最大変位差は約`1.1e-6px`。DXC `-O3` のDXILでは参照版が2つの勾配成分除算とsqrt、既定版がdotと条件分岐、fallback側のrsqrtへ変わった。DXILサイズは参照6128B、既定6216B（88B増）。条件分岐の波面発散とサイズ増加があるため、演算整理から実行時間の改善を断定できない。GPU timestampとD3D/Vulkan実画像の差は未計測。
+
+再現コンパイル：
+
+```sh
+dxc -T ps_6_0 -E PSMain -O3 -Fo fast.dxil shaders/heat_haze.hlsl
+dxc -T ps_6_0 -E PSMain -O3 -DHEAT_HAZE_REFERENCE_LENS=1 -Fo reference.dxil shaders/heat_haze.hlsl
+```
+
+DXILとVulkan 1.2 SPIR-Vの双方で頂点・既定ピクセル・参照ピクセルの生成に成功した。実機でfast/referenceを同一入力に当て、差分画像、branch efficiency、timestampを比べるまで既定式の本番採用は暫定とする。
+
 ## HLSL 第一候補
 
 フルスクリーン三角形のピクセルシェーダーで背景を1回サンプルする構成から始める。参照実装を [`shaders/heat_haze.hlsl`](../shaders/heat_haze.hlsl) に追加し、同一ソースからDXILとVulkan SPIR-Vの頂点・ピクセルシェーダーをDXCでコンパイルした。コンパイラーは公式 `v1.10.2611` Linux x86_64 release。出力はworkspace内の無追跡 `.tools/` に置く。
