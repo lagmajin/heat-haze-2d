@@ -104,6 +104,8 @@ source UVの画面端clamp、fade、fallback比較は[端部render](assets/uv-bo
 
 noise周波数floorと1/2〜1/16 fieldのエイリアシング比較は[render sheet](assets/noise-frequency-alias-render-comparison.png)、[時間誤差plot](assets/noise-frequency-alias-temporal-study.png)、[JSON](assets/noise-frequency-alias-study.json)、[再現script](experiments/noise_frequency_alias_study.py)を参照してください。
 
+noise octaveと縦揺れ成分のablationは[render sheet](assets/noise-component-ablation-render-comparison.png)、[時間誤差plot](assets/noise-component-ablation-temporal-study.png)、[JSON](assets/noise-component-ablation-study.json)、[再現script](experiments/noise_component_ablation_study.py)にあります。
+
 周期sinの7次/9次最小最大誤差近似による画質・時間安定性比較も追加しました。最終画像と2秒の時間比較、巨大位相での精度低下は[`production rendering notes`](docs/production-rendering.md#周期sin近似の品質と静的shader出力)、全数値と再現scriptはそれぞれ[JSON](assets/sine-approximation-study.json)と[experiment](experiments/sine_approximation_study.py)を参照してください。
 
 ## ライセンスと素材

@@ -24,6 +24,12 @@
 #ifndef HEAT_HAZE_MIN_NOISE_SCALE
 #define HEAT_HAZE_MIN_NOISE_SCALE 0.45
 #endif
+#ifndef HEAT_HAZE_NOISE_OCTAVES
+#define HEAT_HAZE_NOISE_OCTAVES 3
+#endif
+#ifndef HEAT_HAZE_VERTICAL_WAVE
+#define HEAT_HAZE_VERTICAL_WAVE 1
+#endif
 #ifndef HEAT_HAZE_DERIVE_GRADIENT
 #define HEAT_HAZE_DERIVE_GRADIENT 0
 #endif
@@ -103,9 +109,14 @@ float HeatSin(float x)
 
 float SmoothNoise(float x, float y, float phase)
 {
-    return HeatSin(x * 0.017 + y * 0.011 + phase)
-         + 0.55 * HeatSin(x * 0.043 - y * 0.019 - phase * 0.72)
-         + 0.27 * HeatSin(x * 0.009 + y * 0.038 + phase * 1.31);
+    float value = HeatSin(x * 0.017 + y * 0.011 + phase);
+#if HEAT_HAZE_NOISE_OCTAVES >= 2
+    value += 0.55 * HeatSin(x * 0.043 - y * 0.019 - phase * 0.72);
+#endif
+#if HEAT_HAZE_NOISE_OCTAVES >= 3
+    value += 0.27 * HeatSin(x * 0.009 + y * 0.038 + phase * 1.31);
+#endif
+    return value;
 }
 
 float3 LinearToSRGB(float3 value)
@@ -208,8 +219,12 @@ void CSMain(uint3 groupId : SV_GroupID, uint3 groupThreadId : SV_GroupThreadID,
         float noiseX = clamp(SmoothNoise(pixel.x / noiseScale,
                                          pixel.y - flowY,
                                          time * 1.25) * mask, -1.0, 1.0);
+#if HEAT_HAZE_VERTICAL_WAVE
         float noiseY = clamp(HeatSin(pixel.x * 0.025 + time * 1.8) * 0.12 * mask,
                              -1.0, 1.0);
+#else
+        float noiseY = 0.0;
+#endif
         noiseOffset = float2(noiseX, noiseY);
     }
 

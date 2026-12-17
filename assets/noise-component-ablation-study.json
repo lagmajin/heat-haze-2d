@@ -1,0 +1,540 @@
+{
+  "study": "heat-haze-noise-component-ablation",
+  "resolution": [
+    960,
+    540
+  ],
+  "parameters": {
+    "timeSeconds": 0.25,
+    "noiseScalePixels": 28.0,
+    "strengthPixels": 18.0,
+    "depthWeight": 0.65,
+    "lensMix": 0.5,
+    "variants": [
+      {
+        "octaves": 1,
+        "verticalWave": false
+      },
+      {
+        "octaves": 1,
+        "verticalWave": true
+      },
+      {
+        "octaves": 2,
+        "verticalWave": false
+      },
+      {
+        "octaves": 2,
+        "verticalWave": true
+      },
+      {
+        "octaves": 3,
+        "verticalWave": false
+      },
+      {
+        "octaves": 3,
+        "verticalWave": true
+      }
+    ]
+  },
+  "imageResults": [
+    {
+      "mask": "road",
+      "octaves": 1,
+      "verticalWave": false,
+      "changedPixels": 8539,
+      "maeRgbCode": 0.02901491769547325,
+      "maxRgbDifference": 172
+    },
+    {
+      "mask": "road",
+      "octaves": 1,
+      "verticalWave": true,
+      "changedPixels": 8116,
+      "maeRgbCode": 0.019769161522633746,
+      "maxRgbDifference": 173
+    },
+    {
+      "mask": "road",
+      "octaves": 2,
+      "verticalWave": false,
+      "changedPixels": 7489,
+      "maeRgbCode": 0.02209426440329218,
+      "maxRgbDifference": 139
+    },
+    {
+      "mask": "road",
+      "octaves": 2,
+      "verticalWave": true,
+      "changedPixels": 6697,
+      "maeRgbCode": 0.012341177983539094,
+      "maxRgbDifference": 141
+    },
+    {
+      "mask": "road",
+      "octaves": 3,
+      "verticalWave": false,
+      "changedPixels": 3407,
+      "maeRgbCode": 0.012972608024691358,
+      "maxRgbDifference": 107
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 1,
+      "verticalWave": false,
+      "changedPixels": 10386,
+      "maeRgbCode": 0.0758108281893004,
+      "maxRgbDifference": 148
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 1,
+      "verticalWave": true,
+      "changedPixels": 8473,
+      "maeRgbCode": 0.06729616769547325,
+      "maxRgbDifference": 148
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 2,
+      "verticalWave": false,
+      "changedPixels": 10563,
+      "maeRgbCode": 0.05163258744855967,
+      "maxRgbDifference": 141
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 2,
+      "verticalWave": true,
+      "changedPixels": 8469,
+      "maeRgbCode": 0.030106738683127573,
+      "maxRgbDifference": 123
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 3,
+      "verticalWave": false,
+      "changedPixels": 7541,
+      "maeRgbCode": 0.02919945987654321,
+      "maxRgbDifference": 105
+    }
+  ],
+  "noiseEnergy": [
+    {
+      "mask": "road",
+      "octaves": 1,
+      "verticalWave": false,
+      "componentRms": 0.2871044874191284
+    },
+    {
+      "mask": "road",
+      "octaves": 1,
+      "verticalWave": true,
+      "componentRms": 0.2875119745731354
+    },
+    {
+      "mask": "road",
+      "octaves": 2,
+      "verticalWave": false,
+      "componentRms": 0.19888031482696533
+    },
+    {
+      "mask": "road",
+      "octaves": 2,
+      "verticalWave": true,
+      "componentRms": 0.19946807622909546
+    },
+    {
+      "mask": "road",
+      "octaves": 3,
+      "verticalWave": false,
+      "componentRms": 0.18074434995651245
+    },
+    {
+      "mask": "road",
+      "octaves": 3,
+      "verticalWave": true,
+      "componentRms": 0.1813909113407135
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 1,
+      "verticalWave": false,
+      "componentRms": 0.46921831369400024
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 1,
+      "verticalWave": true,
+      "componentRms": 0.4726431369781494
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 2,
+      "verticalWave": false,
+      "componentRms": 0.5305891633033752
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 2,
+      "verticalWave": true,
+      "componentRms": 0.5336202383041382
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 3,
+      "verticalWave": false,
+      "componentRms": 0.5364702939987183
+    },
+    {
+      "mask": "thin_waves",
+      "octaves": 3,
+      "verticalWave": true,
+      "componentRms": 0.5394683480262756
+    }
+  ],
+  "temporalResults": [
+    {
+      "octaves": 1,
+      "verticalWave": false,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsFullPx": {
+        "frameP95": {
+          "mean": 4.668609419176655,
+          "p95": 4.677924394607544,
+          "max": 4.680363178253174
+        },
+        "maxAcrossFrames": 7.04080057144165
+      },
+      "frameDeltaErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.03715776825944583,
+          "p95": 0.037749523855745794,
+          "max": 0.03776473551988602
+        },
+        "maxAcrossFrames": 0.05167213827371597
+      }
+    },
+    {
+      "octaves": 1,
+      "verticalWave": true,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsFullPx": {
+        "frameP95": {
+          "mean": 4.657425357449439,
+          "p95": 4.667203426361084,
+          "max": 4.669112205505371
+        },
+        "maxAcrossFrames": 7.0197224617004395
+      },
+      "frameDeltaErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.030468690084914367,
+          "p95": 0.03111275928094983,
+          "max": 0.0311433058232069
+        },
+        "maxAcrossFrames": 0.04644203186035156
+      }
+    },
+    {
+      "octaves": 2,
+      "verticalWave": false,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsFullPx": {
+        "frameP95": {
+          "mean": 1.4660927941722255,
+          "p95": 1.5231008529663086,
+          "max": 1.5349310636520386
+        },
+        "maxAcrossFrames": 2.3781850337982178
+      },
+      "frameDeltaErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.028338243439793586,
+          "p95": 0.029080464225262403,
+          "max": 0.0290906373411417
+        },
+        "maxAcrossFrames": 0.03510412201285362
+      }
+    },
+    {
+      "octaves": 2,
+      "verticalWave": true,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsFullPx": {
+        "frameP95": {
+          "mean": 1.4327752551724833,
+          "p95": 1.465040922164917,
+          "max": 1.4686564207077026
+        },
+        "maxAcrossFrames": 2.308192253112793
+      },
+      "frameDeltaErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.015451247617602349,
+          "p95": 0.015810628701001406,
+          "max": 0.015858592465519905
+        },
+        "maxAcrossFrames": 0.020977497100830078
+      }
+    },
+    {
+      "octaves": 3,
+      "verticalWave": false,
+      "fps": 60,
+      "durationSeconds": 0.5,
+      "displacementErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.3894462575835566,
+          "p95": 0.5395397841930389,
+          "max": 0.5641788244247437
+        },
+        "maxAcrossFrames": 0.7061243653297424
+      },
+      "frameDeltaErrorVsFullPx": {
+        "frameP95": {
+          "mean": 0.025549648329615593,
+          "p95": 0.026381283719092607,
+          "max": 0.02638843096792698
+        },
+        "maxAcrossFrames": 0.03234436362981796
+      }
+    }
+  ],
+  "shaderBuild": {
+    "compiler": "libdxcompiler.so: 1.10(5607-b6a4228f)(1.10.2611.19)",
+    "variants": [
+      {
+        "octaves": 1,
+        "verticalWave": false,
+        "backend": "dxil",
+        "bytes": 6568,
+        "sha256": "4f477d43ec96f936ad03a542f44b56d90cba398393ccd507286b9f0252c00ffb",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 6,
+          "FMin": 1,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 1,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o1-v0.dxil"
+      },
+      {
+        "octaves": 1,
+        "verticalWave": false,
+        "backend": "spirv",
+        "bytes": 5756,
+        "sha256": "59a68826ec426a6c00e7661e5ba88837347b809b6b263fd8f5b4fc9713345125",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o1-v0.spv"
+      },
+      {
+        "octaves": 1,
+        "verticalWave": true,
+        "backend": "dxil",
+        "bytes": 6660,
+        "sha256": "9607c7180522670cf57f81ed26c13ddd0f041b7599191e313318898e10ed7eeb",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 2,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o1-v1.dxil"
+      },
+      {
+        "octaves": 1,
+        "verticalWave": true,
+        "backend": "spirv",
+        "bytes": 5960,
+        "sha256": "0bd726cb09293b8bd0981280a326d250f166d441de05fec6416cebb9afb21b77",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o1-v1.spv"
+      },
+      {
+        "octaves": 2,
+        "verticalWave": false,
+        "backend": "dxil",
+        "bytes": 6636,
+        "sha256": "eebed9a269b9bb3344baf196f1d56927b8481a212e7859e1622f3fcd800849b6",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 6,
+          "FMin": 1,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 2,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o2-v0.dxil"
+      },
+      {
+        "octaves": 2,
+        "verticalWave": false,
+        "backend": "spirv",
+        "bytes": 5984,
+        "sha256": "fae99f46b8086ecd6f1d47985b3280224e969e432de2268d0f663acafd5af95a",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o2-v0.spv"
+      },
+      {
+        "octaves": 2,
+        "verticalWave": true,
+        "backend": "dxil",
+        "bytes": 6732,
+        "sha256": "51244eac0df50b38fd6a81212d82d795f140c27566bf209fca377dda12b644cc",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 3,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o2-v1.dxil"
+      },
+      {
+        "octaves": 2,
+        "verticalWave": true,
+        "backend": "spirv",
+        "bytes": 6188,
+        "sha256": "b6d1b3e92ccab651de3713a890cc7ab0dad92ff5cc6226231256b5572425ace4",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o2-v1.spv"
+      },
+      {
+        "octaves": 3,
+        "verticalWave": false,
+        "backend": "dxil",
+        "bytes": 6704,
+        "sha256": "c96b538da442cd016039b825f4b3f375e50fc97338994107f0253d3a09dfa57b",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 6,
+          "FMin": 1,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 3,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o3-v0.dxil"
+      },
+      {
+        "octaves": 3,
+        "verticalWave": false,
+        "backend": "spirv",
+        "bytes": 6212,
+        "sha256": "a02447cdcc8e889ac02b0b5c4f3ded543d446c3d6e899a7cf5e2e3ff4fbebb96",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o3-v0.spv"
+      },
+      {
+        "octaves": 3,
+        "verticalWave": true,
+        "backend": "dxil",
+        "bytes": 6796,
+        "sha256": "1b909a23542a672f9fae9bb6f5f32367eee7b09abe14febb649c819ac3aa60f7",
+        "dxilValidator": "passed",
+        "dxilOperationCallsites": {
+          "BufferLoad": 1,
+          "CBufferLoadLegacy": 3,
+          "CreateHandle": 8,
+          "Dot2": 1,
+          "Exp": 3,
+          "FMax": 7,
+          "FMin": 2,
+          "GroupId": 1,
+          "Log": 3,
+          "Rsqrt": 1,
+          "SampleLevel": 1,
+          "Saturate": 7,
+          "Sin": 4,
+          "TextureLoad": 3,
+          "TextureStore": 1,
+          "ThreadIdInGroup": 2
+        },
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o3-v1.dxil"
+      },
+      {
+        "octaves": 3,
+        "verticalWave": true,
+        "backend": "spirv",
+        "bytes": 6416,
+        "sha256": "3335ea44c9ec1621d9b85768d7d019942574e09a0dd0053c71cd0c2c7fc8cf8d",
+        "dxilValidator": null,
+        "dxilOperationCallsites": null,
+        "path": "assets/noise-ablation-shader-variants/heat_haze_tile_composite-o3-v1.spv"
+      }
+    ]
+  },
+  "limits": [
+    "Variants do not renormalize retained octave weights; some loss reflects reduced noise amplitude as well as lost spatial frequencies.",
+    "Synthetic road and thin-wave masks/background; metrics are pixel differences, not subjective naturalness scores.",
+    "Static Sin callsites and binary size do not establish GPU execution time."
+  ]
+}
